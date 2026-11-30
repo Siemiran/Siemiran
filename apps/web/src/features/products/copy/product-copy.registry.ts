@@ -1861,6 +1861,37 @@ function createBatch29ApprovedDraft(
   } as const satisfies PersianProductCopyOverlay;
 }
 
+const batch30TypeLabels = {
+  digitalInput: "ماژول سیگنال ورودی دیجیتال",
+  digitalOutput: "ماژول سیگنال خروجی دیجیتال",
+  digitalIo: "ماژول سیگنال ورودی و خروجی دیجیتال",
+  failSafeInput: "ماژول سیگنال ورودی دیجیتال ایمن در برابر خطا",
+  failSafeOutput: "ماژول سیگنال خروجی دیجیتال ایمن در برابر خطا",
+  analogInput: "ماژول سیگنال ورودی آنالوگ",
+  analogOutput: "ماژول سیگنال خروجی آنالوگ",
+  analogIo: "ماژول سیگنال ورودی و خروجی آنالوگ",
+} as const;
+
+function createBatch30Draft(
+  productId: string,
+  partNumber: string,
+  typeLabel: string
+) {
+  const copy = [
+    { kind: "technical", value: partNumber },
+    { kind: "text", value: `، ${typeLabel}` },
+  ] as const satisfies ProductCopyParagraph;
+
+  return {
+    productId,
+    shortDescription: copy,
+    description: [copy],
+    provenance: "ai-assisted",
+    linguisticReview: { decision: "pending" },
+    technicalReview: { decision: "pending" },
+  } as const satisfies PersianProductCopyOverlay;
+}
+
 export const persianProductCopyDraftRegistry = [
   {
     productId: "siemens-s7-1200-cpu-211-1ae40",
@@ -6322,5 +6353,131 @@ export const persianProductCopyDraftRegistry = [
     "sha256:003921eb0f50bffe46f5a4581b0d5bfb396389ccc7b929ce33a49a29d686c48b",
     "boards",
     [7, 7]
+  ),
+  // Batch 30: classic S7-1200 signal modules, positions 280–304.
+  createBatch30Draft(
+    "siemens-s7-1200-sm1221-8",
+    "6ES7221-1BF32-0XB0",
+    batch30TypeLabels.digitalInput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1221-16",
+    "6ES7221-1BH32-0XB0",
+    batch30TypeLabels.digitalInput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1222-1HF320XB0",
+    "6ES7222-1HF32-0XB0",
+    batch30TypeLabels.digitalOutput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1222-1XF320XB0",
+    "6ES7222-1XF32-0XB0",
+    batch30TypeLabels.digitalOutput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1222-1HH320XB0",
+    "6ES7222-1HH32-0XB0",
+    batch30TypeLabels.digitalOutput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1222-1BF320XB0",
+    "6ES7222-1BF32-0XB0",
+    batch30TypeLabels.digitalOutput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1222-1BH320XB0",
+    "6ES7222-1BH32-0XB0",
+    batch30TypeLabels.digitalOutput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1222-1BH321XB0",
+    "6ES7222-1BH32-1XB0",
+    batch30TypeLabels.digitalOutput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1223-1BH320XB0",
+    "6ES7223-1BH32-0XB0",
+    batch30TypeLabels.digitalIo
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1223-1BL320XB0",
+    "6ES7223-1BL32-0XB0",
+    batch30TypeLabels.digitalIo
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1223-1PH320XB0",
+    "6ES7223-1PH32-0XB0",
+    batch30TypeLabels.digitalIo
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1223-1PL320XB0",
+    "6ES7223-1PL32-0XB0",
+    batch30TypeLabels.digitalIo
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1223-1QH320XB0",
+    "6ES7223-1QH32-0XB0",
+    batch30TypeLabels.digitalIo
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1223-1BL321XB0",
+    "6ES7223-1BL32-1XB0",
+    batch30TypeLabels.digitalIo
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1226-fdi16",
+    "6ES7226-6BA32-0XB0",
+    batch30TypeLabels.failSafeInput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1226-fdq4",
+    "6ES7226-6DA32-0XB0",
+    batch30TypeLabels.failSafeOutput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1226-fdq2-relay",
+    "6ES7226-6RA32-0XB0",
+    batch30TypeLabels.failSafeOutput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1231-4HD320XB0",
+    "6ES7231-4HD32-0XB0",
+    batch30TypeLabels.analogInput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1231-4HF320XB0",
+    "6ES7231-4HF32-0XB0",
+    batch30TypeLabels.analogInput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1231-5ND320XB0",
+    "6ES7231-5ND32-0XB0",
+    batch30TypeLabels.analogInput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1231-5PD320XB0",
+    "6ES7231-5PD32-0XB0",
+    batch30TypeLabels.analogInput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1231-5QF320XB0",
+    "6ES7231-5QF32-0XB0",
+    batch30TypeLabels.analogInput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1232-4HB320XB0",
+    "6ES7232-4HB32-0XB0",
+    batch30TypeLabels.analogOutput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1232-4HD320XB0",
+    "6ES7232-4HD32-0XB0",
+    batch30TypeLabels.analogOutput
+  ),
+  createBatch30Draft(
+    "siemens-s7-1200-sm1234-4HE300XB0",
+    "6ES7234-4HE30-0XB0",
+    batch30TypeLabels.analogIo
   ),
 ] as const satisfies readonly PersianProductCopyOverlay[];

@@ -13240,15 +13240,16 @@ const batch29SourceGroups = {
     product: mapSiemensS71200SignalBoardToProduct(source),
   })),
 };
+const classicSignalModuleBindings = siemensS71200SM.map((source) => ({
+  source,
+  product: mapSiemensS71200SignalModuleToProduct(source),
+}));
 const batch29SourceBindings = [
   ...batch29SourceGroups.classic,
   ...batch29SourceGroups.signalModule,
   ...batch29SourceGroups.signalBoard,
   ...batch26SourceGroups.g2,
-  ...siemensS71200SM.map((source) => ({
-    source,
-    product: mapSiemensS71200SignalModuleToProduct(source),
-  })),
+  ...classicSignalModuleBindings,
   ...s71200SignalBoards.map((source) => ({
     source,
     product: mapSiemensS71200SignalBoardToProduct(source),
@@ -13294,8 +13295,11 @@ const batch29EvidenceAccess = {
     "The G2 PDF screenshot requests returned HTTP 404 during readiness.",
 } as const;
 
-const registeredBatch29Drafts =
-  persianProductCopyDraftRegistry.slice(batch28DraftEnd);
+const batch29DraftEnd = batch28DraftEnd + 25;
+const registeredBatch29Drafts = persianProductCopyDraftRegistry.slice(
+  batch28DraftEnd,
+  batch29DraftEnd
+);
 const batch29ReviewRoles = registeredBatch29Drafts.flatMap(
   ({ linguisticReview, technicalReview }) => [linguisticReview, technicalReview]
 );
@@ -13386,14 +13390,18 @@ const registeredBatch29DraftRecords = expectedBatch29Catalog.flatMap(
           contentHash === expectedBatch29ReviewedHashes[position - 255],
           `Batch 29 must retain the exact reviewed production hash at position ${position}: ${partNumber}`
         );
+        assert(
+          linguisticReview.decision === "approved" &&
+            technicalReview.decision === "approved",
+          `Batch 29 must retain both role approvals: ${partNumber}`
+        );
         const reviewReference = `for ${partNumber} in the supplied Batch 29 review, citing draft commit ${batch29ReviewedDraftCommit}. The UTC timestamp records registry entry. Registry approvals are separate from GitHub reviews.`;
         for (const [role, review] of [
           ["Linguistic", linguisticReview],
           ["Technical", technicalReview],
         ] as const) {
           assert(
-            review.decision === "approved" &&
-              review.reviewerId === "Siemiran" &&
+            review.reviewerId === "Siemiran" &&
               review.reviewedAt === expectedBatch29ApprovalsRecordedAt &&
               review.reviewedContentHash === contentHash &&
               Reflect.ownKeys(review).length === 6 &&
@@ -13479,6 +13487,239 @@ assert(
 const registeredBatch29ApprovalMutationResults =
   verifyTextAndKindApprovalMutations(registeredBatch29Drafts, "Batch 29");
 
+// Readiness used parsed ordering rows after indexed discovery. The copy
+// identifies the exact order and product type, including the SM 1226 type.
+const batch30Evidence = {
+  A: {
+    reference: "Classic S7-1200 V20 Signal modules, Table 1",
+    url: "https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/signal-modules-sms-signal-boards-sbs-and-battery-boards-bbs",
+    method: "parsed HTML",
+  },
+  B: {
+    reference: "Classic S7-1200 V20 Fail-safe signal modules, Table 1",
+    url: "https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/fail-safe-signal-modules-sm",
+    method: "parsed HTML",
+  },
+  C: {
+    reference:
+      "Siemens Product Information A5E31295273-AA, p. 1, Old order number column",
+    url: "https://support.industry.siemens.com/cs/attachments/68329511/S7-1200_SM_update_product_info_en-US_en-US.pdf",
+    method: "parsed PDF",
+    printedOrder: "6ES7 234-4HE30-0XB0",
+    corroboratingEvidence: {
+      reference: "Classic S7-1200 V20 S7-1200 SMs V3.0 and earlier, Table 2",
+      url: "https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/device-exchange-and-spare-parts-compatibility/s7-1200-v3.0-and-earlier-terminal-block-spare-kits",
+      method: "parsed HTML",
+      dataRow: 14,
+    },
+    pdfScreenshotRequest: "HTTP 403",
+    visualInspection: "NOT OBSERVED",
+  },
+} as const;
+
+// Row numbers count from the first data row in the cited Siemens table.
+const expectedBatch30Catalog = [
+  {
+    variantId: "digital-input",
+    typeLabel: "ماژول سیگنال ورودی دیجیتال",
+    evidence: "A",
+    orders: [
+      ["6ES7221-1BF32-0XB0", "siemens-s7-1200-sm1221-8", 1],
+      ["6ES7221-1BH32-0XB0", "siemens-s7-1200-sm1221-16", 2],
+    ],
+  },
+  {
+    variantId: "digital-output",
+    typeLabel: "ماژول سیگنال خروجی دیجیتال",
+    evidence: "A",
+    orders: [
+      ["6ES7222-1HF32-0XB0", "siemens-s7-1200-sm1222-1HF320XB0", 6],
+      ["6ES7222-1XF32-0XB0", "siemens-s7-1200-sm1222-1XF320XB0", 7],
+      ["6ES7222-1HH32-0XB0", "siemens-s7-1200-sm1222-1HH320XB0", 8],
+      ["6ES7222-1BF32-0XB0", "siemens-s7-1200-sm1222-1BF320XB0", 3],
+      ["6ES7222-1BH32-0XB0", "siemens-s7-1200-sm1222-1BH320XB0", 4],
+      ["6ES7222-1BH32-1XB0", "siemens-s7-1200-sm1222-1BH321XB0", 5],
+    ],
+  },
+  {
+    variantId: "digital-io",
+    typeLabel: "ماژول سیگنال ورودی و خروجی دیجیتال",
+    evidence: "A",
+    orders: [
+      ["6ES7223-1BH32-0XB0", "siemens-s7-1200-sm1223-1BH320XB0", 9],
+      ["6ES7223-1BL32-0XB0", "siemens-s7-1200-sm1223-1BL320XB0", 10],
+      ["6ES7223-1PH32-0XB0", "siemens-s7-1200-sm1223-1PH320XB0", 12],
+      ["6ES7223-1PL32-0XB0", "siemens-s7-1200-sm1223-1PL320XB0", 13],
+      ["6ES7223-1QH32-0XB0", "siemens-s7-1200-sm1223-1QH320XB0", 14],
+      ["6ES7223-1BL32-1XB0", "siemens-s7-1200-sm1223-1BL321XB0", 11],
+    ],
+  },
+  {
+    variantId: "fail-safe-input",
+    typeLabel: "ماژول سیگنال ورودی دیجیتال ایمن در برابر خطا",
+    evidence: "B",
+    orders: [["6ES7226-6BA32-0XB0", "siemens-s7-1200-sm1226-fdi16", 1]],
+  },
+  {
+    variantId: "fail-safe-output",
+    typeLabel: "ماژول سیگنال خروجی دیجیتال ایمن در برابر خطا",
+    evidence: "B",
+    orders: [
+      ["6ES7226-6DA32-0XB0", "siemens-s7-1200-sm1226-fdq4", 2],
+      ["6ES7226-6RA32-0XB0", "siemens-s7-1200-sm1226-fdq2-relay", 3],
+    ],
+  },
+  {
+    variantId: "analog-input",
+    typeLabel: "ماژول سیگنال ورودی آنالوگ",
+    evidence: "A",
+    orders: [
+      ["6ES7231-4HD32-0XB0", "siemens-s7-1200-sm1231-4HD320XB0", 15],
+      ["6ES7231-4HF32-0XB0", "siemens-s7-1200-sm1231-4HF320XB0", 16],
+      ["6ES7231-5ND32-0XB0", "siemens-s7-1200-sm1231-5ND320XB0", 17],
+      ["6ES7231-5PD32-0XB0", "siemens-s7-1200-sm1231-5PD320XB0", 24],
+      ["6ES7231-5QF32-0XB0", "siemens-s7-1200-sm1231-5QF320XB0", 23],
+    ],
+  },
+  {
+    variantId: "analog-output",
+    typeLabel: "ماژول سیگنال خروجی آنالوگ",
+    evidence: "A",
+    orders: [
+      ["6ES7232-4HB32-0XB0", "siemens-s7-1200-sm1232-4HB320XB0", 19],
+      ["6ES7232-4HD32-0XB0", "siemens-s7-1200-sm1232-4HD320XB0", 20],
+    ],
+  },
+  {
+    variantId: "analog-io",
+    typeLabel: "ماژول سیگنال ورودی و خروجی آنالوگ",
+    evidence: "C",
+    orders: [["6ES7234-4HE30-0XB0", "siemens-s7-1200-sm1234-4HE300XB0", 17]],
+  },
+] as const;
+
+const batch30Orders = expectedBatch30Catalog.flatMap(
+  ({ variantId, typeLabel, evidence, orders }) =>
+    orders.map(([partNumber, productId, evidenceRow]) => ({
+      partNumber,
+      productId,
+      variantId,
+      typeLabel,
+      evidence,
+      evidenceRow,
+    }))
+);
+const registeredBatch30Drafts =
+  persianProductCopyDraftRegistry.slice(batch29DraftEnd);
+const batch30ReviewRoles = registeredBatch30Drafts.flatMap(
+  ({ linguisticReview, technicalReview }) => [linguisticReview, technicalReview]
+);
+assert(
+  registeredBatch29DraftRecords.at(-1)?.position === 279 &&
+    batch30Orders.length === 25 &&
+    registeredBatch30Drafts.length === batch30Orders.length &&
+    new Set(batch30ReviewRoles).size === 50,
+  "Batch 30 must follow Batch 29 with 25 private drafts and 50 distinct review records."
+);
+
+const registeredBatch30DraftRecords = batch30Orders.map((expected, index) => {
+  const { partNumber, productId, variantId, typeLabel, evidence, evidenceRow } =
+    expected;
+  const position = 280 + index;
+  const product = products[position - 1];
+  const productMatches = products.filter(
+    (candidate) =>
+      candidate.id === productId ||
+      candidate.partNumber === partNumber ||
+      candidate.manufacturerPartNumber === partNumber ||
+      candidate.slug === product?.slug
+  );
+  const sourceMatches = batch29SourceBindings.filter(
+    ({ source, product: mappedProduct }) =>
+      source.id === productId ||
+      source.mlfb === partNumber ||
+      mappedProduct.slug === product?.slug
+  );
+  const [binding] = sourceMatches;
+  assert(
+    sourceMatches.length === 1 &&
+      binding === classicSignalModuleBindings[index] &&
+      binding.source.id === productId &&
+      binding.source.mlfb === partNumber &&
+      binding.source.variantId === variantId &&
+      productMatches.length === 1 &&
+      product === productMatches[0] &&
+      product.id === productId &&
+      product.partNumber === partNumber &&
+      product.manufacturerPartNumber === partNumber &&
+      product.variantId === variantId &&
+      product.productTypeId === "Signal Module" &&
+      product.seriesId === "S7-1200" &&
+      JSON.stringify(binding.product) === JSON.stringify(product),
+    `Batch 30 position ${position} must retain its exact classic signal-module binding: ${partNumber}`
+  );
+  assert(
+    deriveAllowedTechnicalTokens(product).has(partNumber) &&
+      reviewedGlobalTechnicalTokens.length === 0 &&
+      reviewedTechnicalTokenOverrides.every(
+        (override) => override.productId !== productId
+      ),
+    `Batch 30 MLFB must be eligible without a token override: ${partNumber}`
+  );
+
+  const entry = registeredBatch30Drafts[index];
+  const textSegment = `، ${typeLabel}`;
+  const expectedSegments = [
+    { kind: "technical", value: partNumber },
+    { kind: "text", value: textSegment },
+  ];
+  assert(
+    entry?.productId === productId &&
+      entry.provenance === "ai-assisted" &&
+      textSegment === textSegment.normalize("NFC") &&
+      JSON.stringify(entry.shortDescription) ===
+        JSON.stringify(expectedSegments) &&
+      JSON.stringify(entry.description) === JSON.stringify([expectedSegments]),
+    `Batch 30 position ${position} must have identical reviewed two-segment copy: ${partNumber}`
+  );
+  const { linguisticReview, technicalReview } = entry;
+  assert(
+    [linguisticReview, technicalReview].every(
+      (review) => isPendingReview(review) && Object.keys(review).length === 1
+    ),
+    `Batch 30 must have two pending reviews: ${partNumber}`
+  );
+
+  for (const locale of ["fa", "en"] as const) {
+    const resolved = resolveProductCopy(product, locale);
+    const publicCopy = createPublicProductCardCopyDTO(resolved);
+    assert(
+      resolved.source === "canonical-en" &&
+        serializeProductCopyParagraph(resolved.shortDescription) ===
+          product.shortDescription &&
+        resolved.description.map(serializeProductCopyParagraph).join("\n") ===
+          (product.description ?? "") &&
+        publicCopy.language === "en" &&
+        publicCopy.direction === "ltr",
+      `Batch 30 public ${locale} copy must remain canonical English/LTR: ${partNumber}`
+    );
+  }
+
+  return {
+    position,
+    productId,
+    partNumber,
+    variantId,
+    sourceIndex: index,
+    evidence,
+    evidenceRow,
+    draftText: serializeProductCopyParagraphForSearch(entry.shortDescription),
+    contentHash: createProductCopyContentHash(entry),
+    linguisticReview: linguisticReview.decision,
+    technicalReview: technicalReview.decision,
+  };
+});
+
 const registeredCompletedBatchDrafts = persianProductCopyDraftRegistry.filter(
   (entry) => expectedCompletedBatchProductIdSet.has(entry.productId)
 );
@@ -13514,7 +13755,8 @@ assert(
     batch26DraftEnd === 175 &&
     batch27DraftEnd === 185 &&
     batch28DraftEnd === 210 &&
-    persianProductCopyDraftRegistry.length === 235 &&
+    batch29DraftEnd === 235 &&
+    persianProductCopyDraftRegistry.length === 260 &&
     registeredBatch01Drafts.length === 5 &&
     JSON.stringify(registeredBatch01DraftBindings) ===
       JSON.stringify(expectedBatch01DraftProducts),
@@ -13672,18 +13914,18 @@ assert(
   registeredLinguisticApprovals === 235 &&
     registeredTechnicalApprovals === 235 &&
     registeredCurrentDualApprovals === 235 &&
-    registeredLinguisticPending === 0 &&
-    registeredTechnicalPending === 0,
-  "The registry must contain 235 current approvals per role, 235 dual approvals, and zero pending reviews."
+    registeredLinguisticPending === 25 &&
+    registeredTechnicalPending === 25,
+  "The registry must contain 235 current dual approvals and 25 pending reviews per role."
 );
 assert(
   !registeredDraftActivation.valid &&
-    registeredDraftActivation.overlayCount === 235 &&
+    registeredDraftActivation.overlayCount === 260 &&
     registeredDraftActivation.canonicalCount === 382 &&
     registeredDraftActivation.approvedCount === 235 &&
-    registeredDraftActivation.missingIds.length === 147 &&
+    registeredDraftActivation.missingIds.length === 122 &&
     !("capability" in registeredDraftActivation),
-  "Combined activation must fail closed at exactly 235/382 drafts, 235 dual approvals, and 147 missing Products."
+  "Combined activation must fail closed at exactly 260/382 drafts, 235 dual approvals, and 122 missing Products."
 );
 assert(
   PERSIAN_PRODUCT_COPY_PUBLICATION_STATE === "disabled",
@@ -14048,6 +14290,18 @@ console.log(
           drafts: registeredBatch29DraftRecords,
           approvedRoleRecords: batch29ReviewRoles.length,
           mutationStaleness: registeredBatch29ApprovalMutationResults,
+          publicCanonicalEnglishLtr: true,
+        },
+        batch30: {
+          entries: registeredBatch30Drafts.length,
+          drafts: registeredBatch30DraftRecords,
+          evidence: batch30Evidence,
+          linguisticPending: registeredBatch30Drafts.filter(
+            ({ linguisticReview }) => isPendingReview(linguisticReview)
+          ).length,
+          technicalPending: registeredBatch30Drafts.filter(
+            ({ technicalReview }) => isPendingReview(technicalReview)
+          ).length,
           publicCanonicalEnglishLtr: true,
         },
         completedThroughBatch21Entries:
