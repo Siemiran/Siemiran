@@ -13255,6 +13255,45 @@ const batch29SourceBindings = [
   })),
 ];
 
+const batch29ReviewedDraftCommit = "bc8c599f12871d98e10808e27fc01a4247f5ec4e";
+const expectedBatch29ApprovalsRecordedAt = "2026-11-30T18:01:18.113Z";
+const expectedBatch29ReviewedHashes = [
+  "sha256:5bae3a203b64f2cdb7c4fc421b3172b42d268a5887ec8d682b733c78fe0f3a4c",
+  "sha256:10af8ea7dc9e4ea0bf8d7b20624dc9d3cb7eba9163c53c9eb54b6bc13223ca86",
+  "sha256:f267ceceaf2601fbaea842ce5196b3e2baca213ee9c97b32fd99b744204a0751",
+  "sha256:88a837e63b27fcaa6fc90fd3f9afbb665808c6bc08ca59688266123203eb80d8",
+  "sha256:4930aa2e8b934d76e6feb42bef75d0f0d770b9722bc00af78f615b765cddc08d",
+  "sha256:5631cc9ab53a2c0acd7ec4c46cb4fbcd82c9b998ee42ab93c14b19e3aa151194",
+  "sha256:3cb1f02fd2b16f42590b3f2a32730fc317ca1a2049f09ca536a74ced88ec078c",
+  "sha256:35283248d8b1eb00ae3e6df07b092ee2b0163ea0997784a4dc7c52870bd8067b",
+  "sha256:24a88b71d638ba8eb48b99bfbf9cd6200d683ce3b44d3ac994dab3c92c747c72",
+  "sha256:f007566794004079d05ebcfa2de0b9111158815a56eb5e1b3d129b6648343474",
+  "sha256:0333b316eda478560fc28c211365a18a74736b7cc2a2c9bfdc8cd1b6063ccbb3",
+  "sha256:54d723009e283168c1f83ed49a58cf918f8a2c2640f573b754c26f4537517bca",
+  "sha256:60f68feb43401d712fee4501e7274a74980f9438b122ec88c1ab241482398b56",
+  "sha256:0ad938831300549f8056569b6dc1bf750c6a135806a99a0b92934ebcaab22994",
+  "sha256:6dcb63fe9a8150dc7187f3c21ad5790585e3be6942457d9e7bac7e7a5dcbe8a6",
+  "sha256:17b610aa0a640020be0e70f83eb7fd1050ce307a50ae1e265832cb9647e60ea8",
+  "sha256:21b3002d65ce39d9422acdcbae70626a5a3048a7ea4cd4d878834b02693ddb1c",
+  "sha256:a5db94f8c94f4b06827c23b96ece53a947669887633d6f4a55e3c47d61657b26",
+  "sha256:bacdc12643b137342582ac76e4196402b6d950d24355bb737dcda4041101315b",
+  "sha256:50d11d3047746cd0f6ffe31458da140d5c6309cbfcf533517309923a6373c0f2",
+  "sha256:3b53eb5369dc72e5129488bcd6d684dda501530c83af602c464bd78260ff9108",
+  "sha256:0f9563aa2d84eabc98d6e6572755db8d9919666bfd0bf5f28b4f0fab23fb4ec6",
+  "sha256:4a914b440ef99476c022a94ca3c43e65c6f95027ca4bd3efb87e4a5c067a0383",
+  "sha256:8a7be2835388c517b3c7b0b39fc1952caec5e38c7f61fc5d2913dbbbaeb4f322",
+  "sha256:003921eb0f50bffe46f5a4581b0d5bfb396389ccc7b929ce33a49a29d686c48b",
+] as const;
+
+const batch29EvidenceAccess = {
+  st70:
+    "Search indexing located the catalog sections. The direct ST 70 PDF returned HTTP 403 during readiness.",
+  ic12:
+    "Direct SiePortal reads for the two 6AG2 orders exposed only page shells during readiness.",
+  g2:
+    "The G2 PDF screenshot requests returned HTTP 404 during readiness.",
+} as const;
+
 const registeredBatch29Drafts =
   persianProductCopyDraftRegistry.slice(batch28DraftEnd);
 const batch29ReviewRoles = registeredBatch29Drafts.flatMap(
@@ -13263,6 +13302,7 @@ const batch29ReviewRoles = registeredBatch29Drafts.flatMap(
 assert(
   registeredBatch28DraftRecords.at(-1)?.position === 254 &&
     registeredBatch29Drafts.length === 25 &&
+    expectedBatch29ReviewedHashes.length === registeredBatch29Drafts.length &&
     new Set(batch29ReviewRoles).size === 50,
   "Batch 29 must follow Batch 28 with 25 private drafts and 50 distinct review records."
 );
@@ -13341,12 +13381,50 @@ const registeredBatch29DraftRecords = expectedBatch29Catalog.flatMap(
           `Batch 29 position ${position} must have the exact order and identical two-segment paragraphs: ${partNumber}`
         );
         const { linguisticReview, technicalReview } = entry;
+        const contentHash = createProductCopyContentHash(entry);
         assert(
-          [linguisticReview, technicalReview].every(
-            (review) =>
-              isPendingReview(review) && Object.keys(review).length === 1
-          ),
-          `Batch 29 must have two pending reviews: ${partNumber}`
+          contentHash === expectedBatch29ReviewedHashes[position - 255],
+          `Batch 29 must retain the exact reviewed production hash at position ${position}: ${partNumber}`
+        );
+        const reviewReference = `for ${partNumber} in the supplied Batch 29 review, citing draft commit ${batch29ReviewedDraftCommit}. The UTC timestamp records registry entry. Registry approvals are separate from GitHub reviews.`;
+        for (const [role, review] of [
+          ["Linguistic", linguisticReview],
+          ["Technical", technicalReview],
+        ] as const) {
+          assert(
+            review.decision === "approved" &&
+              review.reviewerId === "Siemiran" &&
+              review.reviewedAt === expectedBatch29ApprovalsRecordedAt &&
+              review.reviewedContentHash === contentHash &&
+              Reflect.ownKeys(review).length === 6 &&
+              review.evidenceRef.startsWith(
+                `${role} approval ${reviewReference}`
+              ),
+            `Batch 29 ${role.toLowerCase()} approval must match the reviewed draft and current content: ${partNumber}`
+          );
+        }
+        assert(
+          linguisticReview.evidenceRef ===
+            `Linguistic approval ${reviewReference}` &&
+            linguisticReview.note ===
+              "Approved the exact NFC Persian label and punctuation, verbatim MLFB and type-label segments, and identical short and single-paragraph long descriptions.",
+          `Batch 29 linguistic approval must preserve the reviewed copy and segment boundaries: ${partNumber}`
+        );
+        const access =
+          evidence === "st1215" || evidence === "st1217"
+            ? batch29EvidenceAccess.st70
+            : evidence === "ic1212" || evidence === "ic1214"
+              ? batch29EvidenceAccess.ic12
+              : batch29EvidenceAccess.g2;
+        const rowReference = orderingRows
+          ? ` PDF data row ${orderingRows[0]}, HTML Table 1 data row ${orderingRows[1]}.`
+          : "";
+        assert(
+          technicalReview.evidenceRef ===
+            `Technical approval ${reviewReference} Parsed ${batch29Evidence[evidence]}. Exact order ${partNumber}.${rowReference} ${access} Visual inspection was NOT OBSERVED.` &&
+            technicalReview.note ===
+              "Approved exact order identity and supported product type only.",
+          `Batch 29 technical approval must retain the exact ordering evidence and access limits: ${partNumber}`
         );
 
         for (const locale of ["fa", "en"] as const) {
@@ -13381,9 +13459,11 @@ const registeredBatch29DraftRecords = expectedBatch29Catalog.flatMap(
           draftText: serializeProductCopyParagraphForSearch(
             entry.shortDescription
           ),
-          contentHash: createProductCopyContentHash(entry),
+          contentHash,
           linguisticReview: linguisticReview.decision,
+          linguisticRecordedAt: linguisticReview.reviewedAt,
           technicalReview: technicalReview.decision,
+          technicalRecordedAt: technicalReview.reviewedAt,
         };
       }
     )
@@ -13395,6 +13475,9 @@ assert(
     ),
   "Batch 29 must cover positions 255–279 in catalog order."
 );
+
+const registeredBatch29ApprovalMutationResults =
+  verifyTextAndKindApprovalMutations(registeredBatch29Drafts, "Batch 29");
 
 const registeredCompletedBatchDrafts = persianProductCopyDraftRegistry.filter(
   (entry) => expectedCompletedBatchProductIdSet.has(entry.productId)
@@ -13586,21 +13669,21 @@ assert(
   "The existing thirty drafts must retain exact current dual approvals with no pending reviews."
 );
 assert(
-  registeredLinguisticApprovals === 210 &&
-    registeredTechnicalApprovals === 210 &&
-    registeredCurrentDualApprovals === 210 &&
-    registeredLinguisticPending === 25 &&
-    registeredTechnicalPending === 25,
-  "The registry must contain 210 current dual approvals and 25 pending reviews per role."
+  registeredLinguisticApprovals === 235 &&
+    registeredTechnicalApprovals === 235 &&
+    registeredCurrentDualApprovals === 235 &&
+    registeredLinguisticPending === 0 &&
+    registeredTechnicalPending === 0,
+  "The registry must contain 235 current approvals per role, 235 dual approvals, and zero pending reviews."
 );
 assert(
   !registeredDraftActivation.valid &&
     registeredDraftActivation.overlayCount === 235 &&
     registeredDraftActivation.canonicalCount === 382 &&
-    registeredDraftActivation.approvedCount === 210 &&
+    registeredDraftActivation.approvedCount === 235 &&
     registeredDraftActivation.missingIds.length === 147 &&
     !("capability" in registeredDraftActivation),
-  "Combined activation must fail closed at exactly 235/382 drafts, 210 dual approvals, and 147 missing Products."
+  "Combined activation must fail closed at exactly 235/382 drafts, 235 dual approvals, and 147 missing Products."
 );
 assert(
   PERSIAN_PRODUCT_COPY_PUBLICATION_STATE === "disabled",
@@ -13963,12 +14046,8 @@ console.log(
         batch29: {
           entries: registeredBatch29Drafts.length,
           drafts: registeredBatch29DraftRecords,
-          linguisticPending: registeredBatch29Drafts.filter(
-            ({ linguisticReview }) => isPendingReview(linguisticReview)
-          ).length,
-          technicalPending: registeredBatch29Drafts.filter(
-            ({ technicalReview }) => isPendingReview(technicalReview)
-          ).length,
+          approvedRoleRecords: batch29ReviewRoles.length,
+          mutationStaleness: registeredBatch29ApprovalMutationResults,
           publicCanonicalEnglishLtr: true,
         },
         completedThroughBatch21Entries:
