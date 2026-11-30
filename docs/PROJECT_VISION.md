@@ -34,7 +34,34 @@ Principles:
 - The eleven unverified S7-300 records continue to omit public lifecycle in both
   languages.
 
-Current implementation checkpoint (2026-11-28) is `6be8ba001951edd6e2de3956b7bf62d0e186c0a1`.
+Current implementation checkpoint (2026-11-30) is `b5f8020ff1b39011b812bcb6cdf4bb681eb69891`.
+
+[PR #115](https://github.com/Siemiran/Siemiran/pull/115) completed private Batch 29 at
+`b5f8020ff1b39011b812bcb6cdf4bb681eb69891`. Its 25 drafts occupy production positions 255–279
+across seven classic CPU orders, nine G2 signal modules, and nine G2 signal
+boards. Technical approval covers exact order identity and product type.
+See [DATABASE.md](DATABASE.md#2026-11-30---batch-29-private-product-copy-checkpoint-current-state) for bindings, stored hashes, and evidence.
+
+Batches 01–29 are complete privately. The catalog contains 382 Products
+(186 S7-1200 and 196 S7-300), with 235 private drafts, 235 current approvals
+per role, 235 current dual approvals, zero pending reviews, and 147 products
+without drafts. Activation remains invalid at `235/235/147` (drafts, dual
+approvals, missing drafts). Capability is absent, active overlays are 0/382,
+publication is disabled, and public FA/EN Product copy resolves to canonical
+English/LTR. Launch requires 382/382 current dual approvals and separate
+authorization.
+
+Technical-token overrides remain `10/20/7` (Products, assignments, unique
+strings), with an empty global allowlist. The eleven public lifecycle omissions
+and the separate S7-300 provenance classification (185 verified and 11
+explicitly unverified) remain in effect.
+
+Batch 29 had a scope of 25 products. The standard batch size remains undecided.
+Batch 30 remains unstarted and its selection, readiness, and scope require
+separate authorization. The dedicated completed-copy website inspection remains
+pending, and Admin Panel and Automation remain gated.
+
+Historical Batch 28 checkpoint (`210/210/172`).
 
 [PR #113](https://github.com/Siemiran/Siemiran/pull/113) completed private Batch 28 at
 `6be8ba001951edd6e2de3956b7bf62d0e186c0a1`. The 25 classic S7-1200 CPU drafts occupy
@@ -390,7 +417,7 @@ Historical Batch 16 checkpoint (80/302): [PR #89](https://github.com/Siemiran/Si
 completed one mixed analog input/output and four interface-module entries.
 Its exact MLFB/type-only scope, exclusions and evidence qualifications remain in
 [DATABASE.md](DATABASE.md#2026-11-20---batch-16-private-product-copy-checkpoint-historical-snapshot).
-Batch 27 and earlier counts are historical. Batch 28 is current.
+Batch 28 and earlier counts are historical. Batch 29 is current.
 
 After Persian Product-copy completion, the dedicated local visual and functional
 website inspection with the maintainer remains pending: FA/EN switching,

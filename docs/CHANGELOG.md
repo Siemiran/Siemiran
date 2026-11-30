@@ -3,6 +3,68 @@
 This file records completed repository changes. The newest entry records the
 current implementation baseline; older dated entries are historical snapshots.
 
+## 2026-11-30 - PR #115: Complete Batch 29 Private Drafts and Dual Approvals
+
+- [PR #115](https://github.com/Siemiran/Siemiran/pull/115) merged as `feat: add Batch 29 Persian product copy`
+  at `2026-11-30 18:16:58 UTC` / `2026-11-30 21:46:58 Asia/Tehran`.
+  Squash `b5f8020ff1b39011b812bcb6cdf4bb681eb69891` has sole parent
+  `a7549b05405030e45dbaf958c29146ca38f6fdfe`. Approved head `4d29562487e729e7eb0794bc78322da314c184b1`
+  and squash share tree `2f5fdc4956960ba1b90970f3ff8ce639416dc6d3`.
+  Reviewed draft `bc8c599f12871d98e10808e27fc01a4247f5ec4e` has tree
+  `82eaee8426c0701d545a1bde49e45742a06a6fb4`.
+- The registry changed by `+290/−0` and the verifier by `+547/−13`, totaling
+  `+837/−13`. Both file modes remain `100644`. The 25 orders at positions
+  255–279 cover seven classic CPUs, nine G2 signal modules, and nine G2 signal
+  boards. Technical approvals cover exact order identity and product type only.
+  [DATABASE.md](DATABASE.md#2026-11-30---batch-29-private-product-copy-checkpoint-current-state)
+- `2026-11-30T18:01:18.113Z` is the UTC registry recording time for 25
+  linguistic and 25 technical approval records under `Siemiran`. Both roles bind
+  each stored hash and cite the supplied review of draft
+  `bc8c599f12871d98e10808e27fc01a4247f5ec4e`. This time records registry entry.
+  GitHub showed zero submitted reviews at merge.
+- Approval recording preserved all 235 draft payloads, provenance values, hashes,
+  and registry positions, plus all 420 earlier review records. Each of the
+  25 text and 25 segment-kind mutation cases made both roles stale.
+- The catalog contains 382 Products, with 235 private drafts, 235 current approvals
+  per role, 235 dual approvals, zero pending reviews, and 147 products without
+  drafts. Activation remains invalid at `235/235/147`, capability is absent,
+  active overlays are 0/382, publication is disabled, and public FA/EN Product
+  copy remains canonical English/LTR.
+- Overrides remain `10/20/7` with an empty global allowlist. The eleven public
+  lifecycle omissions, 382/382 current dual-approval gate, and separate launch
+  authorization remain in effect. Batch 30 remains unstarted.
+- The single head-guarded squash, main-only fetch, local switch, and
+  fast-forward passed. Feature refs and `origin/HEAD` were preserved.
+  Base-to-squash, index, and worktree whitespace checks passed.
+
+### Batch 29 experiment observations
+
+| Reported run | Result | Wall time |
+| --- | --- | --- |
+| Draft-stage production build, attempt 1 | Exit `1` during type checking | 5m 50s |
+| Draft-stage production build, attempt 2 | Exit `0`, 774/774 static pages | 4m 40s |
+| Draft-stage standalone TypeScript, attempt 1 | Exit `2` during type checking | 68.2 s |
+| Draft-stage standalone TypeScript, attempt 2 | Exit `0` | 64.5 s |
+| Approval-stage `validate:product-copy` | Exit `0` on first attempt | 22.5 s |
+| Approval-stage focused ESLint | Exit `0` on first attempt | 3m 17s |
+| Approval-stage standalone TypeScript | Exit `0` on first attempt before the build | 85.8 s |
+| Approval-stage production build | Exit `0` on first attempt, 774/774 static pages | 4m 42s |
+
+Draft validation required two typing corrections. First, the draft helper's
+return annotation widened the inferred review type and caused a Batch 19
+check to lose its note guarantee. Preserving the literal pending type exposed
+a second issue in the Batch 28 slice, which needed to assert both approvals
+before reading their metadata. The validator reports across the draft-stage
+reruns matched byte for byte. The approval-stage checks passed on their first
+attempts. The scope of Batch 29 was 25 products. The standard batch size
+remains undecided.
+
+**PASS (REUSED)** — Exact reviewed-tree equality carries the approval-stage
+checks to the squash. Application content is unchanged in this reconciliation.
+Implementation remote CI is a separate observation. The reviewed head and
+squash each returned aggregate `pending` with zero status contexts, check runs,
+or Actions runs. A remote CI pass was **NOT OBSERVED**.
+
 ## 2026-11-28 - PR #113: Complete Batch 28 Private Drafts and Dual Approvals
 
 - [PR #113](https://github.com/Siemiran/Siemiran/pull/113) merged as `feat: add Batch 28 Persian product copy`

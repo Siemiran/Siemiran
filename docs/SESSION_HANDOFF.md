@@ -1,6 +1,6 @@
 # Siemiran — Session Handoff
 
-Checkpoint **2026-11-28 (Asia/Tehran)**. Private Batch 28 is merged, and this
+Checkpoint **2026-11-30 (Asia/Tehran)**. Private Batch 29 is merged, and this
 handoff records its implementation baseline. Recheck actual refs on resume.
 
 ## Identity and source of truth
@@ -17,6 +17,23 @@ For implemented behavior, use the exact committed source and validation first,
 then merged PR/review evidence, then current repository summaries. Dated older
 snapshots preserve history. Maintainer instructions define authorization; a
 historical next-step statement does not authorize new work.
+
+Merged implementation baseline `b5f8020ff1b39011b812bcb6cdf4bb681eb69891`.
+[PR #115](https://github.com/Siemiran/Siemiran/pull/115) merged at `2026-11-30 18:16:58 UTC` /
+`2026-11-30 21:46:58 Asia/Tehran` with subject
+`feat: add Batch 29 Persian product copy`. Its sole parent is
+`a7549b05405030e45dbaf958c29146ca38f6fdfe`. The approved head `4d29562487e729e7eb0794bc78322da314c184b1`
+and squash share tree `2f5fdc4956960ba1b90970f3ff8ce639416dc6d3`. The reviewed
+draft `bc8c599f12871d98e10808e27fc01a4247f5ec4e` has tree `82eaee8426c0701d545a1bde49e45742a06a6fb4`.
+Implementation scope is registry `+290/−0` and verifier `+547/−13`,
+totaling `+837/−13`, with both modes `100644`. The head-guarded squash,
+main-only fetch, switch, and fast-forward all passed. The local, tracking,
+and live feature refs remain at the approved head. `origin/HEAD` points to
+`origin/main`.
+
+### Historical Batch 28 implementation identity
+
+The Batch 28 checkpoint was `210/210/172`.
 
 Merged implementation baseline `6be8ba001951edd6e2de3956b7bf62d0e186c0a1`.
 [PR #113](https://github.com/Siemiran/Siemiran/pull/113) merged at
@@ -294,21 +311,21 @@ cached remote ref, and on GitHub. Recheck actual refs and worktree on resume.
 
 ## Documentation update map
 
-| File | Batch 28 record |
+| File | Batch 29 record |
 | --- | --- |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Canonical CPU bindings, 50 stale-approval mutation cases, and the public resolver boundary. |
-| [CHANGELOG.md](CHANGELOG.md#2026-11-28---pr-113-complete-batch-28-private-drafts-and-dual-approvals) | PR #113 merge identity, reviewed tree, scope, and experiment timings. |
-| [DATABASE.md](DATABASE.md#2026-11-28---batch-28-private-product-copy-checkpoint-current-state) | 25 exact orders, stored hashes, shared registry recording time, and evidence limits. |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Classic CPU, G2 module, and G2 board bindings, approval staleness, and the public resolver boundary. |
+| [CHANGELOG.md](CHANGELOG.md#2026-11-30---pr-115-complete-batch-29-private-drafts-and-dual-approvals) | PR #115 merge identity, reviewed tree, scope, and experiment timings. |
+| [DATABASE.md](DATABASE.md#2026-11-30---batch-29-private-product-copy-checkpoint-current-state) | 25 exact orders, stored hashes, shared registry recording time, and evidence limits. |
 | [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) | Completed work, current coverage, and validation status. |
 | [PROJECT_STATE.md](PROJECT_STATE.md) | Current baseline, counts, activation and publication state, and validation applicability. |
 | [PROJECT_VISION.md](PROJECT_VISION.md) | Private copy progress and the separate public launch authorization. |
-| [ROADMAP.md](ROADMAP.md) | Completed private batches and the separately authorized Batch 29 workflow. |
+| [ROADMAP.md](ROADMAP.md) | Completed private batches and the separately authorized Batch 30 workflow. |
 | [SESSION_HANDOFF.md](SESSION_HANDOFF.md) | Resume baseline, handoff checks, and stop conditions. |
 
 ### Documentation stop conditions
 
 - Before editing, stop if the worktree or index is dirty, overlapping work is
-  present, or local and live `main`, the reviewed tree, PR #113, or the
+  present, or local and live `main`, the reviewed tree, PR #115, or the
   implementation scope differs from this checkpoint.
 - Before committing or pushing, stop if a current fact, binding, stored hash,
   preserved approval, historical anchor, or local link fails the audit. Also
@@ -317,7 +334,7 @@ cached remote ref, and on GitHub. Recheck actual refs and worktree on resume.
   and that committed bytes match them before push.
 - End this reconciliation after one non-draft documentation PR is open and
   its live head, base, title, body, one-commit scope, and disabled auto-merge
-  are verified. Leave the PR open for review. Batch 29 selection, overlay
+  are verified. Leave the PR open for review. Batch 30 selection, overlay
   activation, and publication require separate authorization.
 
 ## Collaboration and resume policy
@@ -356,16 +373,29 @@ Follow [AGENTS.md](../AGENTS.md): Feature First, repository access, one canonica
 | Current measure | State |
 | --- | --- |
 | Catalog | 382 Products (186 S7-1200 / 196 S7-300) |
-| Private drafts / current linguistic approvals / current technical approvals | 210/382 each |
-| Current dual approvals / pending roles / missing private entries | 210 / zero / 172 |
-| Activation validation / overlayCount / approvedCount / missingIds.length | Invalid / 210 / 210 / 172 |
+| Private drafts / current linguistic approvals / current technical approvals | 235/382 each |
+| Current dual approvals / pending roles / missing private entries | 235 / zero / 147 |
+| Activation validation / overlayCount / approvedCount / missingIds.length | Invalid / 235 / 235 / 147 |
 | Active overlays / activation capability / publication | 0/382 / absent / disabled |
 | Public FA/EN Product copy | Canonical English/LTR |
 | Public activation gate | 382/382 current dual approvals plus separate launch authorization |
 | Overrides | 10 Products / 20 assignments / 7 unique strings (`10/20/7`) |
-| Batch 28 added overrides / global allowlist | Zero / empty |
+| Batch 29 added overrides / global allowlist | Zero / empty |
 | Canonical lifecycle omissions | Exactly eleven, including IM 178-4 |
 | S7-300 lifecycle provenance | 185 Siemens-official verified / 11 explicitly unverified |
+
+Activation remains invalid at `235/235/147` (drafts, dual approvals, missing
+drafts). Batches 01–29 are complete privately. Batch 29 covers 25 orders at
+positions 255–279 across classic CPUs, G2 signal modules, and G2 signal boards.
+The standard batch size remains undecided.
+
+Approval recording preserved all 235 draft payloads, provenance values, hashes,
+and registry positions, plus all 420 earlier review records. Each of the
+25 text and 25 segment-kind mutation cases made both roles stale.
+See [DATABASE.md](DATABASE.md#2026-11-30---batch-29-private-product-copy-checkpoint-current-state) for the stored hashes, `2026-11-30T18:01:18.113Z`
+registry recording time, and evidence. GitHub review status is separate.
+
+Historical Batch 28 checkpoint (`210/210/172`).
 
 Activation remains invalid at `210/210/172` (drafts, dual approvals, missing
 drafts). Batches 01–28 are complete privately. Batch 28 adds 25 classic
@@ -562,9 +592,9 @@ activation is prohibited. Private drafts authorize neither activation nor public
 
 ## Outstanding work and evidence limits
 
-1. Batch 29 remains **unstarted**. Product selection, readiness, and scope
+1. Batch 30 remains **unstarted**. Product selection, readiness, and scope
    require separate approval.
-2. Draft and obtain both approvals for the remaining 172 products through
+2. Draft and obtain both approvals for the remaining 147 products through
    separately authorized batches. Public activation and bilingual SEO remain
    separate future tasks; English indexing, hreflang, and localized sitemap work
    remain deferred.
@@ -776,6 +806,14 @@ Batch 15 evidence limits (exact bindings and printed pages in
   Preserve Batch 14's distinct 7ND02 “4 AI” discrepancy and SIPLUS reader
   limitation without assigning the latter an HTTP status.
 
+Batch 29 uses parsed ST 70 and IC 12 classic CPU rows, plus parsed G2 V4.1 PDF
+and Siemens HTML Table 1 rows for signal modules and boards. Each of the two
+`6AG2` orders has its own compact CPU row. Positions 267, 268, 276, and 277
+keep their module or board bindings and general analog-input labels.
+Visual inspection was **NOT OBSERVED**. See
+[Batch 29 evidence and access limits](DATABASE.md#batch-29-evidence-and-access-limits)
+for the exact parsed sources and access limits.
+
 Batch 28 uses parsed Classic V20 Fail-safe CPUs Table 1 and parsed ST 70 2024
 ordering rows for exact order identity and CPU type. Search indexing located
 the shared sections. Reader HTTP 403 and 404, the mirror transfer timeout,
@@ -934,6 +972,25 @@ verified download/relation population, and owner-selected catalog expansion. See
 [CHANGELOG.md](CHANGELOG.md) for details and dated history.
 
 ## Validation applicability
+
+**PASS (REUSED)** — `validate:product-copy`, focused ESLint, standalone
+TypeScript (`--noEmit --incremental false`), and the production build
+passed on the first approval-stage attempt at reviewed head
+`4d29562487e729e7eb0794bc78322da314c184b1`. The build generated 774/774 static pages.
+The reviewed head and implementation squash share tree
+`2f5fdc4956960ba1b90970f3ff8ce639416dc6d3`. This reconciliation changes documentation
+only. See [CHANGELOG.md](CHANGELOG.md#2026-11-30---pr-115-complete-batch-29-private-drafts-and-dual-approvals) for draft-stage
+corrections and reported timings.
+
+Implementation remote CI is separate. Both the reviewed head and squash had zero
+status contexts, check runs, or Actions runs and aggregate `pending`.
+A remote CI pass was **NOT OBSERVED**.
+
+Approval recording preserved all 235 draft payloads, provenance values, hashes,
+and registry positions, plus all 420 earlier review records. Each of the
+25 text and 25 segment-kind mutation cases made both roles stale.
+
+### Historical Validation - Batch 28
 
 **PASS (REUSED)** — The approval-stage implementation report records
 `validate:product-copy`, focused ESLint, standalone TypeScript
@@ -1545,7 +1602,7 @@ counts and evidence; they are not current coverage or new task executions.
 
 - Record branch, exact HEAD, sole parent/base, index/worktree clean or dirty state,
   and live/local `main` refs. The durable implementation baseline is
-  `6be8ba001951edd6e2de3956b7bf62d0e186c0a1`. Task-specific workflow status and
+  `b5f8020ff1b39011b812bcb6cdf4bb681eb69891`. Task-specific workflow status and
   commit/PR identities belong in the task report rather than this file.
 - Identify existing task branches, patches, and commits before starting; preserve
   identifiable partial work and finish only missing authorized work. If refs or
@@ -1556,7 +1613,7 @@ counts and evidence; they are not current coverage or new task executions.
 - Record validation commands, exit codes, NEW versus REUSED status, exact checked
   content, and evidence limitations. Check Markdown links/anchors, whitespace
   and unchanged outside content; report actual results and final clean state.
-- Batch 29 product selection, readiness, and scope remain unstarted and require
+- Batch 30 product selection, readiness, and scope remain unstarted and require
   separate approval. Overlay activation,
   publication, English indexing and completed-copy website inspection remain
   separately authorized future work.

@@ -1,6 +1,6 @@
 # Siemiran — Roadmap
 
-Baseline: `main` at `6be8ba001951edd6e2de3956b7bf62d0e186c0a1` (2026-11-28)
+Baseline: `main` at `b5f8020ff1b39011b812bcb6cdf4bb681eb69891` (2026-11-30)
 
 This roadmap distinguishes the completed repository baseline from future
 priorities. Ordering expresses current priority, not a finalized implementation
@@ -240,13 +240,18 @@ design or semantic release schedule.
 - [PR #113](https://github.com/Siemiran/Siemiran/pull/113) completed private Batch 28 at
   `6be8ba001951edd6e2de3956b7bf62d0e186c0a1`. The 25 classic CPU orders
   occupy positions 230–254 and remain an experimental cohort. [DATABASE.md](DATABASE.md#2026-11-28---batch-28-private-product-copy-checkpoint-current-state)
-- Batches 01–28 are complete privately. The catalog contains 382 Products.
-  There are 210 private drafts, 210 current approvals per role, 210 current
-  dual approvals, zero pending roles, and 172 products without drafts.
+- Batch 28's `210/210/172` checkpoint is historical.
+- [PR #115](https://github.com/Siemiran/Siemiran/pull/115) completed private Batch 29 at
+  `b5f8020ff1b39011b812bcb6cdf4bb681eb69891`. Its 25 orders occupy positions 255–279
+  across classic CPUs, G2 signal modules, and G2 signal boards. The standard batch
+  size remains undecided. [DATABASE.md](DATABASE.md#2026-11-30---batch-29-private-product-copy-checkpoint-current-state)
+- Batches 01–29 are complete privately. The catalog contains 382 Products.
+  There are 235 private drafts, 235 current approvals per role, 235 current
+  dual approvals, zero pending reviews, and 147 products without drafts.
 - Overrides remain 10 Products / 20 assignments / 7 unique strings with an empty
-  global allowlist. Batches 03–28 added zero overrides. Eleven lifecycle omissions
+  global allowlist. Batches 03–29 added zero overrides. Eleven lifecycle omissions
   and the separate S7-300 provenance classification of 185/11 remain in effect.
-- Activation remains invalid at `210/210/172` (drafts, dual approvals, missing
+- Activation remains invalid at `235/235/147` (drafts, dual approvals, missing
   drafts), with capability absent. Active overlays are 0/382,
   publication is disabled, and public FA/EN copy is canonical English/LTR.
   Complete 382/382 current dual approvals and separate launch authorization
@@ -255,7 +260,7 @@ design or semantic release schedule.
 
 ## Next Resume Workflow
 
-1. Batch 29 remains unstarted. Product selection, readiness, and scope require
+1. Batch 30 remains unstarted. Product selection, readiness, and scope require
    separate approval.
 2. Preserve closed-batch entries with machine comparison, review only affected
    files/evidence, and reuse successful validation while relevant content is unchanged.
@@ -281,9 +286,9 @@ and resume checks.
 
 Throughout drafting and review, canonical technical tokens remain untranslated:
 MLFBs, Product IDs, slugs, part numbers, official model/family names, protocols,
-standards, values, units, and URLs. Batches 01–28 are complete privately.
+standards, values, units, and URLs. Batches 01–29 are complete privately.
 Dated earlier checkpoints retain their historical counts. Future drafting
-requires separately authorized Batch 29 product selection, readiness, and
+requires separately authorized Batch 30 product selection, readiness, and
 independent scope/token review.
 
 After Persian Product-copy completion, perform a dedicated local visual and
@@ -339,8 +344,8 @@ nor publication.
 - Keep CMS, API, database, and cache evaluation as future architecture
   decisions.
 
-Persian Product-copy drafting and review are complete privately for 210/382
-Products, with 172 remaining. The 382/382 current dual-approval gate,
+Persian Product-copy drafting and review are complete privately for 235/382
+Products, with 147 remaining. The 382/382 current dual-approval gate,
 separate activation authorization, atomic publication, maintainer website inspection,
 bilingual SEO activation, inquiry delivery, CI/CD, download population, and
 another Siemens-series expansion are not complete. Consumer integration and

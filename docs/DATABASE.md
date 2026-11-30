@@ -1,9 +1,133 @@
 # Siemiran — Product Database
 
 Repository source of truth: `main` at
-`6be8ba001951edd6e2de3956b7bf62d0e186c0a1` (2026-11-28).
+`b5f8020ff1b39011b812bcb6cdf4bb681eb69891` (2026-11-30).
 
-## 2026-11-28 - Batch 28 Private Product-copy Checkpoint (Current State)
+## 2026-11-30 - Batch 29 Private Product-copy Checkpoint (Current State)
+
+[PR #115](https://github.com/Siemiran/Siemiran/pull/115) merged as `b5f8020ff1b39011b812bcb6cdf4bb681eb69891`. See
+[CHANGELOG.md](CHANGELOG.md#2026-11-30---pr-115-complete-batch-29-private-drafts-and-dual-approvals) for the squash parent, reviewed tree,
+server merge time, implementation scope, and timings.
+
+Each `ai-assisted` draft has identical short and single-paragraph long copy.
+The first segment contains the verbatim `technical` MLFB. The second is a
+`text` segment containing a Persian comma, one space, and the NFC label shown
+below. Linguistic approval covers this exact wording, punctuation, and segmentation.
+
+### Batch 29 bindings and stored approval hashes
+
+| Position | Exact MLFB | Stable Product ID | Canonical variant | Source group / adapter index | Approved Persian type label | Stored approval hash | Parsed ordering row |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 255 | `6AG1215-1HG40-2XB0` | `siemens-s7-1200-cpu-siplus-1215-1hg40-2xb0` | `compact` | Classic CPU / 43 | واحد پردازش مرکزی کامپکت | `sha256:5bae3a203b64f2cdb7c4fc421b3172b42d268a5887ec8d682b733c78fe0f3a4c` | ST 70 2024, p. 3/41, SIPLUS CPU 1215C ordering data |
+| 256 | `6AG1215-1HG40-4XB0` | `siemens-s7-1200-cpu-siplus-1215-1hg40-4xb0` | `compact` | Classic CPU / 44 | واحد پردازش مرکزی کامپکت | `sha256:10af8ea7dc9e4ea0bf8d7b20624dc9d3cb7eba9163c53c9eb54b6bc13223ca86` | ST 70 2024, p. 3/41, SIPLUS CPU 1215C ordering data |
+| 257 | `6AG1215-1HG40-5XB0` | `siemens-s7-1200-cpu-siplus-1215-1hg40-5xb0` | `compact` | Classic CPU / 45 | واحد پردازش مرکزی کامپکت | `sha256:f267ceceaf2601fbaea842ce5196b3e2baca213ee9c97b32fd99b744204a0751` | ST 70 2024, p. 3/41, SIPLUS CPU 1215C ordering data |
+| 258 | `6AG1217-1AG40-2XB0` | `siemens-s7-1200-cpu-siplus-1217-1ag40-2xb0` | `compact` | Classic CPU / 46 | واحد پردازش مرکزی کامپکت | `sha256:88a837e63b27fcaa6fc90fd3f9afbb665808c6bc08ca59688266123203eb80d8` | ST 70 2024, p. 3/47, SIPLUS CPU 1217C ordering data |
+| 259 | `6AG1217-1AG40-5XB0` | `siemens-s7-1200-cpu-siplus-1217-1ag40-5xb0` | `compact` | Classic CPU / 47 | واحد پردازش مرکزی کامپکت | `sha256:4930aa2e8b934d76e6feb42bef75d0f0d770b9722bc00af78f615b765cddc08d` | ST 70 2024, p. 3/47, SIPLUS CPU 1217C ordering data |
+| 260 | `6AG2212-1AE40-1XB0` | `siemens-s7-1200-cpu-siplus-rail-212-1ae40-1xb0` | `compact` | Classic CPU / 48 | واحد پردازش مرکزی کامپکت | `sha256:5631cc9ab53a2c0acd7ec4c46cb4fbcd82c9b998ee42ab93c14b19e3aa151194` | IC 12 2023, p. 6/5, SIPLUS CPU 1212C ordering data |
+| 261 | `6AG2214-1AG40-1XB0` | `siemens-s7-1200-cpu-siplus-rail-214-1ag40-1xb0` | `compact` | Classic CPU / 49 | واحد پردازش مرکزی کامپکت | `sha256:3cb1f02fd2b16f42590b3f2a32730fc317ca1a2049f09ca536a74ced88ec078c` | IC 12 2023, p. 6/9, SIPLUS CPU 1214C ordering data |
+| 262 | `6ES7222-5BH50-0XB0` | `siemens-s7-1200-g2-sm1222-16do` | `digital-output` | G2 signal module / 0 | ماژول سیگنال خروجی دیجیتال | `sha256:35283248d8b1eb00ae3e6df07b092ee2b0163ea0997784a4dc7c52870bd8067b` | G2 V4.1 §B.2, p. 498 and Siemens HTML Signal modules Table 1 · PDF/HTML data rows `2/2` |
+| 263 | `6ES7222-5HH50-0XB0` | `siemens-s7-1200-g2-sm1222-16relay` | `digital-output` | G2 signal module / 1 | ماژول سیگنال خروجی دیجیتال | `sha256:24a88b71d638ba8eb48b99bfbf9cd6200d683ce3b44d3ac994dab3c92c747c72` | G2 V4.1 §B.2, p. 498 and Siemens HTML Signal modules Table 1 · PDF/HTML data rows `3/3` |
+| 264 | `6ES7223-5BH50-0XB0` | `siemens-s7-1200-g2-sm1223-8di8do` | `digital-io` | G2 signal module / 2 | ماژول سیگنال ورودی و خروجی دیجیتال | `sha256:f007566794004079d05ebcfa2de0b9111158815a56eb5e1b3d129b6648343474` | G2 V4.1 §B.2, p. 498 and Siemens HTML Signal modules Table 1 · PDF/HTML data rows `4/4` |
+| 265 | `6ES7223-5PH50-0XB0` | `siemens-s7-1200-g2-sm1223-8di8relay` | `digital-io` | G2 signal module / 3 | ماژول سیگنال ورودی و خروجی دیجیتال | `sha256:0333b316eda478560fc28c211365a18a74736b7cc2a2c9bfdc8cd1b6063ccbb3` | G2 V4.1 §B.2, p. 498 and Siemens HTML Signal modules Table 1 · PDF/HTML data rows `5/5` |
+| 266 | `6ES7231-4HF50-0XB0` | `siemens-s7-1200-g2-sm1231-8ai` | `analog-input` | G2 signal module / 4 | ماژول سیگنال ورودی آنالوگ | `sha256:54d723009e283168c1f83ed49a58cf918f8a2c2640f573b754c26f4537517bca` | G2 V4.1 §B.2, p. 498 and Siemens HTML Signal modules Table 1 · PDF/HTML data rows `9/6` |
+| 267 | `6ES7231-5QF50-0XB0` | `siemens-s7-1200-g2-sm1231-5QF500XB0` | `analog-input` | G2 signal module / 5 | ماژول سیگنال ورودی آنالوگ | `sha256:60f68feb43401d712fee4501e7274a74980f9438b122ec88c1ab241482398b56` | G2 V4.1 §B.2, p. 498 and Siemens HTML Signal modules Table 1 · PDF/HTML data rows `12/9` |
+| 268 | `6ES7231-5PD50-0XB0` | `siemens-s7-1200-g2-sm1231-4ai-rtd` | `analog-input` | G2 signal module / 6 | ماژول سیگنال ورودی آنالوگ | `sha256:0ad938831300549f8056569b6dc1bf750c6a135806a99a0b92934ebcaab22994` | G2 V4.1 §B.2, p. 498 and Siemens HTML Signal modules Table 1 · PDF/HTML data rows `13/10` |
+| 269 | `6ES7232-4HF50-0XB0` | `siemens-s7-1200-g2-sm1232-8ao` | `analog-output` | G2 signal module / 7 | ماژول سیگنال خروجی آنالوگ | `sha256:6dcb63fe9a8150dc7187f3c21ad5790585e3be6942457d9e7bac7e7a5dcbe8a6` | G2 V4.1 §B.2, p. 498 and Siemens HTML Signal modules Table 1 · PDF/HTML data rows `10/7` |
+| 270 | `6ES7233-4HF50-0XB0` | `siemens-s7-1200-g2-sm1233-4ai4ao` | `analog-io` | G2 signal module / 8 | ماژول سیگنال ورودی و خروجی آنالوگ | `sha256:17b610aa0a640020be0e70f83eb7fd1050ce307a50ae1e265832cb9647e60ea8` | G2 V4.1 §B.2, p. 498 and Siemens HTML Signal modules Table 1 · PDF/HTML data rows `11/8` |
+| 271 | `6ES7221-3BF50-0XB0` | `siemens-s7-1200-g2-sb1221-di8-24vdc` | `sb1221-di8-24vdc` | G2 signal board / 0 | برد سیگنال ورودی دیجیتال | `sha256:21b3002d65ce39d9422acdcbae70626a5a3048a7ea4cd4d878834b02693ddb1c` | G2 V4.1 §B.3, p. 499 and Siemens HTML Signal boards Table 1 · PDF/HTML data rows `1/1` |
+| 272 | `6ES7222-5BF50-0XB0` | `siemens-s7-1200-g2-sb1222-dq8-24vdc` | `sb1222-dq8-24vdc` | G2 signal board / 1 | برد سیگنال خروجی دیجیتال | `sha256:a5db94f8c94f4b06827c23b96ece53a947669887633d6f4a55e3c47d61657b26` | G2 V4.1 §B.3, p. 499 and Siemens HTML Signal boards Table 1 · PDF/HTML data rows `2/2` |
+| 273 | `6ES7223-7BF50-0XB0` | `siemens-s7-1200-g2-sb1223-di4-dq4-24vdc` | `sb1223-di4-dq4-24vdc` | G2 signal board / 2 | برد سیگنال ورودی و خروجی دیجیتال | `sha256:bacdc12643b137342582ac76e4196402b6d950d24355bb737dcda4041101315b` | G2 V4.1 §B.3, p. 499 and Siemens HTML Signal boards Table 1 · PDF/HTML data rows `3/3` |
+| 274 | `6ES7223-7AF50-0XB0` | `siemens-s7-1200-g2-sb1223-di4-dq4-5vdc` | `sb1223-di4-dq4-5vdc` | G2 signal board / 3 | برد سیگنال ورودی و خروجی دیجیتال | `sha256:50d11d3047746cd0f6ffe31458da140d5c6309cbfcf533517309923a6373c0f2` | G2 V4.1 §B.3, p. 499 and Siemens HTML Signal boards Table 1 · PDF/HTML data rows `4/4` |
+| 275 | `6ES7231-4HD50-0XB0` | `siemens-s7-1200-g2-sb1231-ai4` | `sb1231-ai4` | G2 signal board / 4 | برد سیگنال ورودی آنالوگ | `sha256:3b53eb5369dc72e5129488bcd6d684dda501530c83af602c464bd78260ff9108` | G2 V4.1 §B.3, p. 499 and Siemens HTML Signal boards Table 1 · PDF/HTML data rows `5/5` |
+| 276 | `6ES7231-5PB50-0XB0` | `siemens-s7-1200-g2-sb1231-rtd-ai2` | `sb1231-rtd-ai2` | G2 signal board / 5 | برد سیگنال ورودی آنالوگ | `sha256:0f9563aa2d84eabc98d6e6572755db8d9919666bfd0bf5f28b4f0fab23fb4ec6` | G2 V4.1 §B.3, p. 499 and Siemens HTML Signal boards Table 1 · PDF/HTML data rows `9/9` |
+| 277 | `6ES7231-5QD50-0XB0` | `siemens-s7-1200-g2-sb1231-tc-ai4` | `sb1231-tc-ai4` | G2 signal board / 6 | برد سیگنال ورودی آنالوگ | `sha256:4a914b440ef99476c022a94ca3c43e65c6f95027ca4bd3efb87e4a5c067a0383` | G2 V4.1 §B.3, p. 499 and Siemens HTML Signal boards Table 1 · PDF/HTML data rows `8/8` |
+| 278 | `6ES7232-4HD50-0XB0` | `siemens-s7-1200-g2-sb1232-ao4` | `sb1232-ao4` | G2 signal board / 7 | برد سیگنال خروجی آنالوگ | `sha256:8a7be2835388c517b3c7b0b39fc1952caec5e38c7f61fc5d2913dbbbaeb4f322` | G2 V4.1 §B.3, p. 499 and Siemens HTML Signal boards Table 1 · PDF/HTML data rows `6/6` |
+| 279 | `6ES7233-4HD50-0XB0` | `siemens-s7-1200-g2-sb1233-ai2-ao2` | `sb1233-ai2-ao2` | G2 signal board / 8 | برد سیگنال ورودی و خروجی آنالوگ | `sha256:003921eb0f50bffe46f5a4581b0d5bfb396389ccc7b929ce33a49a29d686c48b` | G2 V4.1 §B.3, p. 499 and Siemens HTML Signal boards Table 1 · PDF/HTML data rows `7/7` |
+
+The source group and zero-based index identify the order in its canonical
+source array. Positions 255–261 use the [classic CPU source](../apps/web/src/features/products/database/siemens/s7-1200/cpu.ts)
+and [CPU adapter](../apps/web/src/features/products/database/siemens/s7-1200/cpu.adapter.ts).
+Positions 262–270 use the [G2 signal-module source](../apps/web/src/features/products/database/siemens/s7-1200/g2/sm.ts)
+and [signal-module adapter](../apps/web/src/features/products/database/siemens/s7-1200/sm.adapter.ts).
+Positions 271–279 use the [G2 signal-board source](../apps/web/src/features/products/database/siemens/s7-1200/g2/sb.ts)
+and [signal-board adapter](../apps/web/src/features/products/database/siemens/s7-1200/sb.adapter.ts).
+The [registry](../apps/web/src/features/products/copy/product-copy.registry.ts),
+[verifier](../apps/web/src/features/products/copy/product-copy.verify.ts), canonical sources, and reviewed
+implementation agree on these bindings and stored hashes. Position 267 uses
+the case-sensitive ID `siemens-s7-1200-g2-sm1231-5QF500XB0`.
+
+### Batch 29 evidence and access limits
+
+- Positions 255–259 use parsed ordering rows from [Siemens ST 70 2024](https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2024.pdf).
+  Printed p. 3/41 covers CPU 1215C at 255–257 and p. 3/47 covers CPU 1217C at
+  258–259. Search indexing located the sections. The direct PDF returned HTTP
+  403 during readiness.
+- Positions 260 and 261 use their own `6AG2` order rows in parsed
+  [Siemens IC 12 2023](https://cache.industry.siemens.com/dl/files/824/109747824/att_1115550/v1/IC12_EN_2023_WEB_II_202209141408233539.pdf),
+  printed pp. 6/5 (CPU 1212C) and 6/9 (CPU 1214C). Direct SiePortal reads
+  exposed page shells during readiness. A later IC 12 reader request exceeded
+  its size limit. Both approvals cover compact CPU type only.
+- Positions 262–270 use parsed [G2 V4.1](https://cache.industry.siemens.com/dl/files/791/109997791/att_1350879/v1/S71200_G2_system_manual_en-US_en-US.pdf)
+  §B.2, p. 498 and the [Siemens signal-module HTML ordering table](https://docs.tia.siemens.cloud/r/fail_safe_modules_manual_collection_enus_20/device-specific-information/s7-1200-fail-safe-modules/s7-1200-g2-programmable-logic-controller/ordering-information/signal-modules-sms),
+  Table 1. Positions 271–279 use parsed §B.3, p. 499 and the
+  [Siemens signal-board HTML ordering table](https://docs.tia.siemens.cloud/r/fail_safe_modules_manual_collection_enus_20/device-specific-information/s7-1200-fail-safe-modules/s7-1200-g2-programmable-logic-controller/ordering-information/signal-boards-sbs),
+  Table 1. The row pairs above are one-based data rows excluding headers.
+  Positions 267 and 268 are distinct analog-input signal modules. Positions
+  276 and 277 are distinct analog-input signal boards. All four labels describe
+  general analog input.
+- G2 PDF screenshot requests returned HTTP 404 during readiness. Visual inspection
+  was **NOT OBSERVED**. The evidence covers exact order identity and supported
+  product type only. Channel counts, sensor subtypes, electrical and performance
+  specifications, safety or rail certification, application suitability,
+  compatibility, lifecycle, and availability are outside the approval scope.
+
+### Batch 29 approvals and state
+
+`2026-11-30T18:01:18.113Z` is the UTC registry recording time for 25
+linguistic and 25 technical approval records under `Siemiran`. Both roles bind
+each stored hash and cite the supplied review of draft
+`bc8c599f12871d98e10808e27fc01a4247f5ec4e`. This time records registry entry.
+GitHub showed zero submitted reviews at merge.
+
+Approval recording preserved all 235 draft payloads, provenance values, hashes,
+and registry positions, plus all 420 earlier review records. Each of the
+25 text and 25 segment-kind mutation cases made both roles stale.
+
+Batches 01–29 are complete privately. The catalog contains 382 Products
+(186 S7-1200 and 196 S7-300), with 235 private drafts, 235 current approvals
+per role, 235 current dual approvals, zero pending reviews, and 147 products
+without drafts. Activation remains invalid at `235/235/147` (drafts, dual
+approvals, missing drafts). Capability is absent, active overlays are 0/382,
+publication is disabled, and public FA/EN Product copy resolves to canonical
+English/LTR. Launch requires 382/382 current dual approvals and separate
+authorization.
+
+Technical-token overrides remain `10/20/7` (Products, assignments, unique
+strings), with an empty global allowlist. The eleven public lifecycle omissions
+and the separate S7-300 provenance classification (185 verified and 11
+explicitly unverified) remain in effect.
+
+Batch 29 had a scope of 25 products. The standard batch size remains undecided.
+Batch 30 remains unstarted and its selection, readiness, and scope require
+separate authorization. The dedicated completed-copy website inspection remains
+pending, and Admin Panel and Automation remain gated.
+
+**PASS (REUSED)** — `validate:product-copy`, focused ESLint, standalone
+TypeScript (`--noEmit --incremental false`), and the production build
+passed on the first approval-stage attempt at reviewed head
+`4d29562487e729e7eb0794bc78322da314c184b1`. The build generated 774/774 static pages.
+The reviewed head and implementation squash share tree
+`2f5fdc4956960ba1b90970f3ff8ce639416dc6d3`. This reconciliation changes documentation
+only. See [CHANGELOG.md](CHANGELOG.md#2026-11-30---pr-115-complete-batch-29-private-drafts-and-dual-approvals) for draft-stage
+corrections and reported timings.
+
+Implementation remote CI is separate. Both the reviewed head and squash had zero
+status contexts, check runs, or Actions runs and aggregate `pending`.
+A remote CI pass was **NOT OBSERVED**.
+
+<a id="2026-11-28---batch-28-private-product-copy-checkpoint-current-state"></a>
+
+## 2026-11-28 - Batch 28 Private Product-copy Checkpoint (Historical Snapshot)
 
 [PR #113](https://github.com/Siemiran/Siemiran/pull/113) merged as
 `6be8ba001951edd6e2de3956b7bf62d0e186c0a1`. See [CHANGELOG.md](CHANGELOG.md#2026-11-28---pr-113-complete-batch-28-private-drafts-and-dual-approvals) for the
