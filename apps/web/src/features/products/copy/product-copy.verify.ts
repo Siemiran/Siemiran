@@ -14,8 +14,14 @@ import { mapSiemensS71200CPUToProduct } from "../database/siemens/s7-1200/cpu.ad
 import { siemensS71200CPU } from "../database/siemens/s7-1200/cpu";
 import { siemensS71200G2CPU } from "../database/siemens/s7-1200/g2/cpu";
 import { siemensS71200G2PowerModules } from "../database/siemens/s7-1200/g2/pm";
+import { s71200G2SignalBoards } from "../database/siemens/s7-1200/g2/sb";
+import { siemensS71200G2SM } from "../database/siemens/s7-1200/g2/sm";
 import { mapSiemensS71200PowerModuleToProduct } from "../database/siemens/s7-1200/pm.adapter";
 import { siemensS71200PowerModules } from "../database/siemens/s7-1200/pm";
+import { mapSiemensS71200SignalBoardToProduct } from "../database/siemens/s7-1200/sb.adapter";
+import { s71200SignalBoards } from "../database/siemens/s7-1200/sb";
+import { mapSiemensS71200SignalModuleToProduct } from "../database/siemens/s7-1200/sm.adapter";
+import { siemensS71200SM } from "../database/siemens/s7-1200/sm";
 import {
   createComparisonStorageAdapter,
   migrateStoredComparisonIds,
@@ -12799,8 +12805,11 @@ const expectedBatch28ReviewedHashes = [
 const batch28ReviewedDraftCommit = "9d0767a1090181746fa4a40c5c39efe13c50565e";
 const expectedBatch28ApprovalsRecordedAt = "2026-11-28T19:46:09.708Z";
 
-const registeredBatch28Drafts =
-  persianProductCopyDraftRegistry.slice(batch27DraftEnd);
+const batch28DraftEnd = batch27DraftEnd + 25;
+const registeredBatch28Drafts = persianProductCopyDraftRegistry.slice(
+  batch27DraftEnd,
+  batch28DraftEnd
+);
 const registeredBatch28ReviewRoles = registeredBatch28Drafts.flatMap(
   ({ linguisticReview, technicalReview }) => [linguisticReview, technicalReview]
 );
@@ -12884,13 +12893,17 @@ const registeredBatch28DraftRecords = batch28Orders.map((expected, index) => {
     contentHash === expectedBatch28ReviewedHashes[index],
     `Batch 28 must retain the supplied reviewed hash at position ${position}: ${partNumber}`
   );
+  assert(
+    linguisticReview.decision === "approved" &&
+      technicalReview.decision === "approved",
+    `Batch 28 must retain both role approvals: ${partNumber}`
+  );
   for (const [role, review] of [
     ["Linguistic", linguisticReview],
     ["Technical", technicalReview],
   ] as const) {
     assert(
-      review.decision === "approved" &&
-        review.reviewerId === "Siemiran" &&
+      review.reviewerId === "Siemiran" &&
         review.reviewedAt === expectedBatch28ApprovalsRecordedAt &&
         review.reviewedContentHash === contentHash &&
         review.evidenceRef.startsWith(`${role} approval ${reviewReference}`),
@@ -12953,6 +12966,436 @@ const registeredBatch28DraftRecords = batch28Orders.map((expected, index) => {
 const registeredBatch28ApprovalMutationResults =
   verifyTextAndKindApprovalMutations(registeredBatch28Drafts, "Batch 28");
 
+/**
+ * Batch 29 uses parsed order rows for identity and type. Search indexing located
+ * the catalog sections. During readiness, the direct ST 70 PDF returned HTTP
+ * 403, direct SiePortal reads for the two 6AG2 orders exposed only page shells,
+ * and the G2 PDF screenshot requests returned HTTP 404. Visual inspection was
+ * unavailable.
+ *
+ * ST 70 2024: https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2024.pdf
+ * IC 12 2023: https://cache.industry.siemens.com/dl/files/824/109747824/att_1115550/v1/IC12_EN_2023_WEB_II_202209141408233539.pdf
+ * G2 V4.1: https://cache.industry.siemens.com/dl/files/791/109997791/att_1350879/v1/S71200_G2_system_manual_en-US_en-US.pdf
+ * Parsed Siemens HTML module table: https://docs.tia.siemens.cloud/r/fail_safe_modules_manual_collection_enus_20/device-specific-information/s7-1200-fail-safe-modules/s7-1200-g2-programmable-logic-controller/ordering-information/signal-modules-sms
+ * Parsed Siemens HTML board table: https://docs.tia.siemens.cloud/r/fail_safe_modules_manual_collection_enus_20/device-specific-information/s7-1200-fail-safe-modules/s7-1200-g2-programmable-logic-controller/ordering-information/signal-boards-sbs
+ */
+const batch29Evidence = {
+  st1215: "ST 70 2024, p. 3/41, SIPLUS CPU 1215C ordering data",
+  st1217: "ST 70 2024, p. 3/47, SIPLUS CPU 1217C ordering data",
+  ic1212: "IC 12 2023, p. 6/5, SIPLUS CPU 1212C ordering data",
+  ic1214: "IC 12 2023, p. 6/9, SIPLUS CPU 1214C ordering data",
+  modules: "G2 V4.1 §B.2, p. 498 and Siemens HTML Signal modules Table 1",
+  boards: "G2 V4.1 §B.3, p. 499 and Siemens HTML Signal boards Table 1",
+} as const;
+
+const expectedBatch29TypeLabels = {
+  compact: "واحد پردازش مرکزی کامپکت",
+  moduleDigitalOutput: "ماژول سیگنال خروجی دیجیتال",
+  moduleDigitalIo: "ماژول سیگنال ورودی و خروجی دیجیتال",
+  moduleAnalogInput: "ماژول سیگنال ورودی آنالوگ",
+  moduleAnalogOutput: "ماژول سیگنال خروجی آنالوگ",
+  moduleAnalogIo: "ماژول سیگنال ورودی و خروجی آنالوگ",
+  boardDigitalInput: "برد سیگنال ورودی دیجیتال",
+  boardDigitalOutput: "برد سیگنال خروجی دیجیتال",
+  boardDigitalIo: "برد سیگنال ورودی و خروجی دیجیتال",
+  boardAnalogInput: "برد سیگنال ورودی آنالوگ",
+  boardAnalogOutput: "برد سیگنال خروجی آنالوگ",
+  boardAnalogIo: "برد سیگنال ورودی و خروجی آنالوگ",
+} as const;
+
+// Each MLFB is the exact ordering row key. G2 tuples also give the one-based
+// data-row numbers in the PDF and HTML tables respectively, excluding headers.
+// The similar orders at 267, 268, 276, and 277 each map to their own analog-input row.
+const expectedBatch29Catalog = [
+  {
+    sourceGroup: "classic",
+    startPosition: 255,
+    firstSourceIndex: 43,
+    productTypeId: "CPU",
+    seriesId: "S7-1200",
+    orders: [
+      [
+        "6AG1215-1HG40-2XB0",
+        "siemens-s7-1200-cpu-siplus-1215-1hg40-2xb0",
+        "compact",
+        "compact",
+        "st1215",
+      ],
+      [
+        "6AG1215-1HG40-4XB0",
+        "siemens-s7-1200-cpu-siplus-1215-1hg40-4xb0",
+        "compact",
+        "compact",
+        "st1215",
+      ],
+      [
+        "6AG1215-1HG40-5XB0",
+        "siemens-s7-1200-cpu-siplus-1215-1hg40-5xb0",
+        "compact",
+        "compact",
+        "st1215",
+      ],
+      [
+        "6AG1217-1AG40-2XB0",
+        "siemens-s7-1200-cpu-siplus-1217-1ag40-2xb0",
+        "compact",
+        "compact",
+        "st1217",
+      ],
+      [
+        "6AG1217-1AG40-5XB0",
+        "siemens-s7-1200-cpu-siplus-1217-1ag40-5xb0",
+        "compact",
+        "compact",
+        "st1217",
+      ],
+      [
+        "6AG2212-1AE40-1XB0",
+        "siemens-s7-1200-cpu-siplus-rail-212-1ae40-1xb0",
+        "compact",
+        "compact",
+        "ic1212",
+      ],
+      [
+        "6AG2214-1AG40-1XB0",
+        "siemens-s7-1200-cpu-siplus-rail-214-1ag40-1xb0",
+        "compact",
+        "compact",
+        "ic1214",
+      ],
+    ],
+  },
+  {
+    sourceGroup: "signalModule",
+    startPosition: 262,
+    firstSourceIndex: 0,
+    productTypeId: "Signal Module",
+    seriesId: "S7-1200 G2",
+    orders: [
+      [
+        "6ES7222-5BH50-0XB0",
+        "siemens-s7-1200-g2-sm1222-16do",
+        "digital-output",
+        "moduleDigitalOutput",
+        "modules",
+        [2, 2],
+      ],
+      [
+        "6ES7222-5HH50-0XB0",
+        "siemens-s7-1200-g2-sm1222-16relay",
+        "digital-output",
+        "moduleDigitalOutput",
+        "modules",
+        [3, 3],
+      ],
+      [
+        "6ES7223-5BH50-0XB0",
+        "siemens-s7-1200-g2-sm1223-8di8do",
+        "digital-io",
+        "moduleDigitalIo",
+        "modules",
+        [4, 4],
+      ],
+      [
+        "6ES7223-5PH50-0XB0",
+        "siemens-s7-1200-g2-sm1223-8di8relay",
+        "digital-io",
+        "moduleDigitalIo",
+        "modules",
+        [5, 5],
+      ],
+      [
+        "6ES7231-4HF50-0XB0",
+        "siemens-s7-1200-g2-sm1231-8ai",
+        "analog-input",
+        "moduleAnalogInput",
+        "modules",
+        [9, 6],
+      ],
+      [
+        "6ES7231-5QF50-0XB0",
+        "siemens-s7-1200-g2-sm1231-5QF500XB0",
+        "analog-input",
+        "moduleAnalogInput",
+        "modules",
+        [12, 9],
+      ],
+      [
+        "6ES7231-5PD50-0XB0",
+        "siemens-s7-1200-g2-sm1231-4ai-rtd",
+        "analog-input",
+        "moduleAnalogInput",
+        "modules",
+        [13, 10],
+      ],
+      [
+        "6ES7232-4HF50-0XB0",
+        "siemens-s7-1200-g2-sm1232-8ao",
+        "analog-output",
+        "moduleAnalogOutput",
+        "modules",
+        [10, 7],
+      ],
+      [
+        "6ES7233-4HF50-0XB0",
+        "siemens-s7-1200-g2-sm1233-4ai4ao",
+        "analog-io",
+        "moduleAnalogIo",
+        "modules",
+        [11, 8],
+      ],
+    ],
+  },
+  {
+    sourceGroup: "signalBoard",
+    startPosition: 271,
+    firstSourceIndex: 0,
+    productTypeId: "Signal Board",
+    seriesId: "S7-1200 G2",
+    orders: [
+      [
+        "6ES7221-3BF50-0XB0",
+        "siemens-s7-1200-g2-sb1221-di8-24vdc",
+        "sb1221-di8-24vdc",
+        "boardDigitalInput",
+        "boards",
+        [1, 1],
+      ],
+      [
+        "6ES7222-5BF50-0XB0",
+        "siemens-s7-1200-g2-sb1222-dq8-24vdc",
+        "sb1222-dq8-24vdc",
+        "boardDigitalOutput",
+        "boards",
+        [2, 2],
+      ],
+      [
+        "6ES7223-7BF50-0XB0",
+        "siemens-s7-1200-g2-sb1223-di4-dq4-24vdc",
+        "sb1223-di4-dq4-24vdc",
+        "boardDigitalIo",
+        "boards",
+        [3, 3],
+      ],
+      [
+        "6ES7223-7AF50-0XB0",
+        "siemens-s7-1200-g2-sb1223-di4-dq4-5vdc",
+        "sb1223-di4-dq4-5vdc",
+        "boardDigitalIo",
+        "boards",
+        [4, 4],
+      ],
+      [
+        "6ES7231-4HD50-0XB0",
+        "siemens-s7-1200-g2-sb1231-ai4",
+        "sb1231-ai4",
+        "boardAnalogInput",
+        "boards",
+        [5, 5],
+      ],
+      [
+        "6ES7231-5PB50-0XB0",
+        "siemens-s7-1200-g2-sb1231-rtd-ai2",
+        "sb1231-rtd-ai2",
+        "boardAnalogInput",
+        "boards",
+        [9, 9],
+      ],
+      [
+        "6ES7231-5QD50-0XB0",
+        "siemens-s7-1200-g2-sb1231-tc-ai4",
+        "sb1231-tc-ai4",
+        "boardAnalogInput",
+        "boards",
+        [8, 8],
+      ],
+      [
+        "6ES7232-4HD50-0XB0",
+        "siemens-s7-1200-g2-sb1232-ao4",
+        "sb1232-ao4",
+        "boardAnalogOutput",
+        "boards",
+        [6, 6],
+      ],
+      [
+        "6ES7233-4HD50-0XB0",
+        "siemens-s7-1200-g2-sb1233-ai2-ao2",
+        "sb1233-ai2-ao2",
+        "boardAnalogIo",
+        "boards",
+        [7, 7],
+      ],
+    ],
+  },
+] as const;
+
+const batch29SourceGroups = {
+  classic: batch26SourceGroups.classic,
+  signalModule: siemensS71200G2SM.map((source) => ({
+    source,
+    product: mapSiemensS71200SignalModuleToProduct(source),
+  })),
+  signalBoard: s71200G2SignalBoards.map((source) => ({
+    source,
+    product: mapSiemensS71200SignalBoardToProduct(source),
+  })),
+};
+const batch29SourceBindings = [
+  ...batch29SourceGroups.classic,
+  ...batch29SourceGroups.signalModule,
+  ...batch29SourceGroups.signalBoard,
+  ...batch26SourceGroups.g2,
+  ...siemensS71200SM.map((source) => ({
+    source,
+    product: mapSiemensS71200SignalModuleToProduct(source),
+  })),
+  ...s71200SignalBoards.map((source) => ({
+    source,
+    product: mapSiemensS71200SignalBoardToProduct(source),
+  })),
+];
+
+const registeredBatch29Drafts =
+  persianProductCopyDraftRegistry.slice(batch28DraftEnd);
+const batch29ReviewRoles = registeredBatch29Drafts.flatMap(
+  ({ linguisticReview, technicalReview }) => [linguisticReview, technicalReview]
+);
+assert(
+  registeredBatch28DraftRecords.at(-1)?.position === 254 &&
+    registeredBatch29Drafts.length === 25 &&
+    new Set(batch29ReviewRoles).size === 50,
+  "Batch 29 must follow Batch 28 with 25 private drafts and 50 distinct review records."
+);
+
+const registeredBatch29DraftRecords = expectedBatch29Catalog.flatMap(
+  ({
+    sourceGroup,
+    startPosition,
+    firstSourceIndex,
+    productTypeId,
+    seriesId,
+    orders,
+  }) =>
+    orders.map(
+      (
+        [partNumber, productId, variantId, label, evidence, orderingRows],
+        index
+      ) => {
+        const position = startPosition + index;
+        const sourceIndex = firstSourceIndex + index;
+        const product = products[position - 1];
+        const productMatches = products.filter(
+          (candidate) =>
+            candidate.id === productId ||
+            candidate.partNumber === partNumber ||
+            candidate.manufacturerPartNumber === partNumber ||
+            candidate.slug === product?.slug
+        );
+        const sourceMatches = batch29SourceBindings.filter(
+          ({ source, product: mappedProduct }) =>
+            source.id === productId ||
+            source.mlfb === partNumber ||
+            mappedProduct.slug === product?.slug
+        );
+        const [binding] = sourceMatches;
+        assert(
+          sourceMatches.length === 1 &&
+            binding === batch29SourceGroups[sourceGroup][sourceIndex] &&
+            binding.source.id === productId &&
+            binding.source.mlfb === partNumber &&
+            binding.source.variantId === variantId &&
+            productMatches.length === 1 &&
+            product === productMatches[0] &&
+            product.id === productId &&
+            product.partNumber === partNumber &&
+            product.manufacturerPartNumber === partNumber &&
+            product.variantId === variantId &&
+            product.productTypeId === productTypeId &&
+            product.seriesId === seriesId &&
+            JSON.stringify(binding.product) === JSON.stringify(product),
+          `Batch 29 position ${position} must retain its exact ${sourceGroup} adapter binding: ${partNumber}`
+        );
+        assert(
+          deriveAllowedTechnicalTokens(product).has(partNumber) &&
+            reviewedGlobalTechnicalTokens.length === 0 &&
+            reviewedTechnicalTokenOverrides.every(
+              (override) => override.productId !== productId
+            ),
+          `Batch 29 MLFB must be eligible without a token override: ${partNumber}`
+        );
+
+        const entry = registeredBatch29Drafts[position - 255];
+        const textSegment = `، ${expectedBatch29TypeLabels[label]}`;
+        const expectedSegments = [
+          { kind: "technical", value: partNumber },
+          { kind: "text", value: textSegment },
+        ];
+        assert(
+          entry?.productId === productId &&
+            entry.provenance === "ai-assisted" &&
+            textSegment === textSegment.normalize("NFC") &&
+            JSON.stringify(entry.shortDescription) ===
+              JSON.stringify(expectedSegments) &&
+            JSON.stringify(entry.description) ===
+              JSON.stringify([expectedSegments]),
+          `Batch 29 position ${position} must have the exact order and identical two-segment paragraphs: ${partNumber}`
+        );
+        const { linguisticReview, technicalReview } = entry;
+        assert(
+          [linguisticReview, technicalReview].every(
+            (review) =>
+              isPendingReview(review) && Object.keys(review).length === 1
+          ),
+          `Batch 29 must have two pending reviews: ${partNumber}`
+        );
+
+        for (const locale of ["fa", "en"] as const) {
+          const resolved = resolveProductCopy(product, locale);
+          const publicCopy = createPublicProductCardCopyDTO(resolved);
+          assert(
+            resolved.source === "canonical-en" &&
+              serializeProductCopyParagraph(resolved.shortDescription) ===
+                product.shortDescription &&
+              resolved.description
+                .map(serializeProductCopyParagraph)
+                .join("\n") === (product.description ?? "") &&
+              publicCopy.language === "en" &&
+              publicCopy.direction === "ltr",
+            `Batch 29 public ${locale} copy must remain canonical English/LTR: ${partNumber}`
+          );
+        }
+
+        return {
+          position,
+          productId,
+          partNumber,
+          variantId,
+          sourceGroup,
+          sourceIndex,
+          productTypeId,
+          source: batch29Evidence[evidence],
+          orderingRows: orderingRows && {
+            pdf: orderingRows[0],
+            html: orderingRows[1],
+          },
+          draftText: serializeProductCopyParagraphForSearch(
+            entry.shortDescription
+          ),
+          contentHash: createProductCopyContentHash(entry),
+          linguisticReview: linguisticReview.decision,
+          technicalReview: technicalReview.decision,
+        };
+      }
+    )
+);
+assert(
+  registeredBatch29DraftRecords.length === registeredBatch29Drafts.length &&
+    registeredBatch29DraftRecords.every(
+      ({ position }, index) => position === 255 + index
+    ),
+  "Batch 29 must cover positions 255–279 in catalog order."
+);
+
 const registeredCompletedBatchDrafts = persianProductCopyDraftRegistry.filter(
   (entry) => expectedCompletedBatchProductIdSet.has(entry.productId)
 );
@@ -12987,7 +13430,8 @@ assert(
     batch25DraftEnd === 165 &&
     batch26DraftEnd === 175 &&
     batch27DraftEnd === 185 &&
-    persianProductCopyDraftRegistry.length === 210 &&
+    batch28DraftEnd === 210 &&
+    persianProductCopyDraftRegistry.length === 235 &&
     registeredBatch01Drafts.length === 5 &&
     JSON.stringify(registeredBatch01DraftBindings) ===
       JSON.stringify(expectedBatch01DraftProducts),
@@ -13145,18 +13589,18 @@ assert(
   registeredLinguisticApprovals === 210 &&
     registeredTechnicalApprovals === 210 &&
     registeredCurrentDualApprovals === 210 &&
-    registeredLinguisticPending === 0 &&
-    registeredTechnicalPending === 0,
-  "The registry must contain 210 current dual approvals and zero pending reviews per role."
+    registeredLinguisticPending === 25 &&
+    registeredTechnicalPending === 25,
+  "The registry must contain 210 current dual approvals and 25 pending reviews per role."
 );
 assert(
   !registeredDraftActivation.valid &&
-    registeredDraftActivation.overlayCount === 210 &&
+    registeredDraftActivation.overlayCount === 235 &&
     registeredDraftActivation.canonicalCount === 382 &&
     registeredDraftActivation.approvedCount === 210 &&
-    registeredDraftActivation.missingIds.length === 172 &&
+    registeredDraftActivation.missingIds.length === 147 &&
     !("capability" in registeredDraftActivation),
-  "Combined activation must fail closed at exactly 210/382 drafts, 210 dual approvals, and 172 missing Products."
+  "Combined activation must fail closed at exactly 235/382 drafts, 210 dual approvals, and 147 missing Products."
 );
 assert(
   PERSIAN_PRODUCT_COPY_PUBLICATION_STATE === "disabled",
@@ -13514,6 +13958,17 @@ console.log(
           drafts: registeredBatch28DraftRecords,
           approvedRoleRecords: registeredBatch28ReviewRoles.length,
           mutationStaleness: registeredBatch28ApprovalMutationResults,
+          publicCanonicalEnglishLtr: true,
+        },
+        batch29: {
+          entries: registeredBatch29Drafts.length,
+          drafts: registeredBatch29DraftRecords,
+          linguisticPending: registeredBatch29Drafts.filter(
+            ({ linguisticReview }) => isPendingReview(linguisticReview)
+          ).length,
+          technicalPending: registeredBatch29Drafts.filter(
+            ({ technicalReview }) => isPendingReview(technicalReview)
+          ).length,
           publicCanonicalEnglishLtr: true,
         },
         completedThroughBatch21Entries:
