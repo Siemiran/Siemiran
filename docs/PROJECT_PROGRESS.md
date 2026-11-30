@@ -1,11 +1,40 @@
 # Siemiran — Project Progress
 
 Repository implementation source of truth: merged `main` baseline
-`6be8ba001951edd6e2de3956b7bf62d0e186c0a1`
+`b5f8020ff1b39011b812bcb6cdf4bb681eb69891`
 
-Last synchronized: 2026-11-28 (documentation reconciliation)
+Last synchronized: 2026-11-30 (documentation reconciliation)
 
-## 2026-11-28 - Batch 28 Reconciliation (Current State)
+## 2026-11-30 - Batch 29 Reconciliation (Current State)
+
+[PR #115](https://github.com/Siemiran/Siemiran/pull/115) completed private Batch 29 at
+`b5f8020ff1b39011b812bcb6cdf4bb681eb69891`. Its 25 drafts occupy production positions 255–279
+across seven classic CPU orders, nine G2 signal modules, and nine G2 signal
+boards. Technical approval covers exact order identity and product type.
+See [DATABASE.md](DATABASE.md#2026-11-30---batch-29-private-product-copy-checkpoint-current-state) for bindings, stored hashes, and evidence.
+
+Batches 01–29 are complete privately. The catalog contains 382 Products
+(186 S7-1200 and 196 S7-300), with 235 private drafts, 235 current approvals
+per role, 235 current dual approvals, zero pending reviews, and 147 products
+without drafts. Activation remains invalid at `235/235/147` (drafts, dual
+approvals, missing drafts). Capability is absent, active overlays are 0/382,
+publication is disabled, and public FA/EN Product copy resolves to canonical
+English/LTR. Launch requires 382/382 current dual approvals and separate
+authorization.
+
+Technical-token overrides remain `10/20/7` (Products, assignments, unique
+strings), with an empty global allowlist. The eleven public lifecycle omissions
+and the separate S7-300 provenance classification (185 verified and 11
+explicitly unverified) remain in effect.
+
+Batch 29 had a scope of 25 products. The standard batch size remains undecided.
+Batch 30 remains unstarted and its selection, readiness, and scope require
+separate authorization. The dedicated completed-copy website inspection remains
+pending, and Admin Panel and Automation remain gated.
+
+<a id="2026-11-28---batch-28-reconciliation-current-state"></a>
+
+## 2026-11-28 - Batch 28 Reconciliation (Historical Snapshot)
 
 [PR #113](https://github.com/Siemiran/Siemiran/pull/113) completed private Batch 28 at
 `6be8ba001951edd6e2de3956b7bf62d0e186c0a1`. The 25 classic S7-1200 CPU drafts occupy
@@ -1110,9 +1139,9 @@ the inventory before this approved deletion, not a valid current record.
   values and Product-description presentation
 
 The Product-copy infrastructure is implemented and all intended consumers now
-use its resolver/presentation boundary. The private registry contains 210/382
-drafts and 210/382 current approvals per role, with 210 current dual approvals,
-zero pending roles, and 172 products without drafts.
+use its resolver/presentation boundary. The private registry contains 235/382
+drafts and 235/382 current approvals per role, with 235 current dual approvals,
+zero pending reviews, and 147 products without drafts.
 Active overlays remain 0/382, no activation capability exists, and publication
 remains disabled. Further controlled private drafting, the exact 382/382
 activation gate, English indexing activation, reciprocal hreflang, and
@@ -1130,8 +1159,8 @@ localized sitemap coverage remain future gates.
   approvals
 - Exact 382/382 atomic activation gate and exact-eleven lifecycle-omission
   invariant
-- Private 210/382 registry with 210 current dual approvals, zero pending roles,
-  and 172 products without drafts. Active coverage remains 0/382,
+- Private 235/382 registry with 235 current dual approvals, zero pending reviews,
+  and 147 products without drafts. Active coverage remains 0/382,
   publication remains disabled, and its resolver/presentation boundary is
   connected to all intended consumers
 
@@ -1476,6 +1505,25 @@ after Task Y merge.
 - Delivery or persistence workflow: PARTIAL / NOT ESTABLISHED
 
 ## Quality Progress
+
+**PASS (REUSED)** — `validate:product-copy`, focused ESLint, standalone
+TypeScript (`--noEmit --incremental false`), and the production build
+passed on the first approval-stage attempt at reviewed head
+`4d29562487e729e7eb0794bc78322da314c184b1`. The build generated 774/774 static pages.
+The reviewed head and implementation squash share tree
+`2f5fdc4956960ba1b90970f3ff8ce639416dc6d3`. This reconciliation changes documentation
+only. See [CHANGELOG.md](CHANGELOG.md#2026-11-30---pr-115-complete-batch-29-private-drafts-and-dual-approvals) for draft-stage
+corrections and reported timings.
+
+Implementation remote CI is separate. Both the reviewed head and squash had zero
+status contexts, check runs, or Actions runs and aggregate `pending`.
+A remote CI pass was **NOT OBSERVED**.
+
+Approval recording preserved all 235 draft payloads, provenance values, hashes,
+and registry positions, plus all 420 earlier review records. Each of the
+25 text and 25 segment-kind mutation cases made both roles stale.
+
+### Historical Validation - Batch 28
 
 **PASS (REUSED)** — The approval-stage implementation report records
 `validate:product-copy`, focused ESLint, standalone TypeScript
@@ -1901,14 +1949,14 @@ verified, while 11 records are explicitly `unverified` and expose no public
 lifecycle value. Product integration is not pending.
 
 The Product-copy resolver/presentation boundary is verified and connected to
-all intended consumers. Batches 01–28 are complete privately, with 210/382
-drafts, 210 current approvals per role, 210 dual approvals, zero pending
-roles, and 172 products without drafts. Technical-token overrides remain
+all intended consumers. Batches 01–29 are complete privately, with 235/382
+drafts, 235 current approvals per role, 235 dual approvals, zero pending
+reviews, and 147 products without drafts. Technical-token overrides remain
 10 Products, 20 assignments, and 7 unique strings, with an empty global
-allowlist. Batches 03–28 added none. Activation remains invalid at
-`210/210/172`, with capability absent, active overlays at 0/382, and
+allowlist. Batches 03–29 added none. Activation remains invalid at
+`235/235/147`, with capability absent, active overlays at 0/382, and
 publication disabled. Public FA/EN Product copy resolves to canonical
-English/LTR while Persian UI localization remains active. Batch 29 remains
+English/LTR while Persian UI localization remains active. Batch 30 remains
 unstarted and requires separate selection, readiness, and scope authorization.
 Admin Panel and Automation remain gated. The complete 382/382 gate and separately authorized
 atomic public activation remain pending,

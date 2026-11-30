@@ -1,6 +1,6 @@
 # Siemiran — Current Architecture
 
-Implementation base: `main` at `6be8ba001951edd6e2de3956b7bf62d0e186c0a1` (2026-11-28)
+Implementation base: `main` at `b5f8020ff1b39011b812bcb6cdf4bb681eb69891` (2026-11-30)
 
 Current checkpoint and resume workflow: [SESSION_HANDOFF.md](SESSION_HANDOFF.md).
 
@@ -279,6 +279,33 @@ for merge identity, and [SESSION_HANDOFF.md](SESSION_HANDOFF.md) for resume fact
 
 Batch 17's 85/297 checkpoint is historical; its records and evidence limits
 remain in the linked historical record.
+
+[PR #115](https://github.com/Siemiran/Siemiran/pull/115) completed private Batch 29 at
+`b5f8020ff1b39011b812bcb6cdf4bb681eb69891`. Its 25 drafts occupy production positions 255–279
+across seven classic CPU orders, nine G2 signal modules, and nine G2 signal
+boards. Technical approval covers exact order identity and product type.
+See [DATABASE.md](DATABASE.md#2026-11-30---batch-29-private-product-copy-checkpoint-current-state) for bindings, stored hashes, and evidence.
+
+Batches 01–29 are complete privately. The catalog contains 382 Products
+(186 S7-1200 and 196 S7-300), with 235 private drafts, 235 current approvals
+per role, 235 current dual approvals, zero pending reviews, and 147 products
+without drafts. Activation remains invalid at `235/235/147` (drafts, dual
+approvals, missing drafts). Capability is absent, active overlays are 0/382,
+publication is disabled, and public FA/EN Product copy resolves to canonical
+English/LTR. Launch requires 382/382 current dual approvals and separate
+authorization.
+
+Technical-token overrides remain `10/20/7` (Products, assignments, unique
+strings), with an empty global allowlist. The eleven public lifecycle omissions
+and the separate S7-300 provenance classification (185 verified and 11
+explicitly unverified) remain in effect.
+
+Batch 29 had a scope of 25 products. The standard batch size remains undecided.
+Batch 30 remains unstarted and its selection, readiness, and scope require
+separate authorization. The dedicated completed-copy website inspection remains
+pending, and Admin Panel and Automation remain gated.
+
+Historical Batch 28 checkpoint (`210/210/172`).
 
 [PR #113](https://github.com/Siemiran/Siemiran/pull/113) completed private Batch 28 at
 `6be8ba001951edd6e2de3956b7bf62d0e186c0a1`. The 25 classic S7-1200 CPU drafts occupy
@@ -641,6 +668,10 @@ Batch 28 preserves the first 185 registry entries and verifies 25 new classic
 CPU bindings in consecutive catalog order. The verifier pins all 25 reviewed
 hashes and both current approvals per order. All 50 text and segment-kind
 mutation cases made both approvals stale.
+Batch 29 preserves all 210 earlier registry entries and verifies 25 exact
+bindings across the classic CPU, G2 signal-module, and G2 signal-board adapters.
+The verifier pins the reviewed hash for both roles per order. Each of the 25 text and 25
+segment-kind mutations makes both roles stale.
 Batch 14's 70/312, Batch 13's 65/317 and Batch 12's 60/322 checkpoints
 are historical. Batch 11 recorded 55/327.
 Dated Batch 01–10 checkpoints retain 5/10/15/20/25/30/35/40/45/50 entries and
