@@ -1926,6 +1926,38 @@ function createBatch30ApprovedDraft(
   } as const satisfies PersianProductCopyOverlay;
 }
 
+const batch31TypeLabels = {
+  moduleAnalogIo: "ماژول سیگنال ورودی و خروجی آنالوگ",
+  moduleDigitalInput: "ماژول سیگنال ورودی دیجیتال",
+  moduleDigitalOutput: "ماژول سیگنال خروجی دیجیتال",
+  moduleDigitalIo: "ماژول سیگنال ورودی و خروجی دیجیتال",
+  boardDigitalInput: "برد سیگنال ورودی دیجیتال",
+  boardDigitalOutput: "برد سیگنال خروجی دیجیتال",
+  boardDigitalIo: "برد سیگنال ورودی و خروجی دیجیتال",
+  boardAnalogInput: "برد سیگنال ورودی آنالوگ",
+  boardAnalogOutput: "برد سیگنال خروجی آنالوگ",
+} as const;
+
+function createBatch31Draft(
+  productId: string,
+  partNumber: string,
+  typeLabel: string
+) {
+  const copy = [
+    { kind: "technical", value: partNumber },
+    { kind: "text", value: `، ${typeLabel}` },
+  ] as const satisfies ProductCopyParagraph;
+
+  return {
+    productId,
+    shortDescription: copy,
+    description: [copy],
+    provenance: "ai-assisted",
+    linguisticReview: { decision: "pending" },
+    technicalReview: { decision: "pending" },
+  } as const satisfies PersianProductCopyOverlay;
+}
+
 export const persianProductCopyDraftRegistry = [
   {
     productId: "siemens-s7-1200-cpu-211-1ae40",
@@ -6563,5 +6595,134 @@ export const persianProductCopyDraftRegistry = [
     batch30TypeLabels.analogIo,
     "sha256:54813c82644c800b203d189f1f7b0e86baebf0471656d2e25e51e5460fa16435",
     ["C"]
+  ),
+  // Batch 31: classic SM 1234, position 305.
+  createBatch31Draft(
+    "siemens-s7-1200-sm1234-4HE320XB0",
+    "6ES7234-4HE32-0XB0",
+    batch31TypeLabels.moduleAnalogIo
+  ),
+  // SIPLUS signal modules, positions 306–317.
+  createBatch31Draft(
+    "siemens-6ag12211bf324xb0",
+    "6AG1221-1BF32-4XB0",
+    batch31TypeLabels.moduleDigitalInput
+  ),
+  createBatch31Draft(
+    "siemens-6ag12211bh324xb0",
+    "6AG1221-1BH32-4XB0",
+    batch31TypeLabels.moduleDigitalInput
+  ),
+  createBatch31Draft(
+    "siemens-6ag12221bf324xb0",
+    "6AG1222-1BF32-4XB0",
+    batch31TypeLabels.moduleDigitalOutput
+  ),
+  createBatch31Draft(
+    "siemens-6ag12221bh324xb0",
+    "6AG1222-1BH32-4XB0",
+    batch31TypeLabels.moduleDigitalOutput
+  ),
+  createBatch31Draft(
+    "siemens-6ag12221hf324xb0",
+    "6AG1222-1HF32-4XB0",
+    batch31TypeLabels.moduleDigitalOutput
+  ),
+  createBatch31Draft(
+    "siemens-6ag12221hh324xb0",
+    "6AG1222-1HH32-4XB0",
+    batch31TypeLabels.moduleDigitalOutput
+  ),
+  createBatch31Draft(
+    "siemens-6ag12221xf324xb0",
+    "6AG1222-1XF32-4XB0",
+    batch31TypeLabels.moduleDigitalOutput
+  ),
+  createBatch31Draft(
+    "siemens-6ag12231bh324xb0",
+    "6AG1223-1BH32-4XB0",
+    batch31TypeLabels.moduleDigitalIo
+  ),
+  createBatch31Draft(
+    "siemens-6ag12231bl324xb0",
+    "6AG1223-1BL32-4XB0",
+    batch31TypeLabels.moduleDigitalIo
+  ),
+  createBatch31Draft(
+    "siemens-6ag12231ph324xb0",
+    "6AG1223-1PH32-4XB0",
+    batch31TypeLabels.moduleDigitalIo
+  ),
+  createBatch31Draft(
+    "siemens-6ag12231pl324xb0",
+    "6AG1223-1PL32-4XB0",
+    batch31TypeLabels.moduleDigitalIo
+  ),
+  createBatch31Draft(
+    "siemens-6ag12231qh324xb0",
+    "6AG1223-1QH32-4XB0",
+    batch31TypeLabels.moduleDigitalIo
+  ),
+  // Classic SIMATIC signal boards, positions 318–328.
+  createBatch31Draft(
+    "siemens-s7-1200-sb1221-di4-24vdc-200khz-3bd30-0xb0",
+    "6ES7221-3BD30-0XB0",
+    batch31TypeLabels.boardDigitalInput
+  ),
+  createBatch31Draft(
+    "siemens-s7-1200-sb1221-di4-5vdc-200khz-3ad30-0xb0",
+    "6ES7221-3AD30-0XB0",
+    batch31TypeLabels.boardDigitalInput
+  ),
+  createBatch31Draft(
+    "siemens-s7-1200-sb1222-dq4-24vdc-200khz-1bd30-0xb0",
+    "6ES7222-1BD30-0XB0",
+    batch31TypeLabels.boardDigitalOutput
+  ),
+  createBatch31Draft(
+    "siemens-s7-1200-sb1222-dq4-5vdc-200khz-1ad30-0xb0",
+    "6ES7222-1AD30-0XB0",
+    batch31TypeLabels.boardDigitalOutput
+  ),
+  createBatch31Draft(
+    "siemens-s7-1200-sb1223-di2-do2-0bd30-0xb0",
+    "6ES7223-0BD30-0XB0",
+    batch31TypeLabels.boardDigitalIo
+  ),
+  createBatch31Draft(
+    "siemens-s7-1200-sb1223-di2-do2-24vdc-200khz-3bd30-0xb0",
+    "6ES7223-3BD30-0XB0",
+    batch31TypeLabels.boardDigitalIo
+  ),
+  createBatch31Draft(
+    "siemens-s7-1200-sb1223-di2-do2-5vdc-200khz-3ad30-0xb0",
+    "6ES7223-3AD30-0XB0",
+    batch31TypeLabels.boardDigitalIo
+  ),
+  createBatch31Draft(
+    "siemens-s7-1200-sb1231-ai1-4ha30-0xb0",
+    "6ES7231-4HA30-0XB0",
+    batch31TypeLabels.boardAnalogInput
+  ),
+  createBatch31Draft(
+    "siemens-s7-1200-sb1231-ai1-rtd-5pa30-0xb0",
+    "6ES7231-5PA30-0XB0",
+    batch31TypeLabels.boardAnalogInput
+  ),
+  createBatch31Draft(
+    "siemens-s7-1200-sb1231-ai1-tc-5qa30-0xb0",
+    "6ES7231-5QA30-0XB0",
+    batch31TypeLabels.boardAnalogInput
+  ),
+  createBatch31Draft(
+    "siemens-s7-1200-sb1232-ao1-4ha30-0xb0",
+    "6ES7232-4HA30-0XB0",
+    batch31TypeLabels.boardAnalogOutput
+  ),
+  // SIPLUS signal board, position 329.
+  createBatch31Draft(
+    "siemens-siplus-s7-1200-sb1221-di4-5vdc-3ad30-5xb0",
+    "6AG1221-3AD30-5XB0",
+    batch31TypeLabels.boardDigitalInput
   ),
 ] as const satisfies readonly PersianProductCopyOverlay[];
