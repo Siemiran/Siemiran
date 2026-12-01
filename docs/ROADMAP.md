@@ -1,6 +1,6 @@
 # Siemiran — Roadmap
 
-Baseline: `main` at `b5f8020ff1b39011b812bcb6cdf4bb681eb69891` (2026-11-30)
+Baseline: `main` at `c11a5e4e983761a229149a9ed5229009144f5a3f` (2026-12-01)
 
 This roadmap distinguishes the completed repository baseline from future
 priorities. Ordering expresses current priority, not a finalized implementation
@@ -245,13 +245,18 @@ design or semantic release schedule.
   `b5f8020ff1b39011b812bcb6cdf4bb681eb69891`. Its 25 orders occupy positions 255–279
   across classic CPUs, G2 signal modules, and G2 signal boards. The standard batch
   size remains undecided. [DATABASE.md](DATABASE.md#2026-11-30---batch-29-private-product-copy-checkpoint-current-state)
-- Batches 01–29 are complete privately. The catalog contains 382 Products.
-  There are 235 private drafts, 235 current approvals per role, 235 current
-  dual approvals, zero pending reviews, and 147 products without drafts.
-- Overrides remain 10 Products / 20 assignments / 7 unique strings with an empty
-  global allowlist. Batches 03–29 added zero overrides. Eleven lifecycle omissions
-  and the separate S7-300 provenance classification of 185/11 remain in effect.
-- Activation remains invalid at `235/235/147` (drafts, dual approvals, missing
+- Batch 29's `235/235/147` checkpoint is historical.
+- [PR #117](https://github.com/Siemiran/Siemiran/pull/117) completed private Batch 30 at
+  `c11a5e4e983761a229149a9ed5229009144f5a3f`. Its 25 classic S7-1200 signal-module orders occupy
+  positions 280–304. The standard batch size remains undecided. [DATABASE.md](DATABASE.md#2026-12-01---batch-30-private-product-copy-checkpoint-current-state)
+- Batches 01–30 are complete privately. The catalog contains 382 Products.
+  There are 260 private drafts, 260 current approvals per role, 260 current
+  dual approvals, zero pending roles, and 122 products without drafts.
+- Overrides remain 10 Products / 20 assignments / 7 unique strings (`10/20/7`)
+  with an empty global allowlist. Batches 03–30 added zero overrides. Eleven
+  lifecycle omissions and the separate S7-300 provenance classification of
+  185/11 remain in effect.
+- Activation remains invalid at `260/260/122` (drafts, dual approvals, missing
   drafts), with capability absent. Active overlays are 0/382,
   publication is disabled, and public FA/EN copy is canonical English/LTR.
   Complete 382/382 current dual approvals and separate launch authorization
@@ -260,7 +265,7 @@ design or semantic release schedule.
 
 ## Next Resume Workflow
 
-1. Batch 30 remains unstarted. Product selection, readiness, and scope require
+1. Batch 31 remains unstarted. Product selection, readiness, and scope require
    separate approval.
 2. Preserve closed-batch entries with machine comparison, review only affected
    files/evidence, and reuse successful validation while relevant content is unchanged.
@@ -286,9 +291,9 @@ and resume checks.
 
 Throughout drafting and review, canonical technical tokens remain untranslated:
 MLFBs, Product IDs, slugs, part numbers, official model/family names, protocols,
-standards, values, units, and URLs. Batches 01–29 are complete privately.
+standards, values, units, and URLs. Batches 01–30 are complete privately.
 Dated earlier checkpoints retain their historical counts. Future drafting
-requires separately authorized Batch 30 product selection, readiness, and
+requires separately authorized Batch 31 product selection, readiness, and
 independent scope/token review.
 
 After Persian Product-copy completion, perform a dedicated local visual and
@@ -344,8 +349,8 @@ nor publication.
 - Keep CMS, API, database, and cache evaluation as future architecture
   decisions.
 
-Persian Product-copy drafting and review are complete privately for 235/382
-Products, with 147 remaining. The 382/382 current dual-approval gate,
+Persian Product-copy drafting and review are complete privately for 260/382
+Products, with 122 remaining. The 382/382 current dual-approval gate,
 separate activation authorization, atomic publication, maintainer website inspection,
 bilingual SEO activation, inquiry delivery, CI/CD, download population, and
 another Siemens-series expansion are not complete. Consumer integration and

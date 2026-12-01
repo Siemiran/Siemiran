@@ -1,6 +1,36 @@
 # Siemiran — Project State
 
-## 2026-11-30 - Batch 29 Reconciliation (Current State)
+## 2026-12-01 - Batch 30 Reconciliation (Current State)
+
+[PR #117](https://github.com/Siemiran/Siemiran/pull/117) completed private Batch 30 at
+`c11a5e4e983761a229149a9ed5229009144f5a3f`. The 25 classic S7-1200 signal-module drafts occupy
+production positions 280–304. Technical approval covers exact order identity
+and supported product type. The older 4HE30 order is at position 304, and the
+4HE32 order at position 305 remains excluded.
+See [DATABASE.md](DATABASE.md#2026-12-01---batch-30-private-product-copy-checkpoint-current-state) for bindings, stored hashes, and evidence.
+
+Batches 01–30 are complete privately. The catalog contains 382 Products
+(186 S7-1200 and 196 S7-300), with 260 private drafts, 260 current approvals
+per role, 260 current dual approvals, zero pending roles, and 122 products
+without drafts. Activation remains invalid at `260/260/122` (drafts, dual
+approvals, missing drafts). Capability is absent, active overlays are 0/382,
+publication is disabled, and public FA/EN Product copy resolves to canonical
+English/LTR. Launch requires 382/382 current dual approvals and separate
+authorization.
+
+Technical-token overrides remain `10/20/7` (Products, assignments, unique
+strings), with an empty global allowlist. The eleven public lifecycle omissions
+and the separate S7-300 provenance classification (185 verified and 11
+explicitly unverified) remain in effect.
+
+Batch 30 covered 25 products. The standard batch size remains undecided.
+Batch 31 remains unstarted and its selection, readiness, and scope require
+separate authorization. The dedicated completed-copy website inspection remains
+pending, and Admin Panel and Automation remain gated.
+
+<a id="2026-11-30---batch-29-reconciliation-current-state"></a>
+
+## 2026-11-30 - Batch 29 Reconciliation (Historical Snapshot)
 
 [PR #115](https://github.com/Siemiran/Siemiran/pull/115) completed private Batch 29 at
 `b5f8020ff1b39011b812bcb6cdf4bb681eb69891`. Its 25 drafts occupy production positions 255–279
@@ -1176,9 +1206,9 @@ the inventory before this approved deletion, not a valid current record.
 ## Current Baseline
 
 - Status: Active Development
-- Documentation checkpoint: 2026-11-30. Workflow status is reported separately.
+- Documentation checkpoint: 2026-12-01. Workflow status is reported separately.
 - Implementation base: `main` at
-  `b5f8020ff1b39011b812bcb6cdf4bb681eb69891`
+  `c11a5e4e983761a229149a9ed5229009144f5a3f`
 - No semantic release version is asserted by this document.
 
 ## Current Stack
@@ -1210,7 +1240,7 @@ the inventory before this approved deletion, not a valid current record.
 | --- | --- | --- |
 | Product listing and dynamic detail pages | IMPLEMENTED | Repository-backed listing, static product paths, and not-found handling |
 | Localization foundation | IMPLEMENTED | Persian-first FA/EN routing, matching UI catalogs, one-click equivalent-page switching, locale direction, and temporarily noindexed English routes |
-| Product-copy consumer integration | IMPLEMENTED | All intended consumers use the central resolver/public DTO boundary. Private drafts and both approval roles are 235/382, with 235 current dual approvals, zero pending reviews, and 147 products without drafts. Active overlays remain 0/382, activation capability is absent, and publication is disabled. |
+| Product-copy consumer integration | IMPLEMENTED | All intended consumers use the central resolver/public DTO boundary. Private drafts and both approval roles are 260/382, with 260 current dual approvals, zero pending roles, and 122 products without drafts. Active overlays remain 0/382, activation capability is absent, and publication is disabled. |
 | Search, URL parameters, filters, sorting, pagination | IMPLEMENTED | Category, family, series, and product-type filters; 12-item pagination |
 | Gallery and specifications | IMPLEMENTED | Product gallery/image UI and technical specification rendering |
 | SEO and structured data | IMPLEMENTED | Metadata, canonical/Open Graph/Twitter fields, Product JSON-LD, breadcrumbs, and Breadcrumb JSON-LD |
@@ -1457,6 +1487,24 @@ each milestone was recorded; they are not the current connection state.
   and the Product collection total is 308.
 
 ## Validation at the Documentation Checkpoint
+
+**PASS (REUSED)** — `validate:product-copy`, focused ESLint, standalone
+TypeScript (`--noEmit --incremental false`), and the production build passed
+on the first approval-stage attempt at `3a9bc3bd3bc1d94f471e4a04c6f662343ea99cb3`.
+Standalone TypeScript ran before the build, which generated 774/774 static pages.
+The reviewed head and implementation squash share tree
+`7550136f5150080710a5af30b205ef1f621e2245`. Application content is unchanged by
+this documentation reconciliation. Reported timings are in [CHANGELOG.md](CHANGELOG.md#2026-12-01---pr-117-complete-batch-30-private-drafts-and-dual-approvals).
+
+Implementation remote CI is separate. The approved head and squash each had
+aggregate `pending` with zero status contexts, check runs, and Actions runs.
+A remote CI pass was **NOT OBSERVED**.
+
+Approval recording preserved all 260 draft payloads, provenance values, hashes,
+and registry positions, plus all 470 earlier review records. All 25 text
+mutations and all 25 segment-kind mutations made both roles stale.
+
+### Historical Validation - Batch 29
 
 **PASS (REUSED)** — `validate:product-copy`, focused ESLint, standalone
 TypeScript (`--noEmit --incremental false`), and the production build
