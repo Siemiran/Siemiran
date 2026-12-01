@@ -13244,16 +13244,17 @@ const classicSignalModuleBindings = siemensS71200SM.map((source) => ({
   source,
   product: mapSiemensS71200SignalModuleToProduct(source),
 }));
+const classicSignalBoardBindings = s71200SignalBoards.map((source) => ({
+  source,
+  product: mapSiemensS71200SignalBoardToProduct(source),
+}));
 const batch29SourceBindings = [
   ...batch29SourceGroups.classic,
   ...batch29SourceGroups.signalModule,
   ...batch29SourceGroups.signalBoard,
   ...batch26SourceGroups.g2,
   ...classicSignalModuleBindings,
-  ...s71200SignalBoards.map((source) => ({
-    source,
-    product: mapSiemensS71200SignalBoardToProduct(source),
-  })),
+  ...classicSignalBoardBindings,
 ];
 
 const batch29ReviewedDraftCommit = "bc8c599f12871d98e10808e27fc01a4247f5ec4e";
@@ -13639,8 +13640,11 @@ const batch30Orders = expectedBatch30Catalog.flatMap(
       evidenceRow,
     }))
 );
-const registeredBatch30Drafts =
-  persianProductCopyDraftRegistry.slice(batch29DraftEnd);
+const batch30DraftEnd = batch29DraftEnd + 25;
+const registeredBatch30Drafts = persianProductCopyDraftRegistry.slice(
+  batch29DraftEnd,
+  batch30DraftEnd
+);
 const batch30ReviewRoles = registeredBatch30Drafts.flatMap(
   ({ linguisticReview, technicalReview }) => [linguisticReview, technicalReview]
 );
@@ -13650,7 +13654,7 @@ assert(
     expectedBatch30ReviewedHashes.length === batch30Orders.length &&
     registeredBatch30Drafts.length === batch30Orders.length &&
     new Set(batch30ReviewRoles).size === 50 &&
-    persianProductCopyDraftRegistry.every(
+    registeredBatch30Drafts.every(
       ({ productId }) => productId !== products[304].id
     ),
   "Batch 30 must cover positions 280–304 with 25 private drafts and 50 distinct review records, excluding position 305."
@@ -13799,6 +13803,389 @@ const registeredBatch30DraftRecords = batch30Orders.map((expected, index) => {
 const registeredBatch30ApprovalMutationResults =
   verifyTextAndKindApprovalMutations(registeredBatch30Drafts, "Batch 30");
 
+// Readiness located these sources by indexing and verified exact parsed rows.
+// Row locators are one-based data rows, excluding headers.
+const batch31Evidence = {
+  classicV20: {
+    url: "https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/signal-modules-sms-signal-boards-sbs-and-battery-boards-bbs",
+    method: "parsed HTML",
+  },
+  sm1234: {
+    url: "https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/technical-specifications/analog-signal-modules-sms/sm-1234-analog-input/output-module-specifications?contentId=W3qNbVVXroXEd5FBjwpYYA",
+    method: "parsed HTML",
+    locator: "SM 1234 specifications Table 1, Article number",
+  },
+  st70: {
+    url: "https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2025.pdf",
+    method: "parsed ordering rows from the indexed PDF",
+    directHeadRequest: "HTTP 403",
+    mirror2024: "HTTP 404",
+  },
+  visualInspection: "NOT OBSERVED",
+} as const;
+
+const expectedBatch31Catalog = [
+  {
+    typeLabel: "ماژول سیگنال ورودی و خروجی آنالوگ",
+    evidence: ["classicV20", "V20 Table 1"],
+    orders: [
+      [
+        "6ES7234-4HE32-0XB0",
+        "siemens-s7-1200-sm1234-4HE320XB0",
+        "analog-io",
+        21,
+      ],
+    ],
+  },
+  {
+    typeLabel: "ماژول سیگنال ورودی دیجیتال",
+    evidence: ["st70", "ST 70 2025 p. 3/70"],
+    orders: [
+      ["6AG1221-1BF32-4XB0", "siemens-6ag12211bf324xb0", "digital-input", 1],
+      ["6AG1221-1BH32-4XB0", "siemens-6ag12211bh324xb0", "digital-input", 3],
+    ],
+  },
+  {
+    typeLabel: "ماژول سیگنال خروجی دیجیتال",
+    evidence: ["st70", "ST 70 2025 p. 3/74"],
+    orders: [
+      ["6AG1222-1BF32-4XB0", "siemens-6ag12221bf324xb0", "digital-output", 1],
+      ["6AG1222-1BH32-4XB0", "siemens-6ag12221bh324xb0", "digital-output", 3],
+      ["6AG1222-1HF32-4XB0", "siemens-6ag12221hf324xb0", "digital-output", 5],
+      ["6AG1222-1HH32-4XB0", "siemens-6ag12221hh324xb0", "digital-output", 9],
+      ["6AG1222-1XF32-4XB0", "siemens-6ag12221xf324xb0", "digital-output", 7],
+    ],
+  },
+  {
+    typeLabel: "ماژول سیگنال ورودی و خروجی دیجیتال",
+    evidence: ["st70", "ST 70 2025 p. 3/80"],
+    orders: [
+      ["6AG1223-1BH32-4XB0", "siemens-6ag12231bh324xb0", "digital-io", 1],
+      ["6AG1223-1BL32-4XB0", "siemens-6ag12231bl324xb0", "digital-io", 3],
+      ["6AG1223-1PH32-4XB0", "siemens-6ag12231ph324xb0", "digital-io", 5],
+      ["6AG1223-1PL32-4XB0", "siemens-6ag12231pl324xb0", "digital-io", 7],
+      ["6AG1223-1QH32-4XB0", "siemens-6ag12231qh324xb0", "digital-io", 9],
+    ],
+  },
+  {
+    typeLabel: "برد سیگنال ورودی دیجیتال",
+    evidence: ["classicV20", "V20 Table 2"],
+    orders: [
+      [
+        "6ES7221-3BD30-0XB0",
+        "siemens-s7-1200-sb1221-di4-24vdc-200khz-3bd30-0xb0",
+        "sb1221-di4-24vdc",
+        1,
+      ],
+      [
+        "6ES7221-3AD30-0XB0",
+        "siemens-s7-1200-sb1221-di4-5vdc-200khz-3ad30-0xb0",
+        "sb1221-di4-5vdc",
+        2,
+      ],
+    ],
+  },
+  {
+    typeLabel: "برد سیگنال خروجی دیجیتال",
+    evidence: ["classicV20", "V20 Table 2"],
+    orders: [
+      [
+        "6ES7222-1BD30-0XB0",
+        "siemens-s7-1200-sb1222-dq4-24vdc-200khz-1bd30-0xb0",
+        "sb1222-dq4-24vdc",
+        3,
+      ],
+      [
+        "6ES7222-1AD30-0XB0",
+        "siemens-s7-1200-sb1222-dq4-5vdc-200khz-1ad30-0xb0",
+        "sb1222-dq4-5vdc",
+        4,
+      ],
+    ],
+  },
+  {
+    typeLabel: "برد سیگنال ورودی و خروجی دیجیتال",
+    evidence: ["classicV20", "V20 Table 2"],
+    orders: [
+      [
+        "6ES7223-0BD30-0XB0",
+        "siemens-s7-1200-sb1223-di2-do2-0bd30-0xb0",
+        "sb1223-di2-do2-standard",
+        5,
+      ],
+      [
+        "6ES7223-3BD30-0XB0",
+        "siemens-s7-1200-sb1223-di2-do2-24vdc-200khz-3bd30-0xb0",
+        "sb1223-di2-do2-24vdc",
+        6,
+      ],
+      [
+        "6ES7223-3AD30-0XB0",
+        "siemens-s7-1200-sb1223-di2-do2-5vdc-200khz-3ad30-0xb0",
+        "sb1223-di2-do2-5vdc",
+        7,
+      ],
+    ],
+  },
+  {
+    typeLabel: "برد سیگنال ورودی آنالوگ",
+    evidence: ["classicV20", "V20 Table 2"],
+    orders: [
+      [
+        "6ES7231-4HA30-0XB0",
+        "siemens-s7-1200-sb1231-ai1-4ha30-0xb0",
+        "sb1231-ai1",
+        9,
+      ],
+      [
+        "6ES7231-5PA30-0XB0",
+        "siemens-s7-1200-sb1231-ai1-rtd-5pa30-0xb0",
+        "sb1231-rtd",
+        11,
+      ],
+      [
+        "6ES7231-5QA30-0XB0",
+        "siemens-s7-1200-sb1231-ai1-tc-5qa30-0xb0",
+        "sb1231-thermocouple",
+        10,
+      ],
+    ],
+  },
+  {
+    typeLabel: "برد سیگنال خروجی آنالوگ",
+    evidence: ["classicV20", "V20 Table 2"],
+    orders: [
+      [
+        "6ES7232-4HA30-0XB0",
+        "siemens-s7-1200-sb1232-ao1-4ha30-0xb0",
+        "sb1232-ao1",
+        8,
+      ],
+    ],
+  },
+  {
+    typeLabel: "برد سیگنال ورودی دیجیتال",
+    evidence: ["st70", "ST 70 2025 p. 3/72"],
+    orders: [
+      [
+        "6AG1221-3AD30-5XB0",
+        "siemens-siplus-s7-1200-sb1221-di4-5vdc-3ad30-5xb0",
+        "sb1221-di4-5vdc",
+        1,
+      ],
+    ],
+  },
+] as const;
+
+const batch31ReviewedDraftCommit = "d45505605bcea58ad044715724305a9ac6f99d94";
+const expectedBatch31ApprovalsRecordedAt = "2026-12-01T18:38:08.483Z";
+const expectedBatch31ReviewedHashes = [
+  "sha256:ec0d9527417ee051136ac0b64c2ae9e99ee9a837fd8c330e79b45da1768ceede",
+  "sha256:9530de49bbe33bdc627278e7dc1fa7a1790057440a801de6f16a4091a0942401",
+  "sha256:21d1b5207af5760be5ea7e7bb240142b77261727af2084c20da8bf789ba1b11d",
+  "sha256:10b112eb1255a6527bd2461fef00686fa2b0cd8f3962dc1614aed897106f7b0c",
+  "sha256:6e7954550be3ea85541edfb4368d6b0548ae173aafb4dbf0dad124fa958be06a",
+  "sha256:a63b7b6d9587800fd8c40c6d3d629243f7241f45d75428ba88ae5e382e39ad6d",
+  "sha256:1bfa43b157174480e3ff0c671bfd4170b34da3dcb03e9ef7be2c499f880899e7",
+  "sha256:489103c6202108c979cfafc512b41c74e9efd759b5bbc151dffa9d964e2c2130",
+  "sha256:11035262897100ff9cc9b9f68c3d40cdec582bafb7f83ec3f444ff0738167e6c",
+  "sha256:e6ac2574106e25573bda9e36b23fd11309a8522338fb095f3269b90f21dc6c24",
+  "sha256:f0c5e0ba3b2b7686aa775267f43ea361f9a53fc9cff4e6ea97469f4531a75187",
+  "sha256:2948d6f08a77daae3e40562ff9b1a1907d12c9495dad3685c73b8ff4817a1e00",
+  "sha256:500b182a62d29bcdce72d06ee6d92e84731d5a4f64873b061c56fcc763dde3da",
+  "sha256:66d76bdf80a226d71542785022ea1d55fa693e4ade5ee065558415548fa0923e",
+  "sha256:a916ffd59bedc0d30aca00fe8adf78b6ef94d2330ca0bc372a1462c97474dc20",
+  "sha256:1f1535e71dfd69dccbfec3323c5d045a2307b1edf9484af0ff1d0e6a07031e7d",
+  "sha256:10a4adef6660e3108f3b84931004dda329911b620f98c0d6299c573049919b41",
+  "sha256:7dd974fe0dccf70791346586977614fc024dc2edca368d8e6a89467c63fc337c",
+  "sha256:1c439449f9048593eb97c9ff8c3d4f9330e46d15adb9efa458bcc755b80c0cf6",
+  "sha256:e617365a937b290692a42a9a100967212d7ca1a1401797ef64d927356c700eee",
+  "sha256:57e06543972e0afca44a1d4b0b18d696613f3bdc9602f1294a245589f93e9c5b",
+  "sha256:6546638b48ec828994d5c971f2b4c5691cdde5666314afa4c6475a3a69f29fac",
+  "sha256:40a579a1819e1341e0a16fbeb0b3e47c78a76233ffb466a1f4e967adec11d98b",
+  "sha256:4f23b256352daa74644994c9d5c0fe767c956463a45179f2bd3ba6df9552cd40",
+  "sha256:9e52704a93ca7530df19e412360d8a43844426dbce45b30ffeafd27d279dafdf",
+] as const;
+
+const batch31Orders = expectedBatch31Catalog.flatMap(
+  ({ typeLabel, evidence: [source, locator], orders }) =>
+    orders.map(([partNumber, productId, variantId, evidenceRow]) => ({
+      partNumber,
+      productId,
+      variantId,
+      typeLabel,
+      source,
+      locator,
+      evidenceRow,
+    }))
+);
+const registeredBatch31Drafts =
+  persianProductCopyDraftRegistry.slice(batch30DraftEnd);
+const batch31ReviewRoles = registeredBatch31Drafts.flatMap(
+  ({ linguisticReview, technicalReview }) => [linguisticReview, technicalReview]
+);
+assert(
+  registeredBatch30DraftRecords.at(-1)?.position === 304 &&
+    batch31Orders.length === 25 &&
+    expectedBatch31ReviewedHashes.length === batch31Orders.length &&
+    registeredBatch31Drafts.length === batch31Orders.length &&
+    new Set(batch31ReviewRoles).size === 50 &&
+    products[329]?.partNumber === "6AG1221-3BD30-5XB0" &&
+    persianProductCopyDraftRegistry.every(
+      ({ productId }) => productId !== products[329].id
+    ),
+  "Batch 31 must cover positions 305–329 with 25 private drafts and 50 distinct review records, excluding positions 304 and 330."
+);
+
+const registeredBatch31DraftRecords = batch31Orders.map((expected, index) => {
+  const { partNumber, productId, variantId, typeLabel, source, locator, evidenceRow } =
+    expected;
+  const position = 305 + index;
+  const product = products[position - 1];
+  const sourceGroup = position < 318 ? "signal-module" : "signal-board";
+  const sourceIndex =
+    sourceGroup === "signal-module" ? position - 280 : position - 318;
+  const sourceBindings =
+    sourceGroup === "signal-module"
+      ? classicSignalModuleBindings
+      : classicSignalBoardBindings;
+  const productMatches = products.filter(
+    (candidate) =>
+      candidate.id === productId ||
+      candidate.partNumber === partNumber ||
+      candidate.manufacturerPartNumber === partNumber ||
+      candidate.slug === product?.slug
+  );
+  const sourceMatches = batch29SourceBindings.filter(
+    ({ source, product: mappedProduct }) =>
+      source.id === productId ||
+      source.mlfb === partNumber ||
+      mappedProduct.slug === product?.slug
+  );
+  const [binding] = sourceMatches;
+  assert(
+    sourceMatches.length === 1 &&
+      binding === sourceBindings[sourceIndex] &&
+      binding.source.id === productId &&
+      binding.source.mlfb === partNumber &&
+      binding.source.variantId === variantId &&
+      productMatches.length === 1 &&
+      product === productMatches[0] &&
+      product.id === productId &&
+      product.partNumber === partNumber &&
+      product.manufacturerPartNumber === partNumber &&
+      product.variantId === variantId &&
+      product.seriesId === "S7-1200" &&
+      JSON.stringify(binding.product) === JSON.stringify(product),
+    `Batch 31 position ${position} must retain its exact classic S7-1200 adapter binding: ${partNumber}`
+  );
+  assert(
+    deriveAllowedTechnicalTokens(product).has(partNumber) &&
+      reviewedGlobalTechnicalTokens.length === 0 &&
+      reviewedTechnicalTokenOverrides.every(
+        (override) => override.productId !== productId
+      ),
+    `Batch 31 MLFB must be eligible without a token override: ${partNumber}`
+  );
+
+  const entry = registeredBatch31Drafts[index];
+  const textSegment = `، ${typeLabel}`;
+  const expectedSegments = [
+    { kind: "technical", value: partNumber },
+    { kind: "text", value: textSegment },
+  ];
+  assert(
+    entry?.productId === productId &&
+      entry.provenance === "ai-assisted" &&
+      textSegment === textSegment.normalize("NFC") &&
+      JSON.stringify(entry.shortDescription) ===
+        JSON.stringify(expectedSegments) &&
+      JSON.stringify(entry.description) === JSON.stringify([expectedSegments]),
+    `Batch 31 position ${position} must have identical two-segment draft copy: ${partNumber}`
+  );
+  const { linguisticReview, technicalReview } = entry;
+  const contentHash = createProductCopyContentHash(entry);
+  assert(
+    contentHash === expectedBatch31ReviewedHashes[index],
+    `Batch 31 must retain the exact reviewed production hash at position ${position}: ${partNumber}`
+  );
+  assert(
+    linguisticReview.decision === "approved" &&
+      technicalReview.decision === "approved",
+    `Batch 31 must have both role approvals: ${partNumber}`
+  );
+
+  const reviewReference = `for ${partNumber} in the supplied Batch 31 review, citing draft commit ${batch31ReviewedDraftCommit}. The UTC timestamp records registry entry. Registry approvals are separate from GitHub reviews.`;
+  for (const [role, review] of [
+    ["Linguistic", linguisticReview],
+    ["Technical", technicalReview],
+  ] as const) {
+    assert(
+      review.reviewerId === "Siemiran" &&
+        review.reviewedAt === expectedBatch31ApprovalsRecordedAt &&
+        review.reviewedContentHash === contentHash &&
+        Reflect.ownKeys(review).length === 6,
+      `Batch 31 ${role.toLowerCase()} approval must match the reviewed draft and current copy: ${partNumber}`
+    );
+  }
+  assert(
+    linguisticReview.evidenceRef === `Linguistic approval ${reviewReference}` &&
+      linguisticReview.note ===
+        "Approved the exact NFC Persian wording and punctuation, verbatim technical MLFB and two-segment structure, and identical short and single-paragraph long descriptions.",
+    `Batch 31 linguistic approval must preserve the reviewed copy and segment boundaries: ${partNumber}`
+  );
+  const corroboratingEvidence = position === 305 ? "sm1234" : undefined;
+  const orderEvidence =
+    source === "classicV20"
+      ? `Parsed HTML ${locator}, data row ${evidenceRow}.`
+      : `Parsed ordering row from the indexed PDF, ${locator}, data row ${evidenceRow}. The direct ST 70 2025 HEAD request returned ${batch31Evidence.st70.directHeadRequest}. The 2024 mirror returned ${batch31Evidence.st70.mirror2024}.`;
+  const corroboration = corroboratingEvidence
+    ? ` Parsed HTML corroborates the exact order in ${batch31Evidence[corroboratingEvidence].locator}.`
+    : "";
+  assert(
+    technicalReview.evidenceRef ===
+      `Technical approval ${reviewReference} Exact order ${partNumber}. ${orderEvidence}${corroboration} Visual inspection was ${batch31Evidence.visualInspection}.` &&
+      technicalReview.note ===
+        "Approved exact order identity and supported product type only.",
+    `Batch 31 technical approval must retain the exact ordering evidence and access limits: ${partNumber}`
+  );
+
+  for (const locale of ["fa", "en"] as const) {
+    const resolved = resolveProductCopy(product, locale);
+    const publicCopy = createPublicProductCardCopyDTO(resolved);
+    assert(
+      resolved.source === "canonical-en" &&
+        serializeProductCopyParagraph(resolved.shortDescription) ===
+          product.shortDescription &&
+        resolved.description.map(serializeProductCopyParagraph).join("\n") ===
+          (product.description ?? "") &&
+        publicCopy.language === "en" &&
+        publicCopy.direction === "ltr",
+      `Batch 31 public ${locale} copy must remain canonical English/LTR: ${partNumber}`
+    );
+  }
+
+  return {
+    position,
+    productId,
+    partNumber,
+    variantId,
+    sourceGroup,
+    sourceIndex,
+    evidence: { source, locator, dataRow: evidenceRow },
+    corroboratingEvidence,
+    draftText: serializeProductCopyParagraphForSearch(entry.shortDescription),
+    contentHash,
+    linguisticReview: linguisticReview.decision,
+    linguisticRecordedAt: linguisticReview.reviewedAt,
+    technicalReview: technicalReview.decision,
+    technicalRecordedAt: technicalReview.reviewedAt,
+  };
+});
+
+const registeredBatch31ApprovalMutationResults =
+  verifyTextAndKindApprovalMutations(registeredBatch31Drafts, "Batch 31");
+
 const registeredCompletedBatchDrafts = persianProductCopyDraftRegistry.filter(
   (entry) => expectedCompletedBatchProductIdSet.has(entry.productId)
 );
@@ -13835,7 +14222,8 @@ assert(
     batch27DraftEnd === 185 &&
     batch28DraftEnd === 210 &&
     batch29DraftEnd === 235 &&
-    persianProductCopyDraftRegistry.length === 260 &&
+    batch30DraftEnd === 260 &&
+    persianProductCopyDraftRegistry.length === 285 &&
     registeredBatch01Drafts.length === 5 &&
     JSON.stringify(registeredBatch01DraftBindings) ===
       JSON.stringify(expectedBatch01DraftProducts),
@@ -13990,21 +14378,21 @@ assert(
   "The existing thirty drafts must retain exact current dual approvals with no pending reviews."
 );
 assert(
-  registeredLinguisticApprovals === 260 &&
-    registeredTechnicalApprovals === 260 &&
-    registeredCurrentDualApprovals === 260 &&
+  registeredLinguisticApprovals === 285 &&
+    registeredTechnicalApprovals === 285 &&
+    registeredCurrentDualApprovals === 285 &&
     registeredLinguisticPending === 0 &&
     registeredTechnicalPending === 0,
-  "The registry must contain 260 current dual approvals and zero pending reviews per role."
+  "The registry must contain 285 current dual approvals and zero pending reviews per role."
 );
 assert(
   !registeredDraftActivation.valid &&
-    registeredDraftActivation.overlayCount === 260 &&
+    registeredDraftActivation.overlayCount === 285 &&
     registeredDraftActivation.canonicalCount === 382 &&
-    registeredDraftActivation.approvedCount === 260 &&
-    registeredDraftActivation.missingIds.length === 122 &&
+    registeredDraftActivation.approvedCount === 285 &&
+    registeredDraftActivation.missingIds.length === 97 &&
     !("capability" in registeredDraftActivation),
-  "Combined activation must fail closed at exactly 260/382 drafts, 260 dual approvals, and 122 missing Products."
+  "Combined activation must fail closed at exactly 285/382 drafts, 285 dual approvals, and 97 missing Products."
 );
 assert(
   PERSIAN_PRODUCT_COPY_PUBLICATION_STATE === "disabled",
@@ -14377,6 +14765,14 @@ console.log(
           evidence: batch30Evidence,
           approvedRoleRecords: batch30ReviewRoles.length,
           mutationStaleness: registeredBatch30ApprovalMutationResults,
+          publicCanonicalEnglishLtr: true,
+        },
+        batch31: {
+          entries: registeredBatch31Drafts.length,
+          drafts: registeredBatch31DraftRecords,
+          evidence: batch31Evidence,
+          approvedRoleRecords: batch31ReviewRoles.length,
+          mutationStaleness: registeredBatch31ApprovalMutationResults,
           publicCanonicalEnglishLtr: true,
         },
         completedThroughBatch21Entries:
