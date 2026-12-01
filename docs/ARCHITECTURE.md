@@ -1,6 +1,6 @@
 # Siemiran — Current Architecture
 
-Implementation base: `main` at `c11a5e4e983761a229149a9ed5229009144f5a3f` (2026-12-01)
+Implementation base: `main` at `a44db5a18a2fac44fd71f11829e93bd2bd4b97cf` (2026-12-01)
 
 Current checkpoint and resume workflow: [SESSION_HANDOFF.md](SESSION_HANDOFF.md).
 
@@ -279,6 +279,34 @@ for merge identity, and [SESSION_HANDOFF.md](SESSION_HANDOFF.md) for resume fact
 
 Batch 17's 85/297 checkpoint is historical; its records and evidence limits
 remain in the linked historical record.
+
+[PR #119](https://github.com/Siemiran/Siemiran/pull/119) completed private Batch 31 at
+`a44db5a18a2fac44fd71f11829e93bd2bd4b97cf`. The 25 classic S7-1200 signal-module and
+signal-board drafts occupy production positions 305–329. Technical approval
+covers exact order identity and supported product type. The newer `4HE32` order
+at position 305 is distinct from Batch 30's `4HE30` order at position 304.
+See [DATABASE.md](DATABASE.md#2026-12-01---batch-31-private-product-copy-checkpoint-current-state) for bindings, stored hashes, and evidence.
+
+Batches 01–31 are complete privately. The catalog contains 382 Products
+(186 S7-1200 and 196 S7-300), with 285 private drafts, 285 current approvals
+per role, 285 current dual approvals, zero pending roles, and 97 products
+without drafts. Activation remains invalid at `285/285/97` (drafts, dual
+approvals, missing drafts). Capability is absent, active overlays are 0/382,
+and publication is disabled. All 764 public FA/EN Product copy resolutions
+remain canonical English/LTR. Launch requires 382/382 current dual approvals
+and separate authorization.
+
+Technical-token overrides remain `10/20/7` (Products, assignments, unique
+strings), with an empty global allowlist. The eleven public lifecycle omissions
+and the separate S7-300 provenance classification (185 verified and 11
+explicitly unverified) remain in effect.
+
+Batch 31 covered 25 products. The standard batch size remains undecided.
+Batch 32 remains unstarted and its selection, readiness, and scope require
+separate authorization. The dedicated completed-copy website inspection remains
+pending, and Admin Panel and Automation remain gated.
+
+Historical Batch 30 checkpoint (`260/260/122`).
 
 [PR #117](https://github.com/Siemiran/Siemiran/pull/117) completed private Batch 30 at
 `c11a5e4e983761a229149a9ed5229009144f5a3f`. The 25 classic S7-1200 signal-module drafts occupy
@@ -705,6 +733,10 @@ S7-1200 signal-module bindings. Each of the 25 text and 25 segment-kind mutation
 makes both hash-bound approvals stale. The approved fail-safe labels identify
 product type only. The public resolver continues to return canonical English/LTR
 copy for both locales while publication is disabled.
+Batch 31 preserves the first 260 registry entries and verifies 25 exact classic
+S7-1200 bindings through the signal-module and signal-board adapters. The
+position-305 exclusion applies to Batch 30's own registry slice. All 25 text
+mutations and all 25 segment-kind mutations make both Batch 31 approvals stale.
 Batch 14's 70/312, Batch 13's 65/317 and Batch 12's 60/322 checkpoints
 are historical. Batch 11 recorded 55/327.
 Dated Batch 01–10 checkpoints retain 5/10/15/20/25/30/35/40/45/50 entries and

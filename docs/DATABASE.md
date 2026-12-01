@@ -1,9 +1,119 @@
 # Siemiran — Product Database
 
 Repository source of truth: `main` at
-`c11a5e4e983761a229149a9ed5229009144f5a3f` (2026-12-01).
+`a44db5a18a2fac44fd71f11829e93bd2bd4b97cf` (2026-12-01).
 
-## 2026-12-01 - Batch 30 Private Product-copy Checkpoint (Current State)
+## 2026-12-01 - Batch 31 Private Product-copy Checkpoint (Current State)
+
+[PR #119](https://github.com/Siemiran/Siemiran/pull/119) merged as `a44db5a18a2fac44fd71f11829e93bd2bd4b97cf`. See
+[CHANGELOG.md](CHANGELOG.md#2026-12-01---pr-119-complete-batch-31-private-drafts-and-dual-approvals) for the merge identity, scope, and timings.
+
+The 25 classic S7-1200 signal-module and signal-board drafts occupy production
+positions 305–329. Each `ai-assisted` draft has identical short and single-paragraph
+long copy. The first segment contains the verbatim `technical` MLFB. The second
+is a `text` segment containing a Persian comma, one space, and the NFC label
+shown below. Linguistic approval covers the exact wording, punctuation, and
+segmentation.
+
+### Batch 31 bindings and stored approval hashes
+
+| Position | Exact MLFB | Stable Product ID | Canonical variant | Classic source / index | Approved Persian type label | Stored approval hash | Ordering evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 305 | `6ES7234-4HE32-0XB0` | `siemens-s7-1200-sm1234-4HE320XB0` | `analog-io` | SM / 25 | ماژول سیگنال ورودی و خروجی آنالوگ | `sha256:ec0d9527417ee051136ac0b64c2ae9e99ee9a837fd8c330e79b45da1768ceede` | V20 Table 1, row 21 + SM 1234 specifications Table 1, Article number |
+| 306 | `6AG1221-1BF32-4XB0` | `siemens-6ag12211bf324xb0` | `digital-input` | SM / 26 | ماژول سیگنال ورودی دیجیتال | `sha256:9530de49bbe33bdc627278e7dc1fa7a1790057440a801de6f16a4091a0942401` | ST 70 2025 p. 3/70, row 1 |
+| 307 | `6AG1221-1BH32-4XB0` | `siemens-6ag12211bh324xb0` | `digital-input` | SM / 27 | ماژول سیگنال ورودی دیجیتال | `sha256:21d1b5207af5760be5ea7e7bb240142b77261727af2084c20da8bf789ba1b11d` | ST 70 2025 p. 3/70, row 3 |
+| 308 | `6AG1222-1BF32-4XB0` | `siemens-6ag12221bf324xb0` | `digital-output` | SM / 28 | ماژول سیگنال خروجی دیجیتال | `sha256:10b112eb1255a6527bd2461fef00686fa2b0cd8f3962dc1614aed897106f7b0c` | ST 70 2025 p. 3/74, row 1 |
+| 309 | `6AG1222-1BH32-4XB0` | `siemens-6ag12221bh324xb0` | `digital-output` | SM / 29 | ماژول سیگنال خروجی دیجیتال | `sha256:6e7954550be3ea85541edfb4368d6b0548ae173aafb4dbf0dad124fa958be06a` | ST 70 2025 p. 3/74, row 3 |
+| 310 | `6AG1222-1HF32-4XB0` | `siemens-6ag12221hf324xb0` | `digital-output` | SM / 30 | ماژول سیگنال خروجی دیجیتال | `sha256:a63b7b6d9587800fd8c40c6d3d629243f7241f45d75428ba88ae5e382e39ad6d` | ST 70 2025 p. 3/74, row 5 |
+| 311 | `6AG1222-1HH32-4XB0` | `siemens-6ag12221hh324xb0` | `digital-output` | SM / 31 | ماژول سیگنال خروجی دیجیتال | `sha256:1bfa43b157174480e3ff0c671bfd4170b34da3dcb03e9ef7be2c499f880899e7` | ST 70 2025 p. 3/74, row 9 |
+| 312 | `6AG1222-1XF32-4XB0` | `siemens-6ag12221xf324xb0` | `digital-output` | SM / 32 | ماژول سیگنال خروجی دیجیتال | `sha256:489103c6202108c979cfafc512b41c74e9efd759b5bbc151dffa9d964e2c2130` | ST 70 2025 p. 3/74, row 7 |
+| 313 | `6AG1223-1BH32-4XB0` | `siemens-6ag12231bh324xb0` | `digital-io` | SM / 33 | ماژول سیگنال ورودی و خروجی دیجیتال | `sha256:11035262897100ff9cc9b9f68c3d40cdec582bafb7f83ec3f444ff0738167e6c` | ST 70 2025 p. 3/80, row 1 |
+| 314 | `6AG1223-1BL32-4XB0` | `siemens-6ag12231bl324xb0` | `digital-io` | SM / 34 | ماژول سیگنال ورودی و خروجی دیجیتال | `sha256:e6ac2574106e25573bda9e36b23fd11309a8522338fb095f3269b90f21dc6c24` | ST 70 2025 p. 3/80, row 3 |
+| 315 | `6AG1223-1PH32-4XB0` | `siemens-6ag12231ph324xb0` | `digital-io` | SM / 35 | ماژول سیگنال ورودی و خروجی دیجیتال | `sha256:f0c5e0ba3b2b7686aa775267f43ea361f9a53fc9cff4e6ea97469f4531a75187` | ST 70 2025 p. 3/80, row 5 |
+| 316 | `6AG1223-1PL32-4XB0` | `siemens-6ag12231pl324xb0` | `digital-io` | SM / 36 | ماژول سیگنال ورودی و خروجی دیجیتال | `sha256:2948d6f08a77daae3e40562ff9b1a1907d12c9495dad3685c73b8ff4817a1e00` | ST 70 2025 p. 3/80, row 7 |
+| 317 | `6AG1223-1QH32-4XB0` | `siemens-6ag12231qh324xb0` | `digital-io` | SM / 37 | ماژول سیگنال ورودی و خروجی دیجیتال | `sha256:500b182a62d29bcdce72d06ee6d92e84731d5a4f64873b061c56fcc763dde3da` | ST 70 2025 p. 3/80, row 9 |
+| 318 | `6ES7221-3BD30-0XB0` | `siemens-s7-1200-sb1221-di4-24vdc-200khz-3bd30-0xb0` | `sb1221-di4-24vdc` | SB / 0 | برد سیگنال ورودی دیجیتال | `sha256:66d76bdf80a226d71542785022ea1d55fa693e4ade5ee065558415548fa0923e` | V20 Table 2, row 1 |
+| 319 | `6ES7221-3AD30-0XB0` | `siemens-s7-1200-sb1221-di4-5vdc-200khz-3ad30-0xb0` | `sb1221-di4-5vdc` | SB / 1 | برد سیگنال ورودی دیجیتال | `sha256:a916ffd59bedc0d30aca00fe8adf78b6ef94d2330ca0bc372a1462c97474dc20` | V20 Table 2, row 2 |
+| 320 | `6ES7222-1BD30-0XB0` | `siemens-s7-1200-sb1222-dq4-24vdc-200khz-1bd30-0xb0` | `sb1222-dq4-24vdc` | SB / 2 | برد سیگنال خروجی دیجیتال | `sha256:1f1535e71dfd69dccbfec3323c5d045a2307b1edf9484af0ff1d0e6a07031e7d` | V20 Table 2, row 3 |
+| 321 | `6ES7222-1AD30-0XB0` | `siemens-s7-1200-sb1222-dq4-5vdc-200khz-1ad30-0xb0` | `sb1222-dq4-5vdc` | SB / 3 | برد سیگنال خروجی دیجیتال | `sha256:10a4adef6660e3108f3b84931004dda329911b620f98c0d6299c573049919b41` | V20 Table 2, row 4 |
+| 322 | `6ES7223-0BD30-0XB0` | `siemens-s7-1200-sb1223-di2-do2-0bd30-0xb0` | `sb1223-di2-do2-standard` | SB / 4 | برد سیگنال ورودی و خروجی دیجیتال | `sha256:7dd974fe0dccf70791346586977614fc024dc2edca368d8e6a89467c63fc337c` | V20 Table 2, row 5 |
+| 323 | `6ES7223-3BD30-0XB0` | `siemens-s7-1200-sb1223-di2-do2-24vdc-200khz-3bd30-0xb0` | `sb1223-di2-do2-24vdc` | SB / 5 | برد سیگنال ورودی و خروجی دیجیتال | `sha256:1c439449f9048593eb97c9ff8c3d4f9330e46d15adb9efa458bcc755b80c0cf6` | V20 Table 2, row 6 |
+| 324 | `6ES7223-3AD30-0XB0` | `siemens-s7-1200-sb1223-di2-do2-5vdc-200khz-3ad30-0xb0` | `sb1223-di2-do2-5vdc` | SB / 6 | برد سیگنال ورودی و خروجی دیجیتال | `sha256:e617365a937b290692a42a9a100967212d7ca1a1401797ef64d927356c700eee` | V20 Table 2, row 7 |
+| 325 | `6ES7231-4HA30-0XB0` | `siemens-s7-1200-sb1231-ai1-4ha30-0xb0` | `sb1231-ai1` | SB / 7 | برد سیگنال ورودی آنالوگ | `sha256:57e06543972e0afca44a1d4b0b18d696613f3bdc9602f1294a245589f93e9c5b` | V20 Table 2, row 9 |
+| 326 | `6ES7231-5PA30-0XB0` | `siemens-s7-1200-sb1231-ai1-rtd-5pa30-0xb0` | `sb1231-rtd` | SB / 8 | برد سیگنال ورودی آنالوگ | `sha256:6546638b48ec828994d5c971f2b4c5691cdde5666314afa4c6475a3a69f29fac` | V20 Table 2, row 11 |
+| 327 | `6ES7231-5QA30-0XB0` | `siemens-s7-1200-sb1231-ai1-tc-5qa30-0xb0` | `sb1231-thermocouple` | SB / 9 | برد سیگنال ورودی آنالوگ | `sha256:40a579a1819e1341e0a16fbeb0b3e47c78a76233ffb466a1f4e967adec11d98b` | V20 Table 2, row 10 |
+| 328 | `6ES7232-4HA30-0XB0` | `siemens-s7-1200-sb1232-ao1-4ha30-0xb0` | `sb1232-ao1` | SB / 10 | برد سیگنال خروجی آنالوگ | `sha256:4f23b256352daa74644994c9d5c0fe767c956463a45179f2bd3ba6df9552cd40` | V20 Table 2, row 8 |
+| 329 | `6AG1221-3AD30-5XB0` | `siemens-siplus-s7-1200-sb1221-di4-5vdc-3ad30-5xb0` | `sb1221-di4-5vdc` | SB / 11 | برد سیگنال ورودی دیجیتال | `sha256:9e52704a93ca7530df19e412360d8a43844426dbce45b30ffeafd27d279dafdf` | ST 70 2025 p. 3/72, row 1 |
+
+### Batch 31 evidence and access limits
+
+- Parsed [classic S7-1200 V20 ordering tables](https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/signal-modules-sms-signal-boards-sbs-and-battery-boards-bbs)
+  support the exact `6ES7234-4HE32-0XB0` at position 305 (Table 1, data row 21)
+  and the eleven SIMATIC signal boards at positions 318–328 (Table 2). The
+  [SM 1234 specifications](https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/technical-specifications/analog-signal-modules-sms/sm-1234-analog-input/output-module-specifications?contentId=W3qNbVVXroXEd5FBjwpYYA)
+  corroborate the newer order in Table 1, Article number. Batch 30's older
+  `6ES7234-4HE30-0XB0` remains at position 304.
+- Parsed ordering rows from the indexed [Siemens ST 70 2025 PDF](https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2025.pdf)
+  support the twelve exact SIPLUS `-4XB0` signal-module orders at positions
+  306–317 and the `6AG1221-3AD30-5XB0` SIPLUS board at position 329. The board
+  at 319 is the separate SIMATIC `6ES7221-3AD30-0XB0` order. The direct ST 70
+  2025 HEAD request returned HTTP 403, and the 2024
+  mirror returned HTTP 404. Visual inspection was
+  **NOT OBSERVED**.
+- Positions 325–327 preserve the three analog-input board IDs and variants
+  with the same general analog-input label. Positions 304 and 330 fall
+  outside Batch 31.
+
+Search indexing located the sources. Row locators are one-based data rows
+excluding headers. Technical approval covers exact order identity and supported
+product type only.
+
+### Batch 31 approvals and state
+
+`2026-12-01T18:38:08.483Z` is the UTC registry recording time for 25
+linguistic and 25 technical approval records under `Siemiran`. Both roles bind
+the stored hash for each order and cite the supplied review of draft
+`d45505605bcea58ad044715724305a9ac6f99d94`. GitHub showed zero submitted reviews at merge.
+
+Approval recording preserved all 285 draft payloads, provenance values, hashes,
+and registry positions, along with all 520 earlier review records. All 25 text
+mutations and all 25 segment-kind mutations made both approvals stale.
+
+Batches 01–31 are complete privately. The catalog contains 382 Products
+(186 S7-1200 and 196 S7-300), with 285 private drafts, 285 current approvals
+per role, 285 current dual approvals, zero pending roles, and 97 products
+without drafts. Activation remains invalid at `285/285/97` (drafts, dual
+approvals, missing drafts). Capability is absent, active overlays are 0/382,
+and publication is disabled. All 764 public FA/EN Product copy resolutions
+remain canonical English/LTR. Launch requires 382/382 current dual approvals
+and separate authorization.
+
+Technical-token overrides remain `10/20/7` (Products, assignments, unique
+strings), with an empty global allowlist. The eleven public lifecycle omissions
+and the separate S7-300 provenance classification (185 verified and 11
+explicitly unverified) remain in effect.
+
+Batch 31 covered 25 products. The standard batch size remains undecided.
+Batch 32 remains unstarted and its selection, readiness, and scope require
+separate authorization. The dedicated completed-copy website inspection remains
+pending, and Admin Panel and Automation remain gated.
+
+**PASS (REUSED)** — `validate:product-copy`, focused ESLint, standalone
+TypeScript (`--noEmit --incremental false`), and the production build passed
+on the first approval-stage attempt at `aed6fa5a93e413f761dde6c41331bb229f854d4d`.
+Standalone TypeScript ran before the build, which generated 774/774 static pages.
+The reviewed head and implementation squash share tree
+`438b998ab4c124f7ec677f8f4be4d383f812abe1`. Application content is unchanged by
+this documentation reconciliation. Reported timings and the two corrected
+draft-stage validator failures are in [CHANGELOG.md](CHANGELOG.md#2026-12-01---pr-119-complete-batch-31-private-drafts-and-dual-approvals).
+
+Implementation remote CI is separate. The approved head and squash each had
+aggregate `pending` with zero status contexts, check runs, and Actions runs.
+A remote CI pass was **NOT OBSERVED**.
+
+<a id="2026-12-01---batch-30-private-product-copy-checkpoint-current-state"></a>
+
+## 2026-12-01 - Batch 30 Private Product-copy Checkpoint (Historical Snapshot)
 
 [PR #117](https://github.com/Siemiran/Siemiran/pull/117) merged as `c11a5e4e983761a229149a9ed5229009144f5a3f`. See
 [CHANGELOG.md](CHANGELOG.md#2026-12-01---pr-117-complete-batch-30-private-drafts-and-dual-approvals) for the merge identity, scope, and timings.
