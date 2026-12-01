@@ -3,6 +3,59 @@
 This file records completed repository changes. The newest entry records the
 current implementation baseline; older dated entries are historical snapshots.
 
+## 2026-12-01 - PR #117: Complete Batch 30 Private Drafts and Dual Approvals
+
+- [PR #117](https://github.com/Siemiran/Siemiran/pull/117) merged as `feat: add Batch 30 Persian product copy`
+  at `2026-12-01 17:37:45 UTC` / `2026-12-01 21:07:45 Asia/Tehran`.
+  Squash `c11a5e4e983761a229149a9ed5229009144f5a3f` has sole parent
+  `69a93ab2973ab0bcaf254afb66de41c6d717b772`. Approved head
+  `3a9bc3bd3bc1d94f471e4a04c6f662343ea99cb3` and the squash share tree
+  `7550136f5150080710a5af30b205ef1f621e2245`. Reviewed draft `eb56299a58805f2316a85bf9e68245a48b9e8f70`
+  has tree `f2f127d8ebe828d7db2c7a9c08ab57d4a6de671e`.
+- The registry changed by `+241/−0` and the verifier by `+346/−17`, totaling
+  `+587/−17`. Both file modes remain `100644`. Batch 30 contains 25 classic
+  S7-1200 signal-module orders at positions 280–304. Technical approvals cover
+  exact order identity and supported product type. [DATABASE.md](DATABASE.md#2026-12-01---batch-30-private-product-copy-checkpoint-current-state)
+- `2026-12-01T17:17:45.477Z` is the shared UTC registry recording time for 25
+  linguistic and 25 technical approvals under `Siemiran`. Both roles bind
+  the stored hashes from the supplied draft review. GitHub showed zero
+  submitted reviews at merge.
+- Approval recording preserved 260 draft payloads, provenance values, hashes,
+  and registry positions, plus 470 earlier review records. All 25 text
+  mutations and all 25 segment-kind mutations made both roles stale.
+- The catalog contains 382 Products, with 260 private drafts, 260 current
+  approvals per role, 260 dual approvals, zero pending roles, and 122 products
+  without drafts. Activation remains invalid at `260/260/122` with capability
+  absent, overlays at 0/382, and publication disabled. Public FA/EN Product
+  copy remains canonical English/LTR.
+- Overrides remain `10/20/7` with an empty global allowlist. Eleven lifecycle
+  omissions, the full 382/382 current dual-approval gate, and separate launch
+  authorization remain in effect. Batch 31 remains unstarted.
+- The single head-guarded squash, main-only fetch, local switch, and
+  fast-forward passed. Feature refs and `origin/HEAD` were preserved.
+  Base-to-squash, index, and worktree whitespace checks passed.
+
+### Batch 30 validation timings
+
+| Reported approval-stage run | Result | Wall time |
+| --- | --- | --- |
+| `validate:product-copy` | Exit `0` on first attempt | 47.31 s |
+| Focused ESLint | Exit `0` on first attempt | 545.51 s |
+| Standalone TypeScript | Exit `0` on first attempt before the build | 159.02 s |
+| Production build | Exit `0` on first attempt, 774/774 static pages | 533.55 s |
+
+The production build was the longest check at the draft stage. Focused ESLint
+was the longest at approval. Batch 30 covered 25 products. The standard batch
+size remains undecided.
+
+**PASS (REUSED)** — Exact approved and merged tree equality carries these
+checks to the squash. Application content is unchanged by the documentation
+reconciliation.
+
+Implementation remote CI is separate. The approved head and squash each had
+aggregate `pending` with zero status contexts, check runs, and Actions runs.
+A remote CI pass was **NOT OBSERVED**.
+
 ## 2026-11-30 - PR #115: Complete Batch 29 Private Drafts and Dual Approvals
 
 - [PR #115](https://github.com/Siemiran/Siemiran/pull/115) merged as `feat: add Batch 29 Persian product copy`
