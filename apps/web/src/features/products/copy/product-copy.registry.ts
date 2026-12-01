@@ -1938,23 +1938,53 @@ const batch31TypeLabels = {
   boardAnalogOutput: "برد سیگنال خروجی آنالوگ",
 } as const;
 
-function createBatch31Draft(
+const batch31ReviewedDraftCommit = "d45505605bcea58ad044715724305a9ac6f99d94";
+const batch31ApprovalsRecordedAt = "2026-12-01T18:38:08.483Z";
+
+function createBatch31ApprovedDraft(
   productId: string,
   partNumber: string,
-  typeLabel: string
+  typeLabel: string,
+  reviewedContentHash: string,
+  evidence: readonly [source: "classicV20" | "st70", locator: string, dataRow: number]
 ) {
   const copy = [
     { kind: "technical", value: partNumber },
     { kind: "text", value: `، ${typeLabel}` },
   ] as const satisfies ProductCopyParagraph;
 
+  const reviewReference = `for ${partNumber} in the supplied Batch 31 review, citing draft commit ${batch31ReviewedDraftCommit}. The UTC timestamp records registry entry. Registry approvals are separate from GitHub reviews.`;
+  const [source, locator, dataRow] = evidence;
+  const orderEvidence =
+    source === "classicV20"
+      ? `Parsed HTML ${locator}, data row ${dataRow}.`
+      : `Parsed ordering row from the indexed PDF, ${locator}, data row ${dataRow}. The direct ST 70 2025 HEAD request returned HTTP 403. The 2024 mirror returned HTTP 404.`;
+  const corroboration =
+    locator === "V20 Table 1"
+      ? " Parsed HTML corroborates the exact order in SM 1234 specifications Table 1, Article number."
+      : "";
+
   return {
     productId,
     shortDescription: copy,
     description: [copy],
     provenance: "ai-assisted",
-    linguisticReview: { decision: "pending" },
-    technicalReview: { decision: "pending" },
+    linguisticReview: {
+      decision: "approved",
+      reviewerId: "Siemiran",
+      reviewedAt: batch31ApprovalsRecordedAt,
+      reviewedContentHash,
+      evidenceRef: `Linguistic approval ${reviewReference}`,
+      note: "Approved the exact NFC Persian wording and punctuation, verbatim technical MLFB and two-segment structure, and identical short and single-paragraph long descriptions.",
+    },
+    technicalReview: {
+      decision: "approved",
+      reviewerId: "Siemiran",
+      reviewedAt: batch31ApprovalsRecordedAt,
+      reviewedContentHash,
+      evidenceRef: `Technical approval ${reviewReference} Exact order ${partNumber}. ${orderEvidence}${corroboration} Visual inspection was NOT OBSERVED.`,
+      note: "Approved exact order identity and supported product type only.",
+    },
   } as const satisfies PersianProductCopyOverlay;
 }
 
@@ -6597,132 +6627,182 @@ export const persianProductCopyDraftRegistry = [
     ["C"]
   ),
   // Batch 31: classic SM 1234, position 305.
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sm1234-4HE320XB0",
     "6ES7234-4HE32-0XB0",
-    batch31TypeLabels.moduleAnalogIo
+    batch31TypeLabels.moduleAnalogIo,
+    "sha256:ec0d9527417ee051136ac0b64c2ae9e99ee9a837fd8c330e79b45da1768ceede",
+    ["classicV20", "V20 Table 1", 21]
   ),
   // SIPLUS signal modules, positions 306–317.
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12211bf324xb0",
     "6AG1221-1BF32-4XB0",
-    batch31TypeLabels.moduleDigitalInput
+    batch31TypeLabels.moduleDigitalInput,
+    "sha256:9530de49bbe33bdc627278e7dc1fa7a1790057440a801de6f16a4091a0942401",
+    ["st70", "ST 70 2025 p. 3/70", 1]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12211bh324xb0",
     "6AG1221-1BH32-4XB0",
-    batch31TypeLabels.moduleDigitalInput
+    batch31TypeLabels.moduleDigitalInput,
+    "sha256:21d1b5207af5760be5ea7e7bb240142b77261727af2084c20da8bf789ba1b11d",
+    ["st70", "ST 70 2025 p. 3/70", 3]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12221bf324xb0",
     "6AG1222-1BF32-4XB0",
-    batch31TypeLabels.moduleDigitalOutput
+    batch31TypeLabels.moduleDigitalOutput,
+    "sha256:10b112eb1255a6527bd2461fef00686fa2b0cd8f3962dc1614aed897106f7b0c",
+    ["st70", "ST 70 2025 p. 3/74", 1]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12221bh324xb0",
     "6AG1222-1BH32-4XB0",
-    batch31TypeLabels.moduleDigitalOutput
+    batch31TypeLabels.moduleDigitalOutput,
+    "sha256:6e7954550be3ea85541edfb4368d6b0548ae173aafb4dbf0dad124fa958be06a",
+    ["st70", "ST 70 2025 p. 3/74", 3]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12221hf324xb0",
     "6AG1222-1HF32-4XB0",
-    batch31TypeLabels.moduleDigitalOutput
+    batch31TypeLabels.moduleDigitalOutput,
+    "sha256:a63b7b6d9587800fd8c40c6d3d629243f7241f45d75428ba88ae5e382e39ad6d",
+    ["st70", "ST 70 2025 p. 3/74", 5]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12221hh324xb0",
     "6AG1222-1HH32-4XB0",
-    batch31TypeLabels.moduleDigitalOutput
+    batch31TypeLabels.moduleDigitalOutput,
+    "sha256:1bfa43b157174480e3ff0c671bfd4170b34da3dcb03e9ef7be2c499f880899e7",
+    ["st70", "ST 70 2025 p. 3/74", 9]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12221xf324xb0",
     "6AG1222-1XF32-4XB0",
-    batch31TypeLabels.moduleDigitalOutput
+    batch31TypeLabels.moduleDigitalOutput,
+    "sha256:489103c6202108c979cfafc512b41c74e9efd759b5bbc151dffa9d964e2c2130",
+    ["st70", "ST 70 2025 p. 3/74", 7]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12231bh324xb0",
     "6AG1223-1BH32-4XB0",
-    batch31TypeLabels.moduleDigitalIo
+    batch31TypeLabels.moduleDigitalIo,
+    "sha256:11035262897100ff9cc9b9f68c3d40cdec582bafb7f83ec3f444ff0738167e6c",
+    ["st70", "ST 70 2025 p. 3/80", 1]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12231bl324xb0",
     "6AG1223-1BL32-4XB0",
-    batch31TypeLabels.moduleDigitalIo
+    batch31TypeLabels.moduleDigitalIo,
+    "sha256:e6ac2574106e25573bda9e36b23fd11309a8522338fb095f3269b90f21dc6c24",
+    ["st70", "ST 70 2025 p. 3/80", 3]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12231ph324xb0",
     "6AG1223-1PH32-4XB0",
-    batch31TypeLabels.moduleDigitalIo
+    batch31TypeLabels.moduleDigitalIo,
+    "sha256:f0c5e0ba3b2b7686aa775267f43ea361f9a53fc9cff4e6ea97469f4531a75187",
+    ["st70", "ST 70 2025 p. 3/80", 5]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12231pl324xb0",
     "6AG1223-1PL32-4XB0",
-    batch31TypeLabels.moduleDigitalIo
+    batch31TypeLabels.moduleDigitalIo,
+    "sha256:2948d6f08a77daae3e40562ff9b1a1907d12c9495dad3685c73b8ff4817a1e00",
+    ["st70", "ST 70 2025 p. 3/80", 7]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-6ag12231qh324xb0",
     "6AG1223-1QH32-4XB0",
-    batch31TypeLabels.moduleDigitalIo
+    batch31TypeLabels.moduleDigitalIo,
+    "sha256:500b182a62d29bcdce72d06ee6d92e84731d5a4f64873b061c56fcc763dde3da",
+    ["st70", "ST 70 2025 p. 3/80", 9]
   ),
   // Classic SIMATIC signal boards, positions 318–328.
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sb1221-di4-24vdc-200khz-3bd30-0xb0",
     "6ES7221-3BD30-0XB0",
-    batch31TypeLabels.boardDigitalInput
+    batch31TypeLabels.boardDigitalInput,
+    "sha256:66d76bdf80a226d71542785022ea1d55fa693e4ade5ee065558415548fa0923e",
+    ["classicV20", "V20 Table 2", 1]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sb1221-di4-5vdc-200khz-3ad30-0xb0",
     "6ES7221-3AD30-0XB0",
-    batch31TypeLabels.boardDigitalInput
+    batch31TypeLabels.boardDigitalInput,
+    "sha256:a916ffd59bedc0d30aca00fe8adf78b6ef94d2330ca0bc372a1462c97474dc20",
+    ["classicV20", "V20 Table 2", 2]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sb1222-dq4-24vdc-200khz-1bd30-0xb0",
     "6ES7222-1BD30-0XB0",
-    batch31TypeLabels.boardDigitalOutput
+    batch31TypeLabels.boardDigitalOutput,
+    "sha256:1f1535e71dfd69dccbfec3323c5d045a2307b1edf9484af0ff1d0e6a07031e7d",
+    ["classicV20", "V20 Table 2", 3]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sb1222-dq4-5vdc-200khz-1ad30-0xb0",
     "6ES7222-1AD30-0XB0",
-    batch31TypeLabels.boardDigitalOutput
+    batch31TypeLabels.boardDigitalOutput,
+    "sha256:10a4adef6660e3108f3b84931004dda329911b620f98c0d6299c573049919b41",
+    ["classicV20", "V20 Table 2", 4]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sb1223-di2-do2-0bd30-0xb0",
     "6ES7223-0BD30-0XB0",
-    batch31TypeLabels.boardDigitalIo
+    batch31TypeLabels.boardDigitalIo,
+    "sha256:7dd974fe0dccf70791346586977614fc024dc2edca368d8e6a89467c63fc337c",
+    ["classicV20", "V20 Table 2", 5]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sb1223-di2-do2-24vdc-200khz-3bd30-0xb0",
     "6ES7223-3BD30-0XB0",
-    batch31TypeLabels.boardDigitalIo
+    batch31TypeLabels.boardDigitalIo,
+    "sha256:1c439449f9048593eb97c9ff8c3d4f9330e46d15adb9efa458bcc755b80c0cf6",
+    ["classicV20", "V20 Table 2", 6]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sb1223-di2-do2-5vdc-200khz-3ad30-0xb0",
     "6ES7223-3AD30-0XB0",
-    batch31TypeLabels.boardDigitalIo
+    batch31TypeLabels.boardDigitalIo,
+    "sha256:e617365a937b290692a42a9a100967212d7ca1a1401797ef64d927356c700eee",
+    ["classicV20", "V20 Table 2", 7]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sb1231-ai1-4ha30-0xb0",
     "6ES7231-4HA30-0XB0",
-    batch31TypeLabels.boardAnalogInput
+    batch31TypeLabels.boardAnalogInput,
+    "sha256:57e06543972e0afca44a1d4b0b18d696613f3bdc9602f1294a245589f93e9c5b",
+    ["classicV20", "V20 Table 2", 9]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sb1231-ai1-rtd-5pa30-0xb0",
     "6ES7231-5PA30-0XB0",
-    batch31TypeLabels.boardAnalogInput
+    batch31TypeLabels.boardAnalogInput,
+    "sha256:6546638b48ec828994d5c971f2b4c5691cdde5666314afa4c6475a3a69f29fac",
+    ["classicV20", "V20 Table 2", 11]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sb1231-ai1-tc-5qa30-0xb0",
     "6ES7231-5QA30-0XB0",
-    batch31TypeLabels.boardAnalogInput
+    batch31TypeLabels.boardAnalogInput,
+    "sha256:40a579a1819e1341e0a16fbeb0b3e47c78a76233ffb466a1f4e967adec11d98b",
+    ["classicV20", "V20 Table 2", 10]
   ),
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-s7-1200-sb1232-ao1-4ha30-0xb0",
     "6ES7232-4HA30-0XB0",
-    batch31TypeLabels.boardAnalogOutput
+    batch31TypeLabels.boardAnalogOutput,
+    "sha256:4f23b256352daa74644994c9d5c0fe767c956463a45179f2bd3ba6df9552cd40",
+    ["classicV20", "V20 Table 2", 8]
   ),
   // SIPLUS signal board, position 329.
-  createBatch31Draft(
+  createBatch31ApprovedDraft(
     "siemens-siplus-s7-1200-sb1221-di4-5vdc-3ad30-5xb0",
     "6AG1221-3AD30-5XB0",
-    batch31TypeLabels.boardDigitalInput
+    batch31TypeLabels.boardDigitalInput,
+    "sha256:9e52704a93ca7530df19e412360d8a43844426dbce45b30ffeafd27d279dafdf",
+    ["st70", "ST 70 2025 p. 3/72", 1]
   ),
 ] as const satisfies readonly PersianProductCopyOverlay[];
