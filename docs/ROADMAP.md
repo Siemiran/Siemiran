@@ -1,6 +1,6 @@
 # Siemiran — Roadmap
 
-Baseline: `main` at `c11a5e4e983761a229149a9ed5229009144f5a3f` (2026-12-01)
+Baseline: `main` at `a44db5a18a2fac44fd71f11829e93bd2bd4b97cf` (2026-12-01)
 
 This roadmap distinguishes the completed repository baseline from future
 priorities. Ordering expresses current priority, not a finalized implementation
@@ -249,23 +249,28 @@ design or semantic release schedule.
 - [PR #117](https://github.com/Siemiran/Siemiran/pull/117) completed private Batch 30 at
   `c11a5e4e983761a229149a9ed5229009144f5a3f`. Its 25 classic S7-1200 signal-module orders occupy
   positions 280–304. The standard batch size remains undecided. [DATABASE.md](DATABASE.md#2026-12-01---batch-30-private-product-copy-checkpoint-current-state)
-- Batches 01–30 are complete privately. The catalog contains 382 Products.
-  There are 260 private drafts, 260 current approvals per role, 260 current
-  dual approvals, zero pending roles, and 122 products without drafts.
+- Batch 30's `260/260/122` checkpoint is historical.
+- [PR #119](https://github.com/Siemiran/Siemiran/pull/119) completed private Batch 31 at
+  `a44db5a18a2fac44fd71f11829e93bd2bd4b97cf`. Its 25 classic S7-1200 signal-module and
+  signal-board orders occupy positions 305–329. The standard batch size remains
+  undecided. [DATABASE.md](DATABASE.md#2026-12-01---batch-31-private-product-copy-checkpoint-current-state)
+- Batches 01–31 are complete privately. The catalog contains 382 Products.
+  There are 285 private drafts, 285 current approvals per role, 285 current
+  dual approvals, zero pending roles, and 97 products without drafts.
 - Overrides remain 10 Products / 20 assignments / 7 unique strings (`10/20/7`)
-  with an empty global allowlist. Batches 03–30 added zero overrides. Eleven
+  with an empty global allowlist. Batches 03–31 added zero overrides. Eleven
   lifecycle omissions and the separate S7-300 provenance classification of
   185/11 remain in effect.
-- Activation remains invalid at `260/260/122` (drafts, dual approvals, missing
-  drafts), with capability absent. Active overlays are 0/382,
-  publication is disabled, and public FA/EN copy is canonical English/LTR.
+- Activation remains invalid at `285/285/97` (drafts, dual approvals, missing
+  drafts), with capability absent. Active overlays are 0/382 and publication
+  is disabled. All 764 public FA/EN resolutions remain canonical English/LTR.
   Complete 382/382 current dual approvals and separate launch authorization
   remain required. Partial activation is prohibited. Earlier pending PR #64
   review and Batch 04 drafting-blocker wording are historical and superseded.
 
 ## Next Resume Workflow
 
-1. Batch 31 remains unstarted. Product selection, readiness, and scope require
+1. Batch 32 remains unstarted. Product selection, readiness, and scope require
    separate approval.
 2. Preserve closed-batch entries with machine comparison, review only affected
    files/evidence, and reuse successful validation while relevant content is unchanged.
@@ -291,9 +296,9 @@ and resume checks.
 
 Throughout drafting and review, canonical technical tokens remain untranslated:
 MLFBs, Product IDs, slugs, part numbers, official model/family names, protocols,
-standards, values, units, and URLs. Batches 01–30 are complete privately.
+standards, values, units, and URLs. Batches 01–31 are complete privately.
 Dated earlier checkpoints retain their historical counts. Future drafting
-requires separately authorized Batch 31 product selection, readiness, and
+requires separately authorized Batch 32 product selection, readiness, and
 independent scope/token review.
 
 After Persian Product-copy completion, perform a dedicated local visual and
@@ -349,8 +354,8 @@ nor publication.
 - Keep CMS, API, database, and cache evaluation as future architecture
   decisions.
 
-Persian Product-copy drafting and review are complete privately for 260/382
-Products, with 122 remaining. The 382/382 current dual-approval gate,
+Persian Product-copy drafting and review are complete privately for 285/382
+Products, with 97 remaining. The 382/382 current dual-approval gate,
 separate activation authorization, atomic publication, maintainer website inspection,
 bilingual SEO activation, inquiry delivery, CI/CD, download population, and
 another Siemens-series expansion are not complete. Consumer integration and
