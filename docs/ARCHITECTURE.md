@@ -1,6 +1,6 @@
 # Siemiran — Current Architecture
 
-Implementation base: `main` at `a44db5a18a2fac44fd71f11829e93bd2bd4b97cf` (2026-12-01)
+Implementation base: `main` at `9d16a6106a5b25c0450d59efd63d709e7352b37b` (2026-12-03)
 
 Current checkpoint and resume workflow: [SESSION_HANDOFF.md](SESSION_HANDOFF.md).
 
@@ -243,6 +243,8 @@ See [DATABASE.md](DATABASE.md#2026-11-19---batch-13-private-product-copy-checkpo
 `74668d494683525d8128d9950309b511fc1b373a`. The five private entries approve only
 exact MLFB identity and analog-output module type.
 See [DATABASE.md](DATABASE.md#2026-11-19---batch-14-private-product-copy-checkpoint-historical-snapshot) for evidence and access qualifications.
+The Batch 32 verifier binds positions 330–354 to the approved order, label, and content hash for both roles. It checks staleness after wording and segment-kind mutations and checks canonical public copy in both locales. See [Batch 32 bindings and evidence](DATABASE.md#batch-32-bindings-and-evidence).
+
 Batch 14's 70/312 checkpoint is historical.
 
 [PR #87](https://github.com/Siemiran/Siemiran/pull/87) completed private Batch 15 at
@@ -279,6 +281,10 @@ for merge identity, and [SESSION_HANDOFF.md](SESSION_HANDOFF.md) for resume fact
 
 Batch 17's 85/297 checkpoint is historical; its records and evidence limits
 remain in the linked historical record.
+
+[PR #121](https://github.com/Siemiran/Siemiran/pull/121) added 25 private Persian drafts for canonical positions 330–354. Of 382 products, 310 have private drafts, 310 have linguistic approval, 310 have technical approval, and 310 have both. Zero roles are pending and 72 products lack drafts. Active overlays remain 0/382 and publication is disabled. Batch 33 has not started. See [Batch 32 bindings and evidence](DATABASE.md#batch-32-bindings-and-evidence).
+
+Historical Batch 31 checkpoint (`285/285/97`).
 
 [PR #119](https://github.com/Siemiran/Siemiran/pull/119) completed private Batch 31 at
 `a44db5a18a2fac44fd71f11829e93bd2bd4b97cf`. The 25 classic S7-1200 signal-module and
