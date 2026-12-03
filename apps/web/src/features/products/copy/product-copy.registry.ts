@@ -1988,6 +1988,70 @@ function createBatch31ApprovedDraft(
   } as const satisfies PersianProductCopyOverlay;
 }
 
+const batch32TypeLabels = {
+  boardDigitalInput: "برد سیگنال ورودی دیجیتال",
+  boardDigitalOutput: "برد سیگنال خروجی دیجیتال",
+  boardDigitalIo: "برد سیگنال ورودی و خروجی دیجیتال",
+  boardAnalogInput: "برد سیگنال ورودی آنالوگ",
+  boardAnalogOutput: "برد سیگنال خروجی آنالوگ",
+  communicationModule: "ماژول ارتباطی",
+} as const;
+
+const batch32DraftPatchSha256 = "ae8c10ed5d09da6b7411931d2a0ca62de534ba2ec54c141012a9a26a171b2e1d";
+const batch32ApprovalsRecordedAt = "2026-12-03T15:10:07.348Z";
+const batch32PdfSources = {
+  st70: "https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf",
+  ic12: "https://cache.industry.siemens.com/dl/files/824/109747824/att_1115550/v1/IC12_EN_2023_WEB_II_202209141408233539.pdf",
+} as const;
+const batch32V20CommunicationUrl =
+  "https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/communication";
+
+function createBatch32ApprovedDraft(
+  productId: string,
+  partNumber: string,
+  typeLabel: string,
+  reviewedContentHash: string,
+  evidence: readonly [
+    source: keyof typeof batch32PdfSources,
+    pdfPage: number,
+    locator: string,
+    v20Row?: number,
+  ]
+) {
+  const copy = [
+    { kind: "technical", value: partNumber },
+    { kind: "text", value: `، ${typeLabel}` },
+  ] as const satisfies ProductCopyParagraph;
+
+  const [source, pdfPage, locator, v20Row] = evidence;
+  const corroboration = v20Row === undefined
+    ? ""
+    : ` Parsed HTML corroboration: ${batch32V20CommunicationUrl}, Table 1, data row ${v20Row}.`;
+
+  return {
+    productId,
+    shortDescription: copy,
+    description: [copy],
+    provenance: "ai-assisted",
+    linguisticReview: {
+      decision: "approved",
+      reviewerId: "Siemiran",
+      reviewedAt: batch32ApprovalsRecordedAt,
+      reviewedContentHash,
+      evidenceRef: `Linguistic approval for ${partNumber}; authorized Batch 32 draft patch SHA-256 ${batch32DraftPatchSha256}. UTC timestamp records registry entry; integration review is separate.`,
+      note: "Approved the exact NFC Persian type label, punctuation, and identical short and single-paragraph long descriptions with the verbatim MLFB as a technical segment.",
+    },
+    technicalReview: {
+      decision: "approved",
+      reviewerId: "Siemiran",
+      reviewedAt: batch32ApprovalsRecordedAt,
+      reviewedContentHash,
+      evidenceRef: `Technical approval for ${partNumber}; authorized Batch 32 draft patch SHA-256 ${batch32DraftPatchSha256}. Phase 3 exact order: ${batch32PdfSources[source]}#page=${pdfPage} (${locator}; direct PDF, parsed and visually inspected).${corroboration}`,
+      note: "Approved exact order identity and supported product type only.",
+    },
+  } as const satisfies PersianProductCopyOverlay;
+}
+
 export const persianProductCopyDraftRegistry = [
   {
     productId: "siemens-s7-1200-cpu-211-1ae40",
@@ -6804,5 +6868,183 @@ export const persianProductCopyDraftRegistry = [
     batch31TypeLabels.boardDigitalInput,
     "sha256:9e52704a93ca7530df19e412360d8a43844426dbce45b30ffeafd27d279dafdf",
     ["st70", "ST 70 2025 p. 3/72", 1]
+  ),
+  // Batch 32: SIPLUS signal boards, positions 330–340.
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-sb1221-di4-24vdc-3bd30-5xb0",
+    "6AG1221-3BD30-5XB0",
+    batch32TypeLabels.boardDigitalInput,
+    "sha256:c694fe6621c371ce7d312fbaf2271485a1b8a54c88941d5dfacab5705815e8da",
+    ["st70", 138, "SB 1221 order row"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-sb1222-dq4-5vdc-1ad30-5xb0",
+    "6AG1222-1AD30-5XB0",
+    batch32TypeLabels.boardDigitalOutput,
+    "sha256:f8b827c7f5dbfe19a37881d4a6e0a90b8fad36445371d2d06dd7295f727c19b9",
+    ["st70", 146, "SB 1222 article col. 1"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-sb1222-dq4-24vdc-1bd30-5xb0",
+    "6AG1222-1BD30-5XB0",
+    batch32TypeLabels.boardDigitalOutput,
+    "sha256:1ba2566aa20c16edd326f3a85b70f8a6b4612324c1c7a36b7b9dda115731d282",
+    ["st70", 146, "SB 1222 article col. 2"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-sb1223-di2-dq2-rail-0bd30-1xb0",
+    "6AG2223-0BD30-1XB0",
+    batch32TypeLabels.boardDigitalIo,
+    "sha256:56e97956d96c4fdb4dd95297159d1bb7905d955d9f0b0da1b4e7076b41472f96",
+    ["ic12", 564, "SB 1223 RAIL order row"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-sb1223-di2-dq2-24vdc-0bd30-4xb0",
+    "6AG1223-0BD30-4XB0",
+    batch32TypeLabels.boardDigitalIo,
+    "sha256:ad1d763bd1906bdddc8fcb32354ceaa7f76dfb8b22fed7530725787c3fe8a413",
+    ["st70", 152, "SB 1223 order 1"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-sb1223-di2-dq2-24vdc-0bd30-5xb0",
+    "6AG1223-0BD30-5XB0",
+    batch32TypeLabels.boardDigitalIo,
+    "sha256:ad10b206de7198dd3abc815d7affab9e64c02ead8ab24fdda72fd3b189c15914",
+    ["st70", 152, "SB 1223 order 2"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-sb1223-di2-dq2-5vdc-3ad30-5xb0",
+    "6AG1223-3AD30-5XB0",
+    batch32TypeLabels.boardDigitalIo,
+    "sha256:55b50309d47512ac9fb9fef21466c370f2c1ff3f8851ebed96548f08fba688cb",
+    ["st70", 152, "SB 1223 order 3"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-sb1223-di2-dq2-24vdc-3bd30-5xb0",
+    "6AG1223-3BD30-5XB0",
+    batch32TypeLabels.boardDigitalIo,
+    "sha256:eea6c5a2c2181fc21cf971f219b91cbcec7d5c983b292083d95496adb50794a9",
+    ["st70", 152, "SB 1223 order 4"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-sb1231-ai1-rtd-5pa30-5xb0",
+    "6AG1231-5PA30-5XB0",
+    batch32TypeLabels.boardAnalogInput,
+    "sha256:4431161941aa4ca99143400c65a08ef16da79a72530e07746e7c4b9e4ed677a2",
+    ["st70", 184, "SB 1231 RTD order row"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-sb1232-ao1-4ha30-4xb0",
+    "6AG1232-4HA30-4XB0",
+    batch32TypeLabels.boardAnalogOutput,
+    "sha256:d23c2cd9318e907c023b0918245061f4ac68bf6b77c1e420c67f0ac95610acb3",
+    ["st70", 176, "SB 1232 order 2"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-sb1232-ao1-4ha30-5xb0",
+    "6AG1232-4HA30-5XB0",
+    batch32TypeLabels.boardAnalogOutput,
+    "sha256:171f737b0663d3bf90675d18b7af32c238e32631f21dede8213507571c78142c",
+    ["st70", 176, "SB 1232 order 1"]
+  ),
+  // Batch 32: SIMATIC communication modules, positions 341–345.
+  createBatch32ApprovedDraft(
+    "siemens-s7-1200-cm1241-rs232-1ah32-0xb0",
+    "6ES7241-1AH32-0XB0",
+    batch32TypeLabels.communicationModule,
+    "sha256:653e014e2eece456ace62f023c3224f54de088972a7248b50d99c930bf7cf9a0",
+    ["st70", 200, "CM 1241 ordering data", 1]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-s7-1200-cm1241-rs422-485-1ch32-0xb0",
+    "6ES7241-1CH32-0XB0",
+    batch32TypeLabels.communicationModule,
+    "sha256:e5d1195b1d1ca4b76640c7380957f5cfcd695af5b91eb9fd913d44c1ab3f3592",
+    ["st70", 200, "CM 1241 ordering data", 2]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-s7-1200-cm1242-5-5dx30-0xe0",
+    "6GK7242-5DX30-0XE0",
+    batch32TypeLabels.communicationModule,
+    "sha256:ee90141a6de36960b75de30ac78ff7e0238268224a67b6796f2d8bc40dcc24bb",
+    ["st70", 203, "CM 1242-5 ordering data", 4]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-s7-1200-cm1243-2-2aa30-0xb0",
+    "3RK7243-2AA30-0XB0",
+    batch32TypeLabels.communicationModule,
+    "sha256:0b06fa83469441596e993a581712245170772b78d63acec95594f934206697de",
+    ["st70", 206, "CM 1243-2 ordering data", 5]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-s7-1200-cm1243-5-5dx30-0xe0",
+    "6GK7243-5DX30-0XE0",
+    batch32TypeLabels.communicationModule,
+    "sha256:6082381a7ef8f915bb931bb9270e257c5277b028af626644908606b7314e9ad2",
+    ["st70", 209, "CM 1243-5 ordering data", 3]
+  ),
+  // Batch 32: SIPLUS communication modules, positions 346–354.
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-cm1241-rs232-1ah32-4xb0",
+    "6AG1241-1AH32-4XB0",
+    batch32TypeLabels.communicationModule,
+    "sha256:ccf58392a2a17fbede9dee3d35551833de840f12ef486ca258c731d1046151a4",
+    ["st70", 223, "CM 1241 order 3"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-cm1241-rs422-485-1ch32-4xb0",
+    "6AG1241-1CH32-4XB0",
+    batch32TypeLabels.communicationModule,
+    "sha256:ee035f5e2a03c131c471760c08086f6397d39cd1fa2ae2d734eeefe15d626435",
+    ["st70", 223, "CM 1241 order 4"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-cm1242-5-5dx30-2xe0",
+    "6AG1242-5DX30-2XE0",
+    batch32TypeLabels.communicationModule,
+    "sha256:ca5e2d1ca64300e3b44d8af048e07d7419521b9b6dfcebb7185f7f839c829d0f",
+    ["st70", 226, "CM 1242-5 order"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-cm1243-2-2aa30-7xb0",
+    "6AG1243-2AA30-7XB0",
+    batch32TypeLabels.communicationModule,
+    "sha256:83e9bbd1519bd4cb0bba1f0760c4a98c970ec6947841cf310a3e541d563995a1",
+    ["st70", 227, "CM 1243-2 order"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-cm1243-5-5dx30-2xe0",
+    "6AG1243-5DX30-2XE0",
+    batch32TypeLabels.communicationModule,
+    "sha256:a133fa2d8b4bfa7257b7267101133adc5771209c44c2549d7d35f08d824125a6",
+    ["st70", 228, "CM 1243-5 order"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-cm1241-rs232-1ah32-2xb0",
+    "6AG1241-1AH32-2XB0",
+    batch32TypeLabels.communicationModule,
+    "sha256:8455beb2d4838f3b0dae372afd9af5119a2f854b8e7cd20469227e170f7e11d3",
+    ["st70", 223, "CM 1241 order 1"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-cm1241-rs422-485-1ch32-2xb0",
+    "6AG1241-1CH32-2XB0",
+    batch32TypeLabels.communicationModule,
+    "sha256:d4f462c63daec1ede4c5019444c5f01f6f60ff553b7ef65fff9dc1004b0dcbca",
+    ["st70", 223, "CM 1241 order 2"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-cm1241-rs232-rail-1ah32-1xb0",
+    "6AG2241-1AH32-1XB0",
+    batch32TypeLabels.communicationModule,
+    "sha256:eb9090636a062f2aafdb6142fe3717f7cbccd23ff92132165d2052d0ace9a147",
+    ["ic12", 574, "CM 1241 RAIL col. 1"]
+  ),
+  createBatch32ApprovedDraft(
+    "siemens-siplus-s7-1200-cm1241-rs422-485-rail-1ch32-1xb0",
+    "6AG2241-1CH32-1XB0",
+    batch32TypeLabels.communicationModule,
+    "sha256:adeafc73680fc895f1211fd4456f8891a38223577196923dc78b628910a8fd93",
+    ["ic12", 574, "CM 1241 RAIL col. 2"]
   ),
 ] as const satisfies readonly PersianProductCopyOverlay[];
