@@ -3,6 +3,14 @@
 This file records completed repository changes. The newest entry records the
 current implementation baseline; older dated entries are historical snapshots.
 
+## Batch 32 implementation and validation
+
+[PR #121](https://github.com/Siemiran/Siemiran/pull/121) was squash-merged on 2026-12-03 at 18:43:07 UTC as `9d16a6106a5b25c0450d59efd63d709e7352b37b`. Its sole parent was `7b831e1ee14045829a454d7755414fdaf018533d`, the [Batch 31 documentation checkpoint](https://github.com/Siemiran/Siemiran/pull/120). The approved head `5f58d3c107772ee0de894a16d387acf971c5407a` and squash share tree `8e21be45bcb2e4fc6409b5e4dcf6153ba8dd2ad1`. The registry changed by +242/−0 and the verifier by +373/−13.
+
+[PR #121](https://github.com/Siemiran/Siemiran/pull/121) added 25 private Persian drafts for canonical positions 330–354. Of 382 products, 310 have private drafts, 310 have linguistic approval, 310 have technical approval, and 310 have both. Zero roles are pending and 72 products lack drafts. Active overlays remain 0/382 and publication is disabled. Batch 33 has not started. See [Batch 32 bindings and evidence](DATABASE.md#batch-32-bindings-and-evidence).
+
+Phase 5 on Dot Cloud ran the product-copy validator, lint, standalone TypeScript, the build (774/774), and `git diff --check`. Each exited 0. Those results apply to the identical implementation tree. Codex Cloud separately verified the recovered objects, branch and PR identities, merge readiness, and squash result. GitHub returned zero commit statuses, check runs, and push or pull-request workflows at merge preflight.
+
 ## 2026-12-01 - PR #119: Complete Batch 31 Private Drafts and Dual Approvals
 
 - [PR #119](https://github.com/Siemiran/Siemiran/pull/119) merged as `feat: add Batch 31 Persian product copy`

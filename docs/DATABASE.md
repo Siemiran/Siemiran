@@ -1,9 +1,49 @@
 # Siemiran — Product Database
 
 Repository source of truth: `main` at
-`a44db5a18a2fac44fd71f11829e93bd2bd4b97cf` (2026-12-01).
+`9d16a6106a5b25c0450d59efd63d709e7352b37b` (2026-12-03).
 
-## 2026-12-01 - Batch 31 Private Product-copy Checkpoint (Current State)
+## Batch 32 bindings and evidence
+
+[PR #121](https://github.com/Siemiran/Siemiran/pull/121) added 25 private Persian drafts for canonical positions 330–354. Of 382 products, 310 have private drafts, 310 have linguistic approval, 310 have technical approval, and 310 have both. Zero roles are pending and 72 products lack drafts. Active overlays remain 0/382 and publication is disabled. Batch 33 has not started.
+
+The [registry](../apps/web/src/features/products/copy/product-copy.registry.ts) stores the verbatim MLFB as a technical segment followed by a text segment containing the Persian comma, a space, and the approved NFC type label. The short description and the single paragraph of long copy are identical. Technical approval covers only the exact order identity and type. Each draft records `ai-assisted` provenance. Both approval roles record `Siemiran`, the per-product hash below, and registry timestamp `2026-12-03T15:10:07.348Z`. The authorized draft patch SHA-256 in those bindings is `ae8c10ed5d09da6b7411931d2a0ca62de534ba2ec54c141012a9a26a171b2e1d`.
+
+The [verifier](../apps/web/src/features/products/copy/product-copy.verify.ts) binds positions 330–332 and 334–352 to [Siemens ST 70](https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf). Position 333 (`6AG2223-0BD30-1XB0`) binds to [Siemens IC 12](https://cache.industry.siemens.com/dl/files/824/109747824/att_1115550/v1/IC12_EN_2023_WEB_II_202209141408233539.pdf), PDF page 564. The two SIPLUS RAIL orders at positions 353–354 bind to IC 12, PDF page 574. Only positions 341–345 also bind parsed [V20 communication ordering rows](https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/communication). The approval records attribute PDF parsing and visual inspection to Phase 3. This reconciliation transcribes those bindings without a new source inspection.
+
+| Position | Exact MLFB | Product ID | Variant | Approved Persian type | PDF page and locator | V20 Table 1 row | Hash for both roles |
+|---:|---|---|---|---|---|---:|---|
+| 330 | `6AG1221-3BD30-5XB0` | `siemens-siplus-s7-1200-sb1221-di4-24vdc-3bd30-5xb0` | `sb1221-di4-24vdc` | برد سیگنال ورودی دیجیتال | ST70 138, SB 1221 order row | — | `sha256:c694fe6621c371ce7d312fbaf2271485a1b8a54c88941d5dfacab5705815e8da` |
+| 331 | `6AG1222-1AD30-5XB0` | `siemens-siplus-s7-1200-sb1222-dq4-5vdc-1ad30-5xb0` | `sb1222-dq4-5vdc` | برد سیگنال خروجی دیجیتال | ST70 146, SB 1222 article col. 1 | — | `sha256:f8b827c7f5dbfe19a37881d4a6e0a90b8fad36445371d2d06dd7295f727c19b9` |
+| 332 | `6AG1222-1BD30-5XB0` | `siemens-siplus-s7-1200-sb1222-dq4-24vdc-1bd30-5xb0` | `sb1222-dq4-24vdc` | برد سیگنال خروجی دیجیتال | ST70 146, SB 1222 article col. 2 | — | `sha256:1ba2566aa20c16edd326f3a85b70f8a6b4612324c1c7a36b7b9dda115731d282` |
+| 333 | `6AG2223-0BD30-1XB0` | `siemens-siplus-s7-1200-sb1223-di2-dq2-rail-0bd30-1xb0` | `sb1223-di2-do2-standard` | برد سیگنال ورودی و خروجی دیجیتال | IC12 564, SB 1223 RAIL order row | — | `sha256:56e97956d96c4fdb4dd95297159d1bb7905d955d9f0b0da1b4e7076b41472f96` |
+| 334 | `6AG1223-0BD30-4XB0` | `siemens-siplus-s7-1200-sb1223-di2-dq2-24vdc-0bd30-4xb0` | `sb1223-di2-do2-standard` | برد سیگنال ورودی و خروجی دیجیتال | ST70 152, SB 1223 order 1 | — | `sha256:ad1d763bd1906bdddc8fcb32354ceaa7f76dfb8b22fed7530725787c3fe8a413` |
+| 335 | `6AG1223-0BD30-5XB0` | `siemens-siplus-s7-1200-sb1223-di2-dq2-24vdc-0bd30-5xb0` | `sb1223-di2-do2-standard` | برد سیگنال ورودی و خروجی دیجیتال | ST70 152, SB 1223 order 2 | — | `sha256:ad10b206de7198dd3abc815d7affab9e64c02ead8ab24fdda72fd3b189c15914` |
+| 336 | `6AG1223-3AD30-5XB0` | `siemens-siplus-s7-1200-sb1223-di2-dq2-5vdc-3ad30-5xb0` | `sb1223-di2-do2-5vdc` | برد سیگنال ورودی و خروجی دیجیتال | ST70 152, SB 1223 order 3 | — | `sha256:55b50309d47512ac9fb9fef21466c370f2c1ff3f8851ebed96548f08fba688cb` |
+| 337 | `6AG1223-3BD30-5XB0` | `siemens-siplus-s7-1200-sb1223-di2-dq2-24vdc-3bd30-5xb0` | `sb1223-di2-do2-24vdc` | برد سیگنال ورودی و خروجی دیجیتال | ST70 152, SB 1223 order 4 | — | `sha256:eea6c5a2c2181fc21cf971f219b91cbcec7d5c983b292083d95496adb50794a9` |
+| 338 | `6AG1231-5PA30-5XB0` | `siemens-siplus-s7-1200-sb1231-ai1-rtd-5pa30-5xb0` | `sb1231-rtd` | برد سیگنال ورودی آنالوگ | ST70 184, SB 1231 RTD order row | — | `sha256:4431161941aa4ca99143400c65a08ef16da79a72530e07746e7c4b9e4ed677a2` |
+| 339 | `6AG1232-4HA30-4XB0` | `siemens-siplus-s7-1200-sb1232-ao1-4ha30-4xb0` | `sb1232-ao1` | برد سیگنال خروجی آنالوگ | ST70 176, SB 1232 order 2 | — | `sha256:d23c2cd9318e907c023b0918245061f4ac68bf6b77c1e420c67f0ac95610acb3` |
+| 340 | `6AG1232-4HA30-5XB0` | `siemens-siplus-s7-1200-sb1232-ao1-4ha30-5xb0` | `sb1232-ao1` | برد سیگنال خروجی آنالوگ | ST70 176, SB 1232 order 1 | — | `sha256:171f737b0663d3bf90675d18b7af32c238e32631f21dede8213507571c78142c` |
+| 341 | `6ES7241-1AH32-0XB0` | `siemens-s7-1200-cm1241-rs232-1ah32-0xb0` | `cm1241-rs232` | ماژول ارتباطی | ST70 200, CM 1241 ordering data | 1 | `sha256:653e014e2eece456ace62f023c3224f54de088972a7248b50d99c930bf7cf9a0` |
+| 342 | `6ES7241-1CH32-0XB0` | `siemens-s7-1200-cm1241-rs422-485-1ch32-0xb0` | `cm1241-rs422-485` | ماژول ارتباطی | ST70 200, CM 1241 ordering data | 2 | `sha256:e5d1195b1d1ca4b76640c7380957f5cfcd695af5b91eb9fd913d44c1ab3f3592` |
+| 343 | `6GK7242-5DX30-0XE0` | `siemens-s7-1200-cm1242-5-5dx30-0xe0` | `cm1242-5` | ماژول ارتباطی | ST70 203, CM 1242-5 ordering data | 4 | `sha256:ee90141a6de36960b75de30ac78ff7e0238268224a67b6796f2d8bc40dcc24bb` |
+| 344 | `3RK7243-2AA30-0XB0` | `siemens-s7-1200-cm1243-2-2aa30-0xb0` | `cm1243-2` | ماژول ارتباطی | ST70 206, CM 1243-2 ordering data | 5 | `sha256:0b06fa83469441596e993a581712245170772b78d63acec95594f934206697de` |
+| 345 | `6GK7243-5DX30-0XE0` | `siemens-s7-1200-cm1243-5-5dx30-0xe0` | `cm1243-5` | ماژول ارتباطی | ST70 209, CM 1243-5 ordering data | 3 | `sha256:6082381a7ef8f915bb931bb9270e257c5277b028af626644908606b7314e9ad2` |
+| 346 | `6AG1241-1AH32-4XB0` | `siemens-siplus-s7-1200-cm1241-rs232-1ah32-4xb0` | `cm1241-rs232` | ماژول ارتباطی | ST70 223, CM 1241 order 3 | — | `sha256:ccf58392a2a17fbede9dee3d35551833de840f12ef486ca258c731d1046151a4` |
+| 347 | `6AG1241-1CH32-4XB0` | `siemens-siplus-s7-1200-cm1241-rs422-485-1ch32-4xb0` | `cm1241-rs422-485` | ماژول ارتباطی | ST70 223, CM 1241 order 4 | — | `sha256:ee035f5e2a03c131c471760c08086f6397d39cd1fa2ae2d734eeefe15d626435` |
+| 348 | `6AG1242-5DX30-2XE0` | `siemens-siplus-s7-1200-cm1242-5-5dx30-2xe0` | `cm1242-5` | ماژول ارتباطی | ST70 226, CM 1242-5 order | — | `sha256:ca5e2d1ca64300e3b44d8af048e07d7419521b9b6dfcebb7185f7f839c829d0f` |
+| 349 | `6AG1243-2AA30-7XB0` | `siemens-siplus-s7-1200-cm1243-2-2aa30-7xb0` | `cm1243-2` | ماژول ارتباطی | ST70 227, CM 1243-2 order | — | `sha256:83e9bbd1519bd4cb0bba1f0760c4a98c970ec6947841cf310a3e541d563995a1` |
+| 350 | `6AG1243-5DX30-2XE0` | `siemens-siplus-s7-1200-cm1243-5-5dx30-2xe0` | `cm1243-5` | ماژول ارتباطی | ST70 228, CM 1243-5 order | — | `sha256:a133fa2d8b4bfa7257b7267101133adc5771209c44c2549d7d35f08d824125a6` |
+| 351 | `6AG1241-1AH32-2XB0` | `siemens-siplus-s7-1200-cm1241-rs232-1ah32-2xb0` | `cm1241-rs232` | ماژول ارتباطی | ST70 223, CM 1241 order 1 | — | `sha256:8455beb2d4838f3b0dae372afd9af5119a2f854b8e7cd20469227e170f7e11d3` |
+| 352 | `6AG1241-1CH32-2XB0` | `siemens-siplus-s7-1200-cm1241-rs422-485-1ch32-2xb0` | `cm1241-rs422-485` | ماژول ارتباطی | ST70 223, CM 1241 order 2 | — | `sha256:d4f462c63daec1ede4c5019444c5f01f6f60ff553b7ef65fff9dc1004b0dcbca` |
+| 353 | `6AG2241-1AH32-1XB0` | `siemens-siplus-s7-1200-cm1241-rs232-rail-1ah32-1xb0` | `cm1241-rs232` | ماژول ارتباطی | IC12 574, CM 1241 RAIL col. 1 | — | `sha256:eb9090636a062f2aafdb6142fe3717f7cbccd23ff92132165d2052d0ace9a147` |
+| 354 | `6AG2241-1CH32-1XB0` | `siemens-siplus-s7-1200-cm1241-rs422-485-rail-1ch32-1xb0` | `cm1241-rs422-485` | ماژول ارتباطی | IC12 574, CM 1241 RAIL col. 2 | — | `sha256:adeafc73680fc895f1211fd4456f8891a38223577196923dc78b628910a8fd93` |
+
+See the [implementation and validation record](CHANGELOG.md#batch-32-implementation-and-validation).
+
+<a id="2026-12-01---batch-31-private-product-copy-checkpoint-current-state"></a>
+
+## 2026-12-01 - Batch 31 Private Product-copy Checkpoint (Historical Snapshot)
 
 [PR #119](https://github.com/Siemiran/Siemiran/pull/119) merged as `a44db5a18a2fac44fd71f11829e93bd2bd4b97cf`. See
 [CHANGELOG.md](CHANGELOG.md#2026-12-01---pr-119-complete-batch-31-private-drafts-and-dual-approvals) for the merge identity, scope, and timings.
