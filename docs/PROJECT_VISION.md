@@ -34,7 +34,11 @@ Principles:
 - The eleven unverified S7-300 records continue to omit public lifecycle in both
   languages.
 
-Current implementation checkpoint (2026-12-04) is `018e80dadf08450743f21c420cfa2b0642fea18e`.
+Current implementation checkpoint (2026-12-04) is `74d01eeaf3dbf2add23d59b77327795f4b6f6198`.
+
+[PR #125](https://github.com/Siemiran/Siemiran/pull/125) added eleven private S7-1200 communication product drafts at canonical positions 357–367. Position 368 is outside Batch 34. Of 382 products, 323 have private Persian drafts, with 323 current linguistic approvals, 323 current technical approvals, and 323 current dual approvals. Zero roles are pending and 59 products lack drafts. Activation fails closed at `323/323/59` (drafts, dual approvals, missing drafts), with capability absent. Active overlays remain 0/382 and publication is disabled. All 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 34 bindings and evidence](DATABASE.md#batch-34-bindings-and-evidence).
+
+Historical Batch 33 checkpoint (312 drafts, 312 dual approvals, 70 missing).
 
 [PR #123](https://github.com/Siemiran/Siemiran/pull/123) added the two SIPLUS S7-1200 RAIL communication modules at canonical positions 355–356. Of 382 products, 312 have private Persian drafts. All 312 have both linguistic and technical approval. Zero roles are pending and 70 products lack drafts. Activation is invalid, its capability is absent, and publication is disabled. Active overlays remain 0/382. All 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 33 bindings and evidence](DATABASE.md#batch-33-bindings-and-evidence).
 
@@ -481,7 +485,7 @@ Historical Batch 16 checkpoint (80/302): [PR #89](https://github.com/Siemiran/Si
 completed one mixed analog input/output and four interface-module entries.
 Its exact MLFB/type-only scope, exclusions and evidence qualifications remain in
 [DATABASE.md](DATABASE.md#2026-11-20---batch-16-private-product-copy-checkpoint-historical-snapshot).
-Batch 32 and earlier counts are historical. Batch 33 is current.
+Batch 33 and earlier counts are historical. Batch 34 is current.
 
 After Persian Product-copy completion, the dedicated local visual and functional
 website inspection with the maintainer remains pending: FA/EN switching,

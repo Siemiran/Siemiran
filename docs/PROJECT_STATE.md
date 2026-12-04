@@ -1,5 +1,9 @@
 # Siemiran — Project State
 
+## Batch 34 reconciliation
+
+[PR #125](https://github.com/Siemiran/Siemiran/pull/125) added eleven private S7-1200 communication product drafts at canonical positions 357–367. Position 368 is outside Batch 34. Of 382 products, 323 have private Persian drafts, with 323 current linguistic approvals, 323 current technical approvals, and 323 current dual approvals. Zero roles are pending and 59 products lack drafts. Activation fails closed at `323/323/59` (drafts, dual approvals, missing drafts), with capability absent. Active overlays remain 0/382 and publication is disabled. All 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 34 bindings and evidence](DATABASE.md#batch-34-bindings-and-evidence).
+
 ## Batch 33 reconciliation
 
 [PR #123](https://github.com/Siemiran/Siemiran/pull/123) added the two SIPLUS S7-1200 RAIL communication modules at canonical positions 355–356. Of 382 products, 312 have private Persian drafts. All 312 have both linguistic and technical approval. Zero roles are pending and 70 products lack drafts. Activation is invalid, its capability is absent, and publication is disabled. Active overlays remain 0/382. All 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 33 bindings and evidence](DATABASE.md#batch-33-bindings-and-evidence).
@@ -1248,7 +1252,7 @@ the inventory before this approved deletion, not a valid current record.
 - Status: Active Development
 - Documentation checkpoint: 2026-12-04. Workflow status is reported separately.
 - Implementation base: `main` at
-  `018e80dadf08450743f21c420cfa2b0642fea18e`
+  `74d01eeaf3dbf2add23d59b77327795f4b6f6198`
 - No semantic release version is asserted by this document.
 
 ## Current Stack
@@ -1280,7 +1284,7 @@ the inventory before this approved deletion, not a valid current record.
 | --- | --- | --- |
 | Product listing and dynamic detail pages | IMPLEMENTED | Repository-backed listing, static product paths, and not-found handling |
 | Localization foundation | IMPLEMENTED | Persian-first FA/EN routing, matching UI catalogs, one-click equivalent-page switching, locale direction, and temporarily noindexed English routes |
-| Product-copy consumer integration | IMPLEMENTED | All intended consumers use the central resolver/public DTO boundary. Private drafts and both approval roles are 312/382, with 312 current dual approvals, zero pending roles, and 70 products without drafts. Active overlays remain 0/382, activation capability is absent, and publication is disabled. |
+| Product-copy consumer integration | IMPLEMENTED | All intended consumers use the central resolver/public DTO boundary. Private drafts and both approval roles are 323/382, with 323 current dual approvals, zero pending roles, and 59 products without drafts. Active overlays remain 0/382, activation capability is absent, and publication is disabled. |
 | Search, URL parameters, filters, sorting, pagination | IMPLEMENTED | Category, family, series, and product-type filters; 12-item pagination |
 | Gallery and specifications | IMPLEMENTED | Product gallery/image UI and technical specification rendering |
 | SEO and structured data | IMPLEMENTED | Metadata, canonical/Open Graph/Twitter fields, Product JSON-LD, breadcrumbs, and Breadcrumb JSON-LD |
@@ -1527,6 +1531,8 @@ each milestone was recorded; they are not the current connection state.
   and the Product collection total is 308.
 
 ## Validation at the Documentation Checkpoint
+
+Batch 34 carries forward the Cloud results through exact implementation tree equality and unchanged application code. See [Batch 34 implementation and validation](CHANGELOG.md#batch-34-implementation-and-validation).
 
 Batch 33 reuses the Phase 13C results on the reviewed implementation tree. See [Batch 33 implementation and validation](CHANGELOG.md#batch-33-implementation-and-validation).
 
