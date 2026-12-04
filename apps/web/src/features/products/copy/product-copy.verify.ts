@@ -10,14 +10,17 @@ import { mapSiemensS7300InterfaceModuleToProduct } from "../database/siemens/s7-
 import { s7300IM } from "../database/siemens/s7-300/im";
 import { mapSiemensS7300SignalModuleToProduct } from "../database/siemens/s7-300/sm.adapter";
 import { s7300SM } from "../database/siemens/s7-300/sm";
+import { s71200CommunicationBoards } from "../database/siemens/s7-1200/cb";
 import { s71200CM } from "../database/siemens/s7-1200/cm";
 import { mapSiemensS71200CommunicationToProduct } from "../database/siemens/s7-1200/communication.adapter";
+import { s71200CP } from "../database/siemens/s7-1200/cp";
 import { mapSiemensS71200CPUToProduct } from "../database/siemens/s7-1200/cpu.adapter";
 import { siemensS71200CPU } from "../database/siemens/s7-1200/cpu";
 import { siemensS71200G2CPU } from "../database/siemens/s7-1200/g2/cpu";
 import { siemensS71200G2PowerModules } from "../database/siemens/s7-1200/g2/pm";
 import { s71200G2SignalBoards } from "../database/siemens/s7-1200/g2/sb";
 import { siemensS71200G2SM } from "../database/siemens/s7-1200/g2/sm";
+import { s71200OtherModules } from "../database/siemens/s7-1200/other";
 import { mapSiemensS71200PowerModuleToProduct } from "../database/siemens/s7-1200/pm.adapter";
 import { siemensS71200PowerModules } from "../database/siemens/s7-1200/pm";
 import { mapSiemensS71200SignalBoardToProduct } from "../database/siemens/s7-1200/sb.adapter";
@@ -14555,12 +14558,18 @@ const expectedBatch33 = [
   },
 ] as const;
 
-const batch33Drafts = persianProductCopyDraftRegistry.slice(batch32DraftEnd);
-assert(batch32DraftEnd === 310 && batch33Drafts.length === 2, "Batch 33 must append exactly two drafts.");
+const batch33DraftEnd = batch32DraftEnd + expectedBatch33.length;
+const batch33Drafts = persianProductCopyDraftRegistry.slice(batch32DraftEnd, batch33DraftEnd);
+assert(batch32DraftEnd === 310 && batch33DraftEnd === 312 && batch33Drafts.length === 2, "Batch 33 must append exactly two drafts.");
 const batch33Records = expectedBatch33.map((expected, index) => {
   const { position, productId, partNumber, variantId, pdfPage, hash } = expected;
   const product = products[position - 1];
   const entry = batch33Drafts[index];
+  assert(
+    entry?.linguisticReview.decision === "approved" &&
+      entry.technicalReview.decision === "approved",
+    `Batch 33 must retain both approvals before reading evidence: ${partNumber}.`
+  );
   const decisionRef = `SIE-WEB-13C-001: owner relayed Master PASS for ${partNumber}; reviewed draft patch SHA-256 d24b0eb365e967991e9750005ecaaa836197306aaeb99cf7b00981b2cf7a6f4b.`;
   const copy = [
     { kind: "technical", value: partNumber },
@@ -14591,6 +14600,241 @@ const batch33Records = expectedBatch33.map((expected, index) => {
     method: "Phase 13A: Dot extracted text and visually inspected the exact order row.",
   };
 });
+
+const batch34PdfSources = {
+  rf120c:
+    "https://cache.industry.siemens.com/dl/files/950/77485950/att_109624/v1/BA_RF120C_76_en-US.pdf",
+  st70_2021:
+    "https://cache.industry.siemens.com/dl/files/167/109744167/att_1076941/v1/simatic-st70-complete-english-2021.pdf",
+  telecontrol:
+    "https://cache.industry.siemens.com/dl/files/342/109766342/att_1148320/v1/Ordering_overview_Telecontrol_EN.pdf",
+  st70_2023:
+    "https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf",
+  ic12:
+    "https://cache.industry.siemens.com/dl/files/824/109747824/att_1115550/v1/IC12_EN_2023_WEB_II_202209141408233539.pdf",
+} as const;
+const expectedBatch34TypeLabels = {
+  "Communication Module": "ماژول ارتباطی",
+  "Communication Processor": "پردازندهٔ ارتباطی",
+  "Communication Board": "برد ارتباطی",
+} as const;
+
+// Exact-order locators from the Batch 34 visual evidence review.
+const expectedBatch34Catalog = [
+  [
+    357,
+    "siemens-s7-1200-rf120c-0la00",
+    "6GT2002-0LA00",
+    "rf120c",
+    "Communication Module",
+    ["rf120c", 76, "76"],
+  ],
+  [
+    358,
+    "siemens-s7-1200-cp1242-7-7kx31-0xe0",
+    "6GK7242-7KX31-0XE0",
+    "telecontrol-gprs",
+    "Communication Processor",
+    ["st70_2021", 211, "3/143"],
+  ],
+  [
+    359,
+    "siemens-s7-1200-cp1243-1-1bx30-0xe0",
+    "6GK7243-1BX30-0XE0",
+    "industrial-ethernet-telecontrol",
+    "Communication Processor",
+    ["telecontrol", 2, null],
+  ],
+  [
+    360,
+    "siemens-s7-1200-cp1243-7-lte-eu-7kx30-0xe0",
+    "6GK7243-7KX30-0XE0",
+    "lte-eu",
+    "Communication Processor",
+    ["telecontrol", 2, null],
+  ],
+  [
+    361,
+    "siemens-s7-1200-cp1243-7-lte-us-7sx30-0xe0",
+    "6GK7243-7SX30-0XE0",
+    "lte-us",
+    "Communication Processor",
+    ["telecontrol", 2, null],
+  ],
+  [
+    362,
+    "siemens-s7-1200-cp1243-8-irc-8rx30-0xe0",
+    "6GK7243-8RX30-0XE0",
+    "telecontrol-irc",
+    "Communication Processor",
+    ["telecontrol", 2, null],
+  ],
+  [
+    363,
+    "siemens-siplus-s7-1200-cp1243-1-1bx30-2ax0",
+    "6AG1243-1BX30-2AX0",
+    "industrial-ethernet-telecontrol",
+    "Communication Processor",
+    ["st70_2023", 230, "3/160"],
+  ],
+  [
+    364,
+    "siemens-siplus-s7-1200-cp1243-1-t1-rail-1bx30-1xe0",
+    "6AG2243-1BX30-1XE0",
+    "industrial-ethernet-telecontrol",
+    "Communication Processor",
+    ["ic12", 592, "6/50"],
+  ],
+  [
+    365,
+    "siemens-s7-1200-cb1241-rs485-1ch30-1xb0",
+    "6ES7241-1CH30-1XB0",
+    "cb1241-rs485",
+    "Communication Board",
+    ["st70_2023", 202, "3/132"],
+  ],
+  [
+    366,
+    "siemens-siplus-s7-1200-cb1241-rs485-1ch30-5xb1",
+    "6AG1241-1CH30-5XB1",
+    "cb1241-rs485",
+    "Communication Board",
+    ["st70_2023", 225, "3/155"],
+  ],
+  [
+    367,
+    "siemens-siplus-s7-1200-cb1241-rs485-t1-rail-1ch30-1xb0",
+    "6AG2241-1CH30-1XB0",
+    "cb1241-rs485",
+    "Communication Board",
+    ["ic12", 579, "6/37"],
+  ],
+] as const;
+
+const batch34DraftEnd = batch33DraftEnd + expectedBatch34Catalog.length;
+const batch34Drafts = persianProductCopyDraftRegistry.slice(
+  batch33DraftEnd,
+  batch34DraftEnd
+);
+assert(
+  batch34Drafts.length === 11 &&
+    new Set(batch34Drafts.map((entry) => entry.productId)).size === 11 &&
+    batch34Drafts.every((entry) => entry.productId !== products[367].id),
+  "Batch 34 must append exactly eleven drafts and exclude position 368."
+);
+const batch34Bindings = [
+  ...s71200OtherModules.filter(
+    (source) => source.productTypeId === "Communication Module"
+  ),
+  ...s71200CP,
+  ...s71200CommunicationBoards,
+].map((source) => ({
+  source,
+  product: mapSiemensS71200CommunicationToProduct(source),
+}));
+const batch34Records = expectedBatch34Catalog.map(
+  ([position, productId, partNumber, variantId, type, [source, pdfPage, printedPage]], index) => {
+    const product = products[position - 1];
+    const matches = batch34Bindings.filter(
+      (binding) =>
+        binding.source.id === productId || binding.source.mlfb === partNumber
+    );
+    assert(
+      position === 357 + index &&
+        matches.length === 1 &&
+        matches[0].source.id === productId &&
+        matches[0].source.mlfb === partNumber &&
+        product?.id === productId &&
+        product.partNumber === partNumber &&
+        product.manufacturerPartNumber === partNumber &&
+        product.variantId === variantId &&
+        product.productTypeId === type &&
+        product.familyId === "S7-1200" &&
+        product.seriesId === "S7-1200" &&
+        JSON.stringify(matches[0].product) === JSON.stringify(product) &&
+        products.filter(
+          (candidate) =>
+            candidate.id === productId ||
+            candidate.partNumber === partNumber ||
+            candidate.manufacturerPartNumber === partNumber
+        ).length === 1,
+      `Batch 34 must preserve the exact catalog and adapter binding at position ${position}.`
+    );
+    assert(
+      deriveAllowedTechnicalTokens(product).has(partNumber) &&
+        reviewedGlobalTechnicalTokens.length === 0 &&
+        reviewedTechnicalTokenOverrides.every((entry) => entry.productId !== productId),
+      `Batch 34 MLFB must be eligible without an override: ${partNumber}.`
+    );
+
+    const entry = batch34Drafts[index];
+    const typeLabel = expectedBatch34TypeLabels[type];
+    const copy = [
+      { kind: "technical", value: partNumber },
+      { kind: "text", value: `، ${typeLabel}` },
+    ] as const;
+    assert(
+      entry?.productId === productId &&
+        entry.provenance === "ai-assisted" &&
+        typeLabel === typeLabel.normalize("NFC") &&
+        JSON.stringify(entry.shortDescription) === JSON.stringify(copy) &&
+        JSON.stringify(entry.description) === JSON.stringify([copy]),
+      `Batch 34 short and long descriptions must be identical type-only NFC copy: ${partNumber}.`
+    );
+    const contentHash = createProductCopyContentHash(entry);
+    const { linguisticReview, technicalReview } = entry;
+    const pdfUrl = `${batch34PdfSources[source]}#page=${pdfPage}`;
+    const printedLocator = printedPage ? `, printed page ${printedPage}` : "";
+    const pdfLocator = `${pdfUrl} (PDF page ${pdfPage}${printedLocator})`;
+    const decisionRef =
+      "Independent Batch 34 review (linguistic PASS and technical PASS): https://chatgpt.com/c/6abe2013-98f8-83eb-9b17-c56265dd2d7a?messageId=d824babe-649e-5bc9-8a6c-4013b59d3597. " +
+      "Reviewed draft patch SHA-256 9cefcb3e6310500353fbc1bdbc12d84e9a439e5394d88948fe89ee1623df3f87.";
+    assert(
+      [linguisticReview, technicalReview].every(
+        (review) =>
+          review.decision === "approved" &&
+          review.reviewerId === "Siemiran" &&
+          review.reviewedAt === "2026-12-04T14:07:02.153Z" &&
+          review.reviewedContentHash === contentHash
+      ) &&
+        linguisticReview.evidenceRef === `Linguistic approval. ${decisionRef}` &&
+        technicalReview.evidenceRef ===
+          `Technical approval. ${decisionRef} Visually verified Siemens PDF locator: ${pdfLocator}.` &&
+        technicalReview.note === "Exact order identity and type only.",
+      `Batch 34 must retain both exact-hash approvals and the reviewed PDF locator: ${partNumber}.`
+    );
+
+    for (const locale of ["fa", "en"] as const) {
+      const resolved = resolveProductCopy(product, locale);
+      const publicCopy = createPublicProductCardCopyDTO(resolved);
+      assert(
+        resolved.source === "canonical-en" &&
+          serializeProductCopyParagraph(resolved.shortDescription) === product.shortDescription &&
+          resolved.description.map(serializeProductCopyParagraph).join("\n") === (product.description ?? "") &&
+          publicCopy.language === "en" && publicCopy.direction === "ltr",
+        `Batch 34 public ${locale} copy must remain canonical English/LTR: ${partNumber}.`
+      );
+    }
+
+    return {
+      position, productId, partNumber, variantId, type, typeLabel,
+      draftText: serializeProductCopyParagraphForSearch(entry.shortDescription),
+      contentHash,
+      evidence: {
+        url: pdfUrl,
+        pdfPage,
+        printedPage,
+        visualInspection: "PASS (REUSED)",
+      },
+      linguisticReview: entry.linguisticReview.decision,
+      technicalReview: entry.technicalReview.decision,
+    };
+  }
+);
+assert(
+  new Set(batch34Drafts.flatMap((entry) => [entry.linguisticReview, entry.technicalReview])).size === 22,
+  "Batch 34 must retain twenty-two separate approval records."
+);
 
 const registeredCompletedBatchDrafts = persianProductCopyDraftRegistry.filter(
   (entry) => expectedCompletedBatchProductIdSet.has(entry.productId)
@@ -14629,7 +14873,8 @@ assert(
     batch28DraftEnd === 210 &&
     batch29DraftEnd === 235 &&
     batch30DraftEnd === 260 &&
-    persianProductCopyDraftRegistry.length === 312 &&
+    batch34DraftEnd === 323 &&
+    persianProductCopyDraftRegistry.length === batch34DraftEnd &&
     registeredBatch01Drafts.length === 5 &&
     JSON.stringify(registeredBatch01DraftBindings) ===
       JSON.stringify(expectedBatch01DraftProducts),
@@ -14784,21 +15029,21 @@ assert(
   "The existing thirty drafts must retain exact current dual approvals with no pending reviews."
 );
 assert(
-  registeredLinguisticApprovals === 312 &&
-    registeredTechnicalApprovals === 312 &&
-    registeredCurrentDualApprovals === 312 &&
+  registeredLinguisticApprovals === 323 &&
+    registeredTechnicalApprovals === 323 &&
+    registeredCurrentDualApprovals === 323 &&
     registeredLinguisticPending === 0 &&
     registeredTechnicalPending === 0,
-  "The registry must contain 312 current dual approvals and zero pending reviews per role."
+  "The registry must contain 323 current dual approvals and zero pending reviews."
 );
 assert(
   !registeredDraftActivation.valid &&
-    registeredDraftActivation.overlayCount === 312 &&
+    registeredDraftActivation.overlayCount === batch34DraftEnd &&
     registeredDraftActivation.canonicalCount === 382 &&
-    registeredDraftActivation.approvedCount === 312 &&
-    registeredDraftActivation.missingIds.length === 70 &&
+    registeredDraftActivation.approvedCount === 323 &&
+    registeredDraftActivation.missingIds.length === 59 &&
     !("capability" in registeredDraftActivation),
-  "Combined activation must fail closed at exactly 312/382 drafts, 312 dual approvals, and 70 missing Products."
+  "Combined activation must fail closed at exactly 323/382 drafts, 323 dual approvals, and 59 missing Products."
 );
 assert(
   PERSIAN_PRODUCT_COPY_PUBLICATION_STATE === "disabled",
@@ -15184,6 +15429,13 @@ console.log(
         batch33: {
           drafts: batch33Records,
           mutationStaleness: verifyTextAndKindApprovalMutations(batch33Drafts, "Batch 33"),
+        },
+        batch34: {
+          entries: batch34Drafts.length,
+          drafts: batch34Records,
+          approvedRoleRecords: batch34Drafts.length * 2,
+          mutationStaleness: verifyTextAndKindApprovalMutations(batch34Drafts, "Batch 34"),
+          publicCanonicalEnglishLtr: true,
         },
         batch32: {
           entries: registeredBatch32Drafts.length,

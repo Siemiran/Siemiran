@@ -2093,6 +2093,51 @@ function createBatch33ApprovedDraft(
   } as const satisfies PersianProductCopyOverlay;
 }
 
+const batch34TypeLabels = {
+  module: "ماژول ارتباطی",
+  processor: "پردازندهٔ ارتباطی",
+  board: "برد ارتباطی",
+} as const;
+
+function createBatch34ApprovedDraft(
+  productId: string,
+  partNumber: string,
+  type: keyof typeof batch34TypeLabels,
+  reviewedContentHash: string,
+  pdfLocator: string
+) {
+  const decisionRef =
+    "Independent Batch 34 review (linguistic PASS and technical PASS): https://chatgpt.com/c/6abe2013-98f8-83eb-9b17-c56265dd2d7a?messageId=d824babe-649e-5bc9-8a6c-4013b59d3597. " +
+    "Reviewed draft patch SHA-256 9cefcb3e6310500353fbc1bdbc12d84e9a439e5394d88948fe89ee1623df3f87.";
+  const approval = {
+    decision: "approved",
+    reviewerId: "Siemiran",
+    reviewedAt: "2026-12-04T14:07:02.153Z",
+    reviewedContentHash,
+  } as const;
+  const copy = [
+    { kind: "technical", value: partNumber },
+    { kind: "text", value: `، ${batch34TypeLabels[type]}` },
+  ] as const satisfies ProductCopyParagraph;
+
+  return {
+    productId,
+    shortDescription: copy,
+    description: [copy],
+    provenance: "ai-assisted",
+    linguisticReview: {
+      ...approval,
+      evidenceRef: `Linguistic approval. ${decisionRef}`,
+      note: "Approved the exact Persian type label, punctuation, and identical short and single-paragraph long copy.",
+    },
+    technicalReview: {
+      ...approval,
+      evidenceRef: `Technical approval. ${decisionRef} Visually verified Siemens PDF locator: ${pdfLocator}.`,
+      note: "Exact order identity and type only.",
+    },
+  } as const satisfies PersianProductCopyOverlay;
+}
+
 export const persianProductCopyDraftRegistry = [
   {
     productId: "siemens-s7-1200-cpu-211-1ae40",
@@ -7099,5 +7144,83 @@ export const persianProductCopyDraftRegistry = [
     "6AG2243-5DX30-1XE0",
     "sha256:24de34c7831d0edceb5c2e401c2c2ac6c9a2a75cd8a5a69c2b57acfd0de30570",
     586, "6/44", "CM 1243-5 RAIL"
+  ),
+  // Batch 34: S7-1200 communication products, positions 357–367.
+  createBatch34ApprovedDraft(
+    "siemens-s7-1200-rf120c-0la00",
+    "6GT2002-0LA00",
+    "module",
+    "sha256:61b999969cf6152e2e9790bbc7ba9236ac009abebe366b8833d8b07882eefeed",
+    "https://cache.industry.siemens.com/dl/files/950/77485950/att_109624/v1/BA_RF120C_76_en-US.pdf#page=76 (PDF page 76, printed page 76)"
+  ),
+  createBatch34ApprovedDraft(
+    "siemens-s7-1200-cp1242-7-7kx31-0xe0",
+    "6GK7242-7KX31-0XE0",
+    "processor",
+    "sha256:152ae24bbc691d70e5655a4ec1c1fe9a388820e2529bbb0f7023007b88685530",
+    "https://cache.industry.siemens.com/dl/files/167/109744167/att_1076941/v1/simatic-st70-complete-english-2021.pdf#page=211 (PDF page 211, printed page 3/143)"
+  ),
+  createBatch34ApprovedDraft(
+    "siemens-s7-1200-cp1243-1-1bx30-0xe0",
+    "6GK7243-1BX30-0XE0",
+    "processor",
+    "sha256:a96ab3a3c88a29d2a01552d0f1a02a1948db1acf2ff7ac004cef81e85ccda872",
+    "https://cache.industry.siemens.com/dl/files/342/109766342/att_1148320/v1/Ordering_overview_Telecontrol_EN.pdf#page=2 (PDF page 2)"
+  ),
+  createBatch34ApprovedDraft(
+    "siemens-s7-1200-cp1243-7-lte-eu-7kx30-0xe0",
+    "6GK7243-7KX30-0XE0",
+    "processor",
+    "sha256:2e4527b3c39fe5e5561acc90d075fa368cd5023ae39ab414c19b912bc5a0dbad",
+    "https://cache.industry.siemens.com/dl/files/342/109766342/att_1148320/v1/Ordering_overview_Telecontrol_EN.pdf#page=2 (PDF page 2)"
+  ),
+  createBatch34ApprovedDraft(
+    "siemens-s7-1200-cp1243-7-lte-us-7sx30-0xe0",
+    "6GK7243-7SX30-0XE0",
+    "processor",
+    "sha256:7f030339271d11ce935e8d83ff0a2888b11804b8a2bd50f156dc0f8fe1d1ffd5",
+    "https://cache.industry.siemens.com/dl/files/342/109766342/att_1148320/v1/Ordering_overview_Telecontrol_EN.pdf#page=2 (PDF page 2)"
+  ),
+  createBatch34ApprovedDraft(
+    "siemens-s7-1200-cp1243-8-irc-8rx30-0xe0",
+    "6GK7243-8RX30-0XE0",
+    "processor",
+    "sha256:7b4280089aeb0d8ef720dca6a400237115b3d6170ebfb7e608ba6c861496f36d",
+    "https://cache.industry.siemens.com/dl/files/342/109766342/att_1148320/v1/Ordering_overview_Telecontrol_EN.pdf#page=2 (PDF page 2)"
+  ),
+  createBatch34ApprovedDraft(
+    "siemens-siplus-s7-1200-cp1243-1-1bx30-2ax0",
+    "6AG1243-1BX30-2AX0",
+    "processor",
+    "sha256:0c06e37ad77ec684b922d5f440e0e61e7aefc8cb67691f0d7a06739d4ebedc1a",
+    "https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf#page=230 (PDF page 230, printed page 3/160)"
+  ),
+  createBatch34ApprovedDraft(
+    "siemens-siplus-s7-1200-cp1243-1-t1-rail-1bx30-1xe0",
+    "6AG2243-1BX30-1XE0",
+    "processor",
+    "sha256:1649b61a73f860b5b167b59f5196242b8b83e68393fd30d02bd0d3fc8b71889f",
+    "https://cache.industry.siemens.com/dl/files/824/109747824/att_1115550/v1/IC12_EN_2023_WEB_II_202209141408233539.pdf#page=592 (PDF page 592, printed page 6/50)"
+  ),
+  createBatch34ApprovedDraft(
+    "siemens-s7-1200-cb1241-rs485-1ch30-1xb0",
+    "6ES7241-1CH30-1XB0",
+    "board",
+    "sha256:c4cf433dd19027b9071737a737be997b2485b131cdc6aeb397865ea4315c82b9",
+    "https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf#page=202 (PDF page 202, printed page 3/132)"
+  ),
+  createBatch34ApprovedDraft(
+    "siemens-siplus-s7-1200-cb1241-rs485-1ch30-5xb1",
+    "6AG1241-1CH30-5XB1",
+    "board",
+    "sha256:05c111d075b53a39e5b7a45b51c93f10c1521e876ef063430a50ebb09d85d088",
+    "https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf#page=225 (PDF page 225, printed page 3/155)"
+  ),
+  createBatch34ApprovedDraft(
+    "siemens-siplus-s7-1200-cb1241-rs485-t1-rail-1ch30-1xb0",
+    "6AG2241-1CH30-1XB0",
+    "board",
+    "sha256:18ada113a36985440c1e40b5c4db2309e190f69f0de5a102f3da496af588ad64",
+    "https://cache.industry.siemens.com/dl/files/824/109747824/att_1115550/v1/IC12_EN_2023_WEB_II_202209141408233539.pdf#page=579 (PDF page 579, printed page 6/37)"
   ),
 ] as const satisfies readonly PersianProductCopyOverlay[];
