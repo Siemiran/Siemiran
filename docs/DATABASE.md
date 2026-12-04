@@ -1,7 +1,20 @@
 # Siemiran — Product Database
 
 Repository source of truth: `main` at
-`9d16a6106a5b25c0450d59efd63d709e7352b37b` (2026-12-03).
+`018e80dadf08450743f21c420cfa2b0642fea18e` (2026-12-04).
+
+## Batch 33 bindings and evidence
+
+Of 382 products, 312 have private Persian drafts. All 312 have both linguistic and technical approval. Zero roles are pending and 70 products lack drafts. Activation is invalid, its capability is absent, and publication is disabled. Active overlays remain 0/382. All 764 public FA/EN resolutions retain canonical English/LTR copy.
+
+The [registry](../apps/web/src/features/products/copy/product-copy.registry.ts) stores each exact MLFB as a technical segment followed by the text segment `، ماژول ارتباطی`. The short description and the single paragraph of long copy are identical. Both drafts carry `ai-assisted` provenance. For each row, the linguistic and technical approvals bind the same content hash. Reviewer `Siemiran` recorded all four approvals at `2026-12-04T07:37:23.547Z` under `SIE-WEB-13C-001`, following the owner-relayed Master decision on reviewed patch SHA-256 `d24b0eb365e967991e9750005ecaaa836197306aaeb99cf7b00981b2cf7a6f4b`.
+
+| Position | Canonical product ID | Exact MLFB | Content hash for both approvals | IC 12 (2023), Selection and ordering data |
+|---:|---|---|---|---|
+| 355 | `siemens-siplus-s7-1200-cm1242-5-rail-5dx30-1xe0` | `6AG2242-5DX30-1XE0` | `sha256:3dfe4b4d3e9eb63fba736f6c75469df173019058e007455528a183db960109c5` | [CM 1242-5 RAIL, viewer p. 582, printed 6/40](https://cache.industry.siemens.com/dl/files/824/109747824/att_1115550/v1/IC12_EN_2023_WEB_II_202209141408233539.pdf#page=582) |
+| 356 | `siemens-siplus-s7-1200-cm1243-5-rail-5dx30-1xe0` | `6AG2243-5DX30-1XE0` | `sha256:24de34c7831d0edceb5c2e401c2c2ac6c9a2a75cd8a5a69c2b57acfd0de30570` | [CM 1243-5 RAIL, viewer p. 586, printed 6/44](https://cache.industry.siemens.com/dl/files/824/109747824/att_1115550/v1/IC12_EN_2023_WEB_II_202209141408233539.pdf#page=586) |
+
+Dot extracted the official PDF text and visually inspected both exact order rows in Phase 13A. Codex Cloud’s earlier PDF request received proxy HTTP 403. The technical approvals cover exact order identity and product type only. The [verifier](../apps/web/src/features/products/copy/product-copy.verify.ts) pins the two bindings. See [Batch 33 implementation and validation](CHANGELOG.md#batch-33-implementation-and-validation).
 
 ## Batch 32 bindings and evidence
 
