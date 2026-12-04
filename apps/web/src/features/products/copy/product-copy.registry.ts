@@ -2052,6 +2052,47 @@ function createBatch32ApprovedDraft(
   } as const satisfies PersianProductCopyOverlay;
 }
 
+const batch33ReviewedPatch = "d24b0eb365e967991e9750005ecaaa836197306aaeb99cf7b00981b2cf7a6f4b";
+const batch33RecordedAt = "2026-12-04T07:37:23.547Z";
+
+function createBatch33ApprovedDraft(
+  productId: string,
+  partNumber: string,
+  reviewedContentHash: string,
+  pdfPage: number,
+  printedPage: string,
+  row: string
+) {
+  const decisionRef = `SIE-WEB-13C-001: owner relayed Master PASS for ${partNumber}; reviewed draft patch SHA-256 ${batch33ReviewedPatch}.`;
+  const approval = {
+    decision: "approved",
+    reviewerId: "Siemiran",
+    reviewedAt: batch33RecordedAt,
+    reviewedContentHash,
+  } as const;
+  const copy = [
+    { kind: "technical", value: partNumber },
+    { kind: "text", value: "، ماژول ارتباطی" },
+  ] as const satisfies ProductCopyParagraph;
+
+  return {
+    productId,
+    shortDescription: copy,
+    description: [copy],
+    provenance: "ai-assisted",
+    linguisticReview: {
+      ...approval,
+      evidenceRef: `Linguistic approval. ${decisionRef}`,
+      note: "Approved the exact Persian type label, punctuation, and identical short and single-paragraph long copy.",
+    },
+    technicalReview: {
+      ...approval,
+      evidenceRef: `Technical approval. ${decisionRef} Siemens IC 12 (2023), ${batch32PdfSources.ic12}#page=${pdfPage}, printed ${printedPage}, Selection and ordering data, ${row} exact order row.`,
+      note: "Exact order identity and type only. Phase 13A: Dot extracted the PDF text and visually inspected the row.",
+    },
+  } as const satisfies PersianProductCopyOverlay;
+}
+
 export const persianProductCopyDraftRegistry = [
   {
     productId: "siemens-s7-1200-cpu-211-1ae40",
@@ -7046,5 +7087,17 @@ export const persianProductCopyDraftRegistry = [
     batch32TypeLabels.communicationModule,
     "sha256:adeafc73680fc895f1211fd4456f8891a38223577196923dc78b628910a8fd93",
     ["ic12", 574, "CM 1241 RAIL col. 2"]
+  ),
+  createBatch33ApprovedDraft(
+    "siemens-siplus-s7-1200-cm1242-5-rail-5dx30-1xe0",
+    "6AG2242-5DX30-1XE0",
+    "sha256:3dfe4b4d3e9eb63fba736f6c75469df173019058e007455528a183db960109c5",
+    582, "6/40", "CM 1242-5 RAIL"
+  ),
+  createBatch33ApprovedDraft(
+    "siemens-siplus-s7-1200-cm1243-5-rail-5dx30-1xe0",
+    "6AG2243-5DX30-1XE0",
+    "sha256:24de34c7831d0edceb5c2e401c2c2ac6c9a2a75cd8a5a69c2b57acfd0de30570",
+    586, "6/44", "CM 1243-5 RAIL"
   ),
 ] as const satisfies readonly PersianProductCopyOverlay[];
