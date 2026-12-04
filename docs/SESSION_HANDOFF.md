@@ -1,6 +1,6 @@
 # Siemiran — Session Handoff
 
-Checkpoint **2026-12-03 (UTC)**. Private Batch 32 is merged, and this
+Checkpoint **2026-12-04 (UTC)**. Private Batch 33 is merged, and this
 handoff records its implementation baseline. Recheck actual refs on resume.
 
 ## Identity and source of truth
@@ -17,6 +17,12 @@ For implemented behavior, use the exact committed source and validation first,
 then merged PR/review evidence, then current repository summaries. Dated older
 snapshots preserve history. Maintainer instructions define authorization; a
 historical next-step statement does not authorize new work.
+
+The Batch 33 implementation baseline is `018e80dadf08450743f21c420cfa2b0642fea18e`. See [Batch 33 implementation and validation](CHANGELOG.md#batch-33-implementation-and-validation).
+
+The owner and Master approved Charter v1.0. After Batch 33 closure, the owner requests routing routine Website execution to the existing **01 — Website Execution**. That transition awaits separate authorization. Direct posting to ordinary chats is outside the authorized workflow.
+
+### Historical Batch 32 implementation identity
 
 [PR #121](https://github.com/Siemiran/Siemiran/pull/121) was squash-merged on 2026-12-03 at 18:43:07 UTC as `9d16a6106a5b25c0450d59efd63d709e7352b37b`. Its sole parent was `7b831e1ee14045829a454d7755414fdaf018533d`, the [Batch 31 documentation checkpoint](https://github.com/Siemiran/Siemiran/pull/120). The approved head `5f58d3c107772ee0de894a16d387acf971c5407a` and squash share tree `8e21be45bcb2e4fc6409b5e4dcf6153ba8dd2ad1`. The registry changed by +242/−0 and the verifier by +373/−13.
 
@@ -353,21 +359,21 @@ cached remote ref, and on GitHub. Recheck actual refs and worktree on resume.
 
 ## Documentation update map
 
-| File | Batch 32 record |
+| File | Batch 33 record |
 | --- | --- |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Signal-board and communication-module bindings, approval staleness, and the public resolver boundary. |
-| [CHANGELOG.md](CHANGELOG.md#batch-32-implementation-and-validation) | PR #121 merge identity, reviewed tree, scope, and validation provenance. |
-| [DATABASE.md](DATABASE.md#batch-32-bindings-and-evidence) | 25 exact orders, stored hashes, registry recording time, and evidence limits. |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Communication-module bindings, approval staleness, and the public resolver boundary. |
+| [CHANGELOG.md](CHANGELOG.md#batch-33-implementation-and-validation) | PR #123 merge identity, reviewed tree, scope, and validation provenance. |
+| [DATABASE.md](DATABASE.md#batch-33-bindings-and-evidence) | Two exact orders, stored hashes, registry recording time, and evidence limits. |
 | [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) | Completed work, current coverage, and validation status. |
 | [PROJECT_STATE.md](PROJECT_STATE.md) | Current baseline, counts, activation and publication state, and validation applicability. |
 | [PROJECT_VISION.md](PROJECT_VISION.md) | Private copy progress and separate public launch authorization. |
-| [ROADMAP.md](ROADMAP.md) | Completed private batches and the separately authorized Batch 33 workflow. |
+| [ROADMAP.md](ROADMAP.md) | Completed private batches and separate authorization for further drafting. |
 | [SESSION_HANDOFF.md](SESSION_HANDOFF.md) | Resume baseline, handoff checks, and stop conditions. |
 
 ### Documentation stop conditions
 
 - Before editing, stop if the worktree or index is dirty, overlapping work is
-  present, or local and live `main`, the approved tree, PR #121, or the
+  present, or local and live `main`, the approved tree, PR #123, or the
   implementation scope differs from this checkpoint.
 - Before committing or pushing, stop if a current fact, binding, stored hash,
   preserved approval, historical anchor, or local link fails the audit. Also
@@ -376,7 +382,7 @@ cached remote ref, and on GitHub. Recheck actual refs and worktree on resume.
   and that committed bytes match them before push.
 - End this reconciliation after one non-draft documentation PR is open and
   its live head, base, title, body, one-commit scope, and disabled auto-merge
-  are verified. Leave the PR open for review. Batch 33 selection, overlay
+  are verified. Leave the PR open for review. Further selection, overlay
   activation, and publication require separate authorization.
 
 ## Collaboration and resume policy
@@ -415,16 +421,20 @@ Follow [AGENTS.md](../AGENTS.md): Feature First, repository access, one canonica
 | Current measure | State |
 | --- | --- |
 | Catalog | 382 Products (186 S7-1200 / 196 S7-300) |
-| Private drafts / current linguistic approvals / current technical approvals | 310/382 each |
-| Current dual approvals / pending roles / missing private entries | 310 / zero / 72 |
-| Activation validation / overlayCount / approvedCount / missingIds.length | Invalid / 310 / 310 / 72 |
+| Private drafts / current linguistic approvals / current technical approvals | 312/382 each |
+| Current dual approvals / pending roles / missing private entries | 312 / zero / 70 |
+| Activation validation / overlayCount / approvedCount / missingIds.length | Invalid / 312 / 312 / 70 |
 | Active overlays / activation capability / publication | 0/382 / absent / disabled |
 | All 764 public FA/EN Product copy resolutions | Canonical English/LTR |
 | Public activation gate | 382/382 current dual approvals plus separate launch authorization |
 | Overrides | 10 Products / 20 assignments / 7 unique strings (`10/20/7`) |
-| Batch 32 added overrides / global allowlist | Zero / empty |
+| Batch 33 added overrides / global allowlist | Zero / empty |
 | Canonical lifecycle omissions | Exactly eleven, including IM 178-4 |
 | S7-300 lifecycle provenance | 185 Siemens-official verified / 11 explicitly unverified |
+
+[PR #123](https://github.com/Siemiran/Siemiran/pull/123) added the two SIPLUS S7-1200 RAIL communication modules at canonical positions 355–356. Of 382 products, 312 have private Persian drafts. All 312 have both linguistic and technical approval. Zero roles are pending and 70 products lack drafts. Activation is invalid, its capability is absent, and publication is disabled. Active overlays remain 0/382. All 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 33 bindings and evidence](DATABASE.md#batch-33-bindings-and-evidence).
+
+Historical Batch 32 checkpoint (310 drafts, 310 dual approvals, 72 missing).
 
 [PR #121](https://github.com/Siemiran/Siemiran/pull/121) added 25 private Persian drafts for canonical positions 330–354. Of 382 products, 310 have private drafts, 310 have linguistic approval, 310 have technical approval, and 310 have both. Zero roles are pending and 72 products lack drafts. Active overlays remain 0/382 and publication is disabled. Batch 33 has not started. See [Batch 32 bindings and evidence](DATABASE.md#batch-32-bindings-and-evidence).
 
@@ -664,9 +674,9 @@ activation is prohibited. Private drafts authorize neither activation nor public
 
 ## Outstanding work and evidence limits
 
-1. Batch 33 remains **unstarted**. Product selection, readiness, and scope
+1. Further product selection, readiness, and scope
    require separate approval.
-2. Draft and obtain both approvals for the remaining 72 products through
+2. Draft and obtain both approvals for the remaining 70 products through
    separately authorized batches. Public activation and bilingual SEO remain
    separate future tasks; English indexing, hreflang, and localized sitemap work
    remain deferred.
@@ -1057,6 +1067,10 @@ verified download/relation population, and owner-selected catalog expansion. See
 [CHANGELOG.md](CHANGELOG.md) for details and dated history.
 
 ## Validation applicability
+
+Batch 33 reuses the Phase 13C results on the reviewed implementation tree. See [Batch 33 implementation and validation](CHANGELOG.md#batch-33-implementation-and-validation).
+
+Historical Batch 32 validation follows.
 
 Batch 32 reuses the Phase 5 results on the reviewed implementation tree. See the [validation and merge record](CHANGELOG.md#batch-32-implementation-and-validation).
 
@@ -1728,7 +1742,7 @@ counts and evidence; they are not current coverage or new task executions.
 
 - Record branch, exact HEAD, sole parent/base, index/worktree clean or dirty state,
   and live/local `main` refs. The durable implementation baseline is
-  `9d16a6106a5b25c0450d59efd63d709e7352b37b`. Task-specific workflow status and
+  `018e80dadf08450743f21c420cfa2b0642fea18e`. Task-specific workflow status and
   commit/PR identities belong in the task report rather than this file.
 - Identify existing task branches, patches, and commits before starting; preserve
   identifiable partial work and finish only missing authorized work. If refs or
@@ -1739,7 +1753,7 @@ counts and evidence; they are not current coverage or new task executions.
 - Record validation commands, exit codes, NEW versus REUSED status, exact checked
   content, and evidence limitations. Check Markdown links/anchors, whitespace
   and unchanged outside content; report actual results and final clean state.
-- Batch 33 product selection, readiness, and scope remain unstarted and require
+- Further product selection, readiness, and scope require
   separate approval. Overlay activation,
   publication, English indexing and completed-copy website inspection remain
   separately authorized future work.

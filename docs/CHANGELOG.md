@@ -3,6 +3,14 @@
 This file records completed repository changes. The newest entry records the
 current implementation baseline; older dated entries are historical snapshots.
 
+## Batch 33 implementation and validation
+
+[PR #123](https://github.com/Siemiran/Siemiran/pull/123) was squash-merged at `2026-12-04T07:43:26Z` as `018e80dadf08450743f21c420cfa2b0642fea18e`, with sole parent `9ad1327f0d94d146e6d08e7dda38e93815c476e3`. The squash and reviewed head `dc89966ef331c291ec0bac67e354f7a9d1052343` share tree `529591bab6c56ebab8da5de7bbe618a177cf2531`. The registry changed by +53/−0 and the verifier by +69/−11, totaling +122/−11.
+
+Phase 13C ran the product-copy validator, full lint, standalone TypeScript, production build (774/774 pages), and `git diff --check`. All exited 0. Phase 13D verified the protected merge and exact tree equality. GitHub returned zero check runs, commit statuses, and Actions runs on the head and squash at readback. This documentation checkpoint reuses the Phase 13C application results.
+
+Of 382 products, 312 have private Persian drafts. All 312 have both linguistic and technical approval. Zero roles are pending and 70 products lack drafts. Activation is invalid, its capability is absent, and publication is disabled. Active overlays remain 0/382. All 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 33 bindings and evidence](DATABASE.md#batch-33-bindings-and-evidence).
+
 ## Batch 32 implementation and validation
 
 [PR #121](https://github.com/Siemiran/Siemiran/pull/121) was squash-merged on 2026-12-03 at 18:43:07 UTC as `9d16a6106a5b25c0450d59efd63d709e7352b37b`. Its sole parent was `7b831e1ee14045829a454d7755414fdaf018533d`, the [Batch 31 documentation checkpoint](https://github.com/Siemiran/Siemiran/pull/120). The approved head `5f58d3c107772ee0de894a16d387acf971c5407a` and squash share tree `8e21be45bcb2e4fc6409b5e4dcf6153ba8dd2ad1`. The registry changed by +242/−0 and the verifier by +373/−13.
