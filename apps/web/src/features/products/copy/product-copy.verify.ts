@@ -14395,7 +14395,8 @@ const expectedBatch32Catalog = [
 const expectedBatch32DraftPatchSha256 = "ae8c10ed5d09da6b7411931d2a0ca62de534ba2ec54c141012a9a26a171b2e1d";
 const expectedBatch32ApprovalsRecordedAt = "2026-12-03T15:10:07.348Z";
 
-const registeredBatch32Drafts = persianProductCopyDraftRegistry.slice(batch31DraftEnd);
+const batch32DraftEnd = batch31DraftEnd + expectedBatch32Catalog.length;
+const registeredBatch32Drafts = persianProductCopyDraftRegistry.slice(batch31DraftEnd, batch32DraftEnd);
 const batch32ReviewRoles = registeredBatch32Drafts.flatMap(
   ({ linguisticReview, technicalReview }) => [linguisticReview, technicalReview]
 );
@@ -14406,7 +14407,7 @@ assert(
     registeredBatch32Drafts.length === expectedBatch32Catalog.length &&
     new Set(batch32ReviewRoles).size === 50 &&
     products[354]?.partNumber === "6AG2242-5DX30-1XE0" &&
-    persianProductCopyDraftRegistry.every(({ productId }) => productId !== products[354].id),
+    persianProductCopyDraftRegistry.slice(0, batch32DraftEnd).every(({ productId }) => productId !== products[354].id),
   "Batch 32 must contain exactly positions 330–354 and 50 distinct approval role objects; position 355 is out of scope."
 );
 
@@ -14538,6 +14539,59 @@ const registeredBatch32DraftRecords = expectedBatch32Catalog.map(
 const registeredBatch32ApprovalMutationResults =
   verifyTextAndKindApprovalMutations(registeredBatch32Drafts, "Batch 32");
 
+// Phase 13A evidence reused from Dot's text extraction and visual inspection.
+const expectedBatch33 = [
+  {
+    position: 355, productId: "siemens-siplus-s7-1200-cm1242-5-rail-5dx30-1xe0",
+    partNumber: "6AG2242-5DX30-1XE0", variantId: "cm1242-5",
+    pdfPage: 582, printedPage: "6/40", row: "CM 1242-5 RAIL",
+    hash: "sha256:3dfe4b4d3e9eb63fba736f6c75469df173019058e007455528a183db960109c5",
+  },
+  {
+    position: 356, productId: "siemens-siplus-s7-1200-cm1243-5-rail-5dx30-1xe0",
+    partNumber: "6AG2243-5DX30-1XE0", variantId: "cm1243-5",
+    pdfPage: 586, printedPage: "6/44", row: "CM 1243-5 RAIL",
+    hash: "sha256:24de34c7831d0edceb5c2e401c2c2ac6c9a2a75cd8a5a69c2b57acfd0de30570",
+  },
+] as const;
+
+const batch33Drafts = persianProductCopyDraftRegistry.slice(batch32DraftEnd);
+assert(batch32DraftEnd === 310 && batch33Drafts.length === 2, "Batch 33 must append exactly two drafts.");
+const batch33Records = expectedBatch33.map((expected, index) => {
+  const { position, productId, partNumber, variantId, pdfPage, hash } = expected;
+  const product = products[position - 1];
+  const entry = batch33Drafts[index];
+  const decisionRef = `SIE-WEB-13C-001: owner relayed Master PASS for ${partNumber}; reviewed draft patch SHA-256 d24b0eb365e967991e9750005ecaaa836197306aaeb99cf7b00981b2cf7a6f4b.`;
+  const copy = [
+    { kind: "technical", value: partNumber },
+    { kind: "text", value: "، ماژول ارتباطی" },
+  ];
+  assert(
+    product?.id === productId && product.partNumber === partNumber &&
+      product.manufacturerPartNumber === partNumber && product.familyId === "S7-1200" &&
+      product.variantId === variantId && product.productTypeId === "Communication Module" &&
+      deriveAllowedTechnicalTokens(product).has(partNumber) &&
+      entry?.productId === productId && entry.provenance === "ai-assisted" &&
+      JSON.stringify(entry.shortDescription) === JSON.stringify(copy) &&
+      JSON.stringify(entry.description) === JSON.stringify([copy]) &&
+      createProductCopyContentHash(entry) === hash &&
+      [entry.linguisticReview, entry.technicalReview].every(
+        (review) => review.decision === "approved" && review.reviewerId === "Siemiran" &&
+          review.reviewedAt === "2026-12-04T07:37:23.547Z" && review.reviewedContentHash === hash &&
+          Reflect.ownKeys(review).length === 6
+      ) &&
+      entry.linguisticReview.evidenceRef === `Linguistic approval. ${decisionRef}` &&
+      entry.technicalReview.evidenceRef === `Technical approval. ${decisionRef} Siemens IC 12 (2023), ${batch32Evidence.ic12.url}#page=${pdfPage}, printed ${expected.printedPage}, Selection and ordering data, ${expected.row} exact order row.`,
+    `Batch 33 must preserve the exact approved draft and catalog binding at position ${position}.`
+  );
+  return {
+    ...expected,
+    evidence: `${batch32Evidence.ic12.url}#page=${pdfPage}`,
+    section: "Selection and ordering data",
+    method: "Phase 13A: Dot extracted text and visually inspected the exact order row.",
+  };
+});
+
 const registeredCompletedBatchDrafts = persianProductCopyDraftRegistry.filter(
   (entry) => expectedCompletedBatchProductIdSet.has(entry.productId)
 );
@@ -14575,7 +14629,7 @@ assert(
     batch28DraftEnd === 210 &&
     batch29DraftEnd === 235 &&
     batch30DraftEnd === 260 &&
-    persianProductCopyDraftRegistry.length === 310 &&
+    persianProductCopyDraftRegistry.length === 312 &&
     registeredBatch01Drafts.length === 5 &&
     JSON.stringify(registeredBatch01DraftBindings) ===
       JSON.stringify(expectedBatch01DraftProducts),
@@ -14730,21 +14784,21 @@ assert(
   "The existing thirty drafts must retain exact current dual approvals with no pending reviews."
 );
 assert(
-  registeredLinguisticApprovals === 310 &&
-    registeredTechnicalApprovals === 310 &&
-    registeredCurrentDualApprovals === 310 &&
+  registeredLinguisticApprovals === 312 &&
+    registeredTechnicalApprovals === 312 &&
+    registeredCurrentDualApprovals === 312 &&
     registeredLinguisticPending === 0 &&
     registeredTechnicalPending === 0,
-  "The registry must contain 310 current dual approvals and zero pending reviews per role."
+  "The registry must contain 312 current dual approvals and zero pending reviews per role."
 );
 assert(
   !registeredDraftActivation.valid &&
-    registeredDraftActivation.overlayCount === 310 &&
+    registeredDraftActivation.overlayCount === 312 &&
     registeredDraftActivation.canonicalCount === 382 &&
-    registeredDraftActivation.approvedCount === 310 &&
-    registeredDraftActivation.missingIds.length === 72 &&
+    registeredDraftActivation.approvedCount === 312 &&
+    registeredDraftActivation.missingIds.length === 70 &&
     !("capability" in registeredDraftActivation),
-  "Combined activation must fail closed at exactly 310/382 drafts, 310 dual approvals, and 72 missing Products."
+  "Combined activation must fail closed at exactly 312/382 drafts, 312 dual approvals, and 70 missing Products."
 );
 assert(
   PERSIAN_PRODUCT_COPY_PUBLICATION_STATE === "disabled",
@@ -15126,6 +15180,10 @@ console.log(
           approvedRoleRecords: batch31ReviewRoles.length,
           mutationStaleness: registeredBatch31ApprovalMutationResults,
           publicCanonicalEnglishLtr: true,
+        },
+        batch33: {
+          drafts: batch33Records,
+          mutationStaleness: verifyTextAndKindApprovalMutations(batch33Drafts, "Batch 33"),
         },
         batch32: {
           entries: registeredBatch32Drafts.length,
