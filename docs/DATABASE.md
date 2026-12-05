@@ -1,7 +1,21 @@
 # Siemiran — Product Database
 
 Repository source of truth: `main` at
-`74d01eeaf3dbf2add23d59b77327795f4b6f6198` (2026-12-04).
+`7e01c802c17b61e5ec738912f47cc85c1bf79c75` (2026-12-05).
+
+## Batch 35 bindings and evidence
+
+The checkpoint is 326 private drafts and 326 current dual approvals out of 382 products, with zero pending and 56 missing. Activation is invalid at `326/326/56`, capability is absent, active overlays are zero, publication is disabled, and public FA/EN copy remains canonical English/LTR.
+
+The [registry](../apps/web/src/features/products/copy/product-copy.registry.ts) stores the exact MLFB as the sole technical segment, followed by a Persian comma, a space, and the Persian type label. The short description and single-paragraph long description are identical, with `ai-assisted` provenance. Reviewer `Siemiran` recorded one linguistic and one technical approval for each order at `2026-12-05T08:05:39Z`, following the independent Batch 35 revised review dated 2026-12-05. The [verifier](../apps/web/src/features/products/copy/product-copy.verify.ts) pins both roles to each stored hash and the technical evidence locator.
+
+Technical approval covers exact order identity and product type only. The table transcribes the recorded Siemens evidence from the merged implementation.
+
+| Position | Exact MLFB | Canonical product ID | Variant ID | Canonical type | Persian label | Stored SHA-256 for both approvals | Reviewed Siemens locator |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 368 | `6ES7278-4BD32-0XB0` | `siemens-s7-1200-sm1278-4bd32-0xb0` | `io-link-master` | Special Module | ماژول سیگنال | `sha256:d3fedd0f266909f67da987c7c7083329697b392738e84586835950441f2d0372` | [ST 70 2025, printed 3/122, PDF p. 191, order row 1](https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2025.pdf#page=191) · [ST 70 2021, PDF p. 181](https://cache.industry.siemens.com/dl/files/167/109744167/att_1076941/v1/simatic-st70-complete-english-2021.pdf#page=181) |
+| 369 | `6AG1278-4BD32-2XB0` | `siemens-siplus-s7-1200-sm1278-4bd32-2xb0` | `io-link-master` | Special Module | ماژول سیگنال | `sha256:bc3efc4e1628643e4d7635e1cc80b23b8e9298be5251e3cbe3a64bf71045b42f` | [ST 70 2025, printed 3/123, PDF p. 192, order row 2](https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2025.pdf#page=192) |
+| 370 | `6AG1278-4BD32-4XB0` | `siemens-siplus-s7-1200-sm1278-4bd32-4xb0` | `io-link-master` | Special Module | ماژول سیگنال | `sha256:27e5afc6c526f78b5ed9afb9e8b5730fad0a9589697bdaac11a8a9aada49fac1` | [ST 70 2025, printed 3/123, PDF p. 192, order row 1](https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2025.pdf#page=192) |
 
 ## Batch 34 bindings and evidence
 
