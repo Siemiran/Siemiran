@@ -1,9 +1,13 @@
 # Siemiran — Project Progress
 
 Repository implementation source of truth: merged `main` baseline
-`74d01eeaf3dbf2add23d59b77327795f4b6f6198`
+`7e01c802c17b61e5ec738912f47cc85c1bf79c75`
 
-Last synchronized: 2026-12-04 (documentation reconciliation)
+Last synchronized: 2026-12-05 (documentation reconciliation)
+
+## Batch 35 reconciliation
+
+[PR #127](https://github.com/Siemiran/Siemiran/pull/127) added three private S7-1200 SM 1278 signal-module drafts at canonical positions 368–370. The 382-product catalog has 326 private Persian drafts, 326 current approvals per role, 326 dual approvals, zero pending roles, and 56 missing drafts. Activation is invalid at `326/326/56` (drafts, dual approvals, missing drafts), with capability absent and zero active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 35 bindings and evidence](DATABASE.md#batch-35-bindings-and-evidence).
 
 ## Batch 34 reconciliation
 
@@ -1213,9 +1217,9 @@ the inventory before this approved deletion, not a valid current record.
   values and Product-description presentation
 
 The Product-copy infrastructure is implemented and all intended consumers now
-use its resolver/presentation boundary. The private registry contains 323/382
-drafts and 323/382 current approvals per role, with 323 current dual approvals,
-zero pending roles, and 59 products without drafts.
+use its resolver/presentation boundary. The private registry contains 326/382
+drafts and 326/382 current approvals per role, with 326 current dual approvals,
+zero pending roles, and 56 products without drafts.
 Active overlays remain 0/382, no activation capability exists, and publication
 remains disabled. Further controlled private drafting, the exact 382/382
 activation gate, English indexing activation, reciprocal hreflang, and
@@ -1233,8 +1237,8 @@ localized sitemap coverage remain future gates.
   approvals
 - Exact 382/382 atomic activation gate and exact-eleven lifecycle-omission
   invariant
-- Private 323/382 registry with 323 current dual approvals, zero pending roles,
-  and 59 products without drafts. Active coverage remains 0/382,
+- Private 326/382 registry with 326 current dual approvals, zero pending roles,
+  and 56 products without drafts. Active coverage remains 0/382,
   publication remains disabled, and its resolver/presentation boundary is
   connected to all intended consumers
 
@@ -1579,6 +1583,8 @@ after Task Y merge.
 - Delivery or persistence workflow: PARTIAL / NOT ESTABLISHED
 
 ## Quality Progress
+
+Batch 35 carries forward the passing Cloud application checks on the identical reviewed implementation tree. See [Batch 35 implementation and validation](CHANGELOG.md#batch-35-implementation-and-validation).
 
 Batch 34 carries forward the Cloud results through exact implementation tree equality and unchanged application code. See [Batch 34 implementation and validation](CHANGELOG.md#batch-34-implementation-and-validation).
 
@@ -2070,12 +2076,12 @@ verified, while 11 records are explicitly `unverified` and expose no public
 lifecycle value. Product integration is not pending.
 
 The Product-copy resolver/presentation boundary is verified and connected to
-all intended consumers. Batches 01–34 are complete privately, with 323/382
-drafts, 323 current approvals per role, 323 dual approvals, zero pending
-roles, and 59 products without drafts. Technical-token overrides remain
+all intended consumers. Batches 01–35 are complete privately, with 326/382
+drafts, 326 current approvals per role, 326 dual approvals, zero pending
+roles, and 56 products without drafts. Technical-token overrides remain
 10 Products, 20 assignments, and 7 unique strings, with an empty global
-allowlist. Batches 03–34 added none. Activation remains invalid at
-`323/323/59`, with capability absent, active overlays at 0/382, and
+allowlist. Batches 03–35 added none. Activation remains invalid at
+`326/326/56`, with capability absent, active overlays at 0/382, and
 publication disabled. All 764 public FA/EN Product copy resolutions remain
 canonical English/LTR while Persian UI localization remains active. Further selection and scope require separate authorization.
 Admin Panel and Automation remain gated. The complete 382/382 gate and separately authorized

@@ -3,6 +3,14 @@
 This file records completed repository changes. The newest entry records the
 current implementation baseline; older dated entries are historical snapshots.
 
+## Batch 35 implementation and validation
+
+[PR #127](https://github.com/Siemiran/Siemiran/pull/127) was squash-merged at `2026-12-05T08:21:54Z` (11:51:54 Asia/Tehran) as `7e01c802c17b61e5ec738912f47cc85c1bf79c75`. Its sole parent is `b540aa89f2ef9601d62be07d01c4bf3e7dd32fdd`. Reviewed head `1f98b2322c61f1a8d1fadb330db59460c749bd21` and the squash share tree `ecb4be3237872f64246be567b73c2f7babd22341`. The registry changed by +90/−0 and the verifier by +108/−9.
+
+The product-copy validator, focused ESLint, standalone TypeScript, and production build (774/774 pages) passed in managed Cloud on the reviewed implementation tree. This Markdown reconciliation reuses those results through exact tree equality. GitHub separately reported aggregate pending on the reviewed head and squash, with zero observed check runs, commit statuses, or Actions runs on either SHA.
+
+[PR #127](https://github.com/Siemiran/Siemiran/pull/127) added three private S7-1200 SM 1278 signal-module drafts at canonical positions 368–370. The 382-product catalog has 326 private Persian drafts, 326 current approvals per role, 326 dual approvals, zero pending roles, and 56 missing drafts. Activation is invalid at `326/326/56` (drafts, dual approvals, missing drafts), with capability absent and zero active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 35 bindings and evidence](DATABASE.md#batch-35-bindings-and-evidence).
+
 ## Batch 34 implementation and validation
 
 [PR #125](https://github.com/Siemiran/Siemiran/pull/125) was squash-merged at `2026-12-04T14:36:50Z` (18:06:50 Asia/Tehran) as `74d01eeaf3dbf2add23d59b77327795f4b6f6198`, with sole parent `fbb79021c6aaa1ed96a19d0fd56ba358155507d9`. Reviewed head `882c7ac050cf3e9d7df505837d52bddeb1bc3618` and the squash share tree `3502e1195e1975ddb45db1539e8f01ceceabf23a`. The registry changed by +123/−0 and the verifier by +263/−11.

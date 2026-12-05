@@ -34,7 +34,11 @@ Principles:
 - The eleven unverified S7-300 records continue to omit public lifecycle in both
   languages.
 
-Current implementation checkpoint (2026-12-04) is `74d01eeaf3dbf2add23d59b77327795f4b6f6198`.
+Current implementation checkpoint (2026-12-05) is `7e01c802c17b61e5ec738912f47cc85c1bf79c75`.
+
+[PR #127](https://github.com/Siemiran/Siemiran/pull/127) added three private S7-1200 SM 1278 signal-module drafts at canonical positions 368–370. The 382-product catalog has 326 private Persian drafts, 326 current approvals per role, 326 dual approvals, zero pending roles, and 56 missing drafts. Activation is invalid at `326/326/56` (drafts, dual approvals, missing drafts), with capability absent and zero active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 35 bindings and evidence](DATABASE.md#batch-35-bindings-and-evidence).
+
+Historical Batch 34 checkpoint (323 drafts, 323 dual approvals, 59 missing).
 
 [PR #125](https://github.com/Siemiran/Siemiran/pull/125) added eleven private S7-1200 communication product drafts at canonical positions 357–367. Position 368 is outside Batch 34. Of 382 products, 323 have private Persian drafts, with 323 current linguistic approvals, 323 current technical approvals, and 323 current dual approvals. Zero roles are pending and 59 products lack drafts. Activation fails closed at `323/323/59` (drafts, dual approvals, missing drafts), with capability absent. Active overlays remain 0/382 and publication is disabled. All 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 34 bindings and evidence](DATABASE.md#batch-34-bindings-and-evidence).
 
@@ -485,7 +489,7 @@ Historical Batch 16 checkpoint (80/302): [PR #89](https://github.com/Siemiran/Si
 completed one mixed analog input/output and four interface-module entries.
 Its exact MLFB/type-only scope, exclusions and evidence qualifications remain in
 [DATABASE.md](DATABASE.md#2026-11-20---batch-16-private-product-copy-checkpoint-historical-snapshot).
-Batch 33 and earlier counts are historical. Batch 34 is current.
+Batch 34 and earlier counts are historical. Batch 35 is current.
 
 After Persian Product-copy completion, the dedicated local visual and functional
 website inspection with the maintainer remains pending: FA/EN switching,
