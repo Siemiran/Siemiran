@@ -14836,6 +14836,103 @@ assert(
   "Batch 34 must retain twenty-two separate approval records."
 );
 
+const batch35ReviewReference =
+  "Independent Batch 35 revised review dated 2026-12-05. Reviewed archive SHA-256 32b09f0ff8d667c4e2b23f5c163b3fc093857fb26f37185d0b2467f4f92431ea. Reviewed patch SHA-256 f1db80408e9c0929cad683f68fef55b328586bbed26fc475965e209796247e81.";
+const batch35RecordedAt = "2026-12-05T08:05:39Z";
+
+const expectedBatch35Catalog = [
+  [
+    368,
+    "6ES7278-4BD32-0XB0",
+    "siemens-s7-1200-sm1278-4bd32-0xb0",
+    "ماژول سیگنال",
+    "sha256:d3fedd0f266909f67da987c7c7083329697b392738e84586835950441f2d0372",
+    "Siemens ST 70 2025, printed 3/122, PDF p. 191, Ordering data product row 1: https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2025.pdf#page=191. Signal-module classification corroborated by Siemens ST 70 2021, PDF p. 181: https://cache.industry.siemens.com/dl/files/167/109744167/att_1076941/v1/simatic-st70-complete-english-2021.pdf#page=181.",
+  ],
+  [
+    369,
+    "6AG1278-4BD32-2XB0",
+    "siemens-siplus-s7-1200-sm1278-4bd32-2xb0",
+    "ماژول سیگنال",
+    "sha256:bc3efc4e1628643e4d7635e1cc80b23b8e9298be5251e3cbe3a64bf71045b42f",
+    "Siemens ST 70 2025, printed 3/123, PDF p. 192, Ordering data product row 2: https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2025.pdf#page=192.",
+  ],
+  [
+    370,
+    "6AG1278-4BD32-4XB0",
+    "siemens-siplus-s7-1200-sm1278-4bd32-4xb0",
+    "ماژول سیگنال",
+    "sha256:27e5afc6c526f78b5ed9afb9e8b5730fad0a9589697bdaac11a8a9aada49fac1",
+    "Siemens ST 70 2025, printed 3/123, PDF p. 192, Ordering data product row 1: https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2025.pdf#page=192.",
+  ],
+] as const;
+
+const batch35DraftEnd = batch34DraftEnd + expectedBatch35Catalog.length;
+const batch35Records = expectedBatch35Catalog.map(
+  ([position, partNumber, productId, typeLabel, expectedHash, locator], index) => {
+    const product = products[position - 1];
+    const entry = persianProductCopyDraftRegistry[batch34DraftEnd + index];
+    const paragraph = [
+      { kind: "technical", value: partNumber },
+      { kind: "text", value: `، ${typeLabel}` },
+    ];
+    assert(
+      product?.id === productId &&
+        product.partNumber === partNumber &&
+        product.manufacturerPartNumber === partNumber &&
+        product.seriesId === "S7-1200" &&
+        product.productTypeId === "Special Module" &&
+        product.variantId === "io-link-master" &&
+        entry?.productId === productId &&
+        entry.provenance === "ai-assisted" &&
+        JSON.stringify(entry.shortDescription) === JSON.stringify(paragraph) &&
+        JSON.stringify(entry.description) === JSON.stringify([paragraph]),
+      `Batch 35 must bind exact type-only copy to position ${position}: ${partNumber}.`
+    );
+
+    const contentHash = createProductCopyContentHash(entry);
+    const { linguisticReview, technicalReview } = entry;
+    assert(
+      contentHash === expectedHash &&
+        [linguisticReview, technicalReview].every(
+          (review) =>
+            review.decision === "approved" &&
+            review.reviewerId === "Siemiran" &&
+            review.reviewedAt === batch35RecordedAt &&
+            review.reviewedContentHash === expectedHash
+        ) &&
+        linguisticReview.evidenceRef ===
+          `Linguistic approval. ${batch35ReviewReference}` &&
+        technicalReview.evidenceRef ===
+          `Technical approval. ${batch35ReviewReference} ${locator}`,
+      `Batch 35 approvals must bind the exact reviewed hash and evidence: ${partNumber}.`
+    );
+
+    for (const locale of ["fa", "en"] as const) {
+      const resolved = resolveProductCopy(product, locale);
+      const publicCopy = createPublicProductCardCopyDTO(resolved);
+      assert(
+        resolved.source === "canonical-en" &&
+          serializeProductCopyParagraph(resolved.shortDescription) ===
+            product.shortDescription &&
+          resolved.description.map(serializeProductCopyParagraph).join("\n") ===
+            (product.description ?? "") &&
+          publicCopy.language === "en" &&
+          publicCopy.direction === "ltr",
+        `Batch 35 public ${locale} copy must remain canonical English/LTR: ${partNumber}.`
+      );
+    }
+
+    return {
+      position,
+      partNumber,
+      productId,
+      draftText: serializeProductCopyParagraphForSearch(entry.shortDescription),
+      contentHash,
+    };
+  }
+);
+
 const registeredCompletedBatchDrafts = persianProductCopyDraftRegistry.filter(
   (entry) => expectedCompletedBatchProductIdSet.has(entry.productId)
 );
@@ -14874,7 +14971,8 @@ assert(
     batch29DraftEnd === 235 &&
     batch30DraftEnd === 260 &&
     batch34DraftEnd === 323 &&
-    persianProductCopyDraftRegistry.length === batch34DraftEnd &&
+    batch35DraftEnd === 326 &&
+    persianProductCopyDraftRegistry.length === batch35DraftEnd &&
     registeredBatch01Drafts.length === 5 &&
     JSON.stringify(registeredBatch01DraftBindings) ===
       JSON.stringify(expectedBatch01DraftProducts),
@@ -15029,21 +15127,21 @@ assert(
   "The existing thirty drafts must retain exact current dual approvals with no pending reviews."
 );
 assert(
-  registeredLinguisticApprovals === 323 &&
-    registeredTechnicalApprovals === 323 &&
-    registeredCurrentDualApprovals === 323 &&
+  registeredLinguisticApprovals === 326 &&
+    registeredTechnicalApprovals === 326 &&
+    registeredCurrentDualApprovals === 326 &&
     registeredLinguisticPending === 0 &&
     registeredTechnicalPending === 0,
-  "The registry must contain 323 current dual approvals and zero pending reviews."
+  "The registry must contain 326 current dual approvals and zero pending reviews."
 );
 assert(
   !registeredDraftActivation.valid &&
-    registeredDraftActivation.overlayCount === batch34DraftEnd &&
+    registeredDraftActivation.overlayCount === batch35DraftEnd &&
     registeredDraftActivation.canonicalCount === 382 &&
-    registeredDraftActivation.approvedCount === 323 &&
-    registeredDraftActivation.missingIds.length === 59 &&
+    registeredDraftActivation.approvedCount === 326 &&
+    registeredDraftActivation.missingIds.length === 56 &&
     !("capability" in registeredDraftActivation),
-  "Combined activation must fail closed at exactly 323/382 drafts, 323 dual approvals, and 59 missing Products."
+  "Combined activation must fail closed at exactly 326/382 drafts, 326 dual approvals, and 56 missing Products."
 );
 assert(
   PERSIAN_PRODUCT_COPY_PUBLICATION_STATE === "disabled",
@@ -15430,6 +15528,7 @@ console.log(
           drafts: batch33Records,
           mutationStaleness: verifyTextAndKindApprovalMutations(batch33Drafts, "Batch 33"),
         },
+        batch35: { drafts: batch35Records, publicCanonicalEnglishLtr: true },
         batch34: {
           entries: batch34Drafts.length,
           drafts: batch34Records,
