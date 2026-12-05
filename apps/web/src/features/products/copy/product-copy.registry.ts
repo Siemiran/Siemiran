@@ -7223,4 +7223,94 @@ export const persianProductCopyDraftRegistry = [
     "sha256:18ada113a36985440c1e40b5c4db2309e190f69f0de5a102f3da496af588ad64",
     "https://cache.industry.siemens.com/dl/files/824/109747824/att_1115550/v1/IC12_EN_2023_WEB_II_202209141408233539.pdf#page=579 (PDF page 579, printed page 6/37)"
   ),
+  {
+    productId: "siemens-s7-1200-sm1278-4bd32-0xb0",
+    shortDescription: [
+      { kind: "technical", value: "6ES7278-4BD32-0XB0" },
+      { kind: "text", value: "، ماژول سیگنال" },
+    ],
+    description: [
+      [
+        { kind: "technical", value: "6ES7278-4BD32-0XB0" },
+        { kind: "text", value: "، ماژول سیگنال" },
+      ],
+    ],
+    provenance: "ai-assisted",
+    linguisticReview: {
+      decision: "approved",
+      reviewerId: "Siemiran",
+      reviewedAt: "2026-12-05T08:05:39Z",
+      reviewedContentHash: "sha256:d3fedd0f266909f67da987c7c7083329697b392738e84586835950441f2d0372",
+      evidenceRef:
+        "Linguistic approval. Independent Batch 35 revised review dated 2026-12-05. Reviewed archive SHA-256 32b09f0ff8d667c4e2b23f5c163b3fc093857fb26f37185d0b2467f4f92431ea. Reviewed patch SHA-256 f1db80408e9c0929cad683f68fef55b328586bbed26fc475965e209796247e81.",
+    },
+    technicalReview: {
+      decision: "approved",
+      reviewerId: "Siemiran",
+      reviewedAt: "2026-12-05T08:05:39Z",
+      reviewedContentHash: "sha256:d3fedd0f266909f67da987c7c7083329697b392738e84586835950441f2d0372",
+      evidenceRef:
+        "Technical approval. Independent Batch 35 revised review dated 2026-12-05. Reviewed archive SHA-256 32b09f0ff8d667c4e2b23f5c163b3fc093857fb26f37185d0b2467f4f92431ea. Reviewed patch SHA-256 f1db80408e9c0929cad683f68fef55b328586bbed26fc475965e209796247e81. Siemens ST 70 2025, printed 3/122, PDF p. 191, Ordering data product row 1: https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2025.pdf#page=191. Signal-module classification corroborated by Siemens ST 70 2021, PDF p. 181: https://cache.industry.siemens.com/dl/files/167/109744167/att_1076941/v1/simatic-st70-complete-english-2021.pdf#page=181.",
+    },
+  },
+  {
+    productId: "siemens-siplus-s7-1200-sm1278-4bd32-2xb0",
+    shortDescription: [
+      { kind: "technical", value: "6AG1278-4BD32-2XB0" },
+      { kind: "text", value: "، ماژول سیگنال" },
+    ],
+    description: [
+      [
+        { kind: "technical", value: "6AG1278-4BD32-2XB0" },
+        { kind: "text", value: "، ماژول سیگنال" },
+      ],
+    ],
+    provenance: "ai-assisted",
+    linguisticReview: {
+      decision: "approved",
+      reviewerId: "Siemiran",
+      reviewedAt: "2026-12-05T08:05:39Z",
+      reviewedContentHash: "sha256:bc3efc4e1628643e4d7635e1cc80b23b8e9298be5251e3cbe3a64bf71045b42f",
+      evidenceRef:
+        "Linguistic approval. Independent Batch 35 revised review dated 2026-12-05. Reviewed archive SHA-256 32b09f0ff8d667c4e2b23f5c163b3fc093857fb26f37185d0b2467f4f92431ea. Reviewed patch SHA-256 f1db80408e9c0929cad683f68fef55b328586bbed26fc475965e209796247e81.",
+    },
+    technicalReview: {
+      decision: "approved",
+      reviewerId: "Siemiran",
+      reviewedAt: "2026-12-05T08:05:39Z",
+      reviewedContentHash: "sha256:bc3efc4e1628643e4d7635e1cc80b23b8e9298be5251e3cbe3a64bf71045b42f",
+      evidenceRef:
+        "Technical approval. Independent Batch 35 revised review dated 2026-12-05. Reviewed archive SHA-256 32b09f0ff8d667c4e2b23f5c163b3fc093857fb26f37185d0b2467f4f92431ea. Reviewed patch SHA-256 f1db80408e9c0929cad683f68fef55b328586bbed26fc475965e209796247e81. Siemens ST 70 2025, printed 3/123, PDF p. 192, Ordering data product row 2: https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2025.pdf#page=192.",
+    },
+  },
+  {
+    productId: "siemens-siplus-s7-1200-sm1278-4bd32-4xb0",
+    shortDescription: [
+      { kind: "technical", value: "6AG1278-4BD32-4XB0" },
+      { kind: "text", value: "، ماژول سیگنال" },
+    ],
+    description: [
+      [
+        { kind: "technical", value: "6AG1278-4BD32-4XB0" },
+        { kind: "text", value: "، ماژول سیگنال" },
+      ],
+    ],
+    provenance: "ai-assisted",
+    linguisticReview: {
+      decision: "approved",
+      reviewerId: "Siemiran",
+      reviewedAt: "2026-12-05T08:05:39Z",
+      reviewedContentHash: "sha256:27e5afc6c526f78b5ed9afb9e8b5730fad0a9589697bdaac11a8a9aada49fac1",
+      evidenceRef:
+        "Linguistic approval. Independent Batch 35 revised review dated 2026-12-05. Reviewed archive SHA-256 32b09f0ff8d667c4e2b23f5c163b3fc093857fb26f37185d0b2467f4f92431ea. Reviewed patch SHA-256 f1db80408e9c0929cad683f68fef55b328586bbed26fc475965e209796247e81.",
+    },
+    technicalReview: {
+      decision: "approved",
+      reviewerId: "Siemiran",
+      reviewedAt: "2026-12-05T08:05:39Z",
+      reviewedContentHash: "sha256:27e5afc6c526f78b5ed9afb9e8b5730fad0a9589697bdaac11a8a9aada49fac1",
+      evidenceRef:
+        "Technical approval. Independent Batch 35 revised review dated 2026-12-05. Reviewed archive SHA-256 32b09f0ff8d667c4e2b23f5c163b3fc093857fb26f37185d0b2467f4f92431ea. Reviewed patch SHA-256 f1db80408e9c0929cad683f68fef55b328586bbed26fc475965e209796247e81. Siemens ST 70 2025, printed 3/123, PDF p. 192, Ordering data product row 1: https://support.industry.siemens.com/cs/attachments/109744167/simatic-st70-complete-english-2025.pdf#page=192.",
+    },
+  },
 ] as const satisfies readonly PersianProductCopyOverlay[];
