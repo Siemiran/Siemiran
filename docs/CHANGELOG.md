@@ -3,6 +3,14 @@
 This file records completed repository changes. The newest entry records the
 current implementation baseline; older dated entries are historical snapshots.
 
+## Batch 36 implementation and validation
+
+[PR #129](https://github.com/Siemiran/Siemiran/pull/129) was squash-merged at `2026-12-06T05:56:30Z` (09:26:30 Asia/Tehran) as `d3aa3697603d7486721a328b2498a6166f328e31`, with sole parent `caf6de0d41ae88c907ba3f7b8361495ec9c10834`. The guarded squash matches reviewed head `a4b5aef815b9927049a2a38761e908b6fd7cf0c9` at tree `5abf322380f3891a9000d52d6fe4765c844ba293`. The feature branch still points to the reviewed head. The registry changed by +99/−0 and the verifier by +190/−9.
+
+The product-copy validator, focused ESLint, standalone TypeScript, and production build (774/774 pages) passed in managed Cloud on the identical reviewed tree. The validator checked 18 text and segment-kind mutation cases, each of which invalidated both role approvals. This Markdown reconciliation reuses those results. GitHub separately reported pending on both implementation SHAs, with zero observed check runs, commit statuses, and Actions runs on each.
+
+[PR #129](https://github.com/Siemiran/Siemiran/pull/129) added nine private S7-1200 input simulator, weighing module, and network switch drafts at positions 372–374 and 376–381. Of 382 products, 335 have private drafts and current dual approvals, with 335 approvals per role, zero pending, and 47 missing. Activation is invalid at `335/335/47`, capability is absent, active overlays are 0/382, and publication is disabled. All 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 36 bindings and evidence](DATABASE.md#batch-36-bindings-and-evidence).
+
 ## Batch 35 implementation and validation
 
 [PR #127](https://github.com/Siemiran/Siemiran/pull/127) was squash-merged at `2026-12-05T08:21:54Z` (11:51:54 Asia/Tehran) as `7e01c802c17b61e5ec738912f47cc85c1bf79c75`. Its sole parent is `b540aa89f2ef9601d62be07d01c4bf3e7dd32fdd`. Reviewed head `1f98b2322c61f1a8d1fadb330db59460c749bd21` and the squash share tree `ecb4be3237872f64246be567b73c2f7babd22341`. The registry changed by +90/−0 and the verifier by +108/−9.
