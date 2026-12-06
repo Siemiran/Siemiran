@@ -1,5 +1,9 @@
 # Siemiran — Project State
 
+## Batch 36 reconciliation
+
+[PR #129](https://github.com/Siemiran/Siemiran/pull/129) added nine private S7-1200 input simulator, weighing module, and network switch drafts at positions 372–374 and 376–381. Of 382 products, 335 have private drafts and current dual approvals, with 335 approvals per role, zero pending, and 47 missing. Activation is invalid at `335/335/47`, capability is absent, active overlays are 0/382, and publication is disabled. All 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 36 bindings and evidence](DATABASE.md#batch-36-bindings-and-evidence).
+
 ## Batch 35 reconciliation
 
 [PR #127](https://github.com/Siemiran/Siemiran/pull/127) added three private S7-1200 SM 1278 signal-module drafts at canonical positions 368–370. The 382-product catalog has 326 private Persian drafts, 326 current approvals per role, 326 dual approvals, zero pending roles, and 56 missing drafts. Activation is invalid at `326/326/56` (drafts, dual approvals, missing drafts), with capability absent and zero active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 35 bindings and evidence](DATABASE.md#batch-35-bindings-and-evidence).
@@ -1254,9 +1258,9 @@ the inventory before this approved deletion, not a valid current record.
 ## Current Baseline
 
 - Status: Active Development
-- Documentation checkpoint: 2026-12-05. Workflow status is reported separately.
+- Documentation checkpoint: 2026-12-06. Workflow status is reported separately.
 - Implementation base: `main` at
-  `7e01c802c17b61e5ec738912f47cc85c1bf79c75`
+  `d3aa3697603d7486721a328b2498a6166f328e31`
 - No semantic release version is asserted by this document.
 
 ## Current Stack
@@ -1288,7 +1292,7 @@ the inventory before this approved deletion, not a valid current record.
 | --- | --- | --- |
 | Product listing and dynamic detail pages | IMPLEMENTED | Repository-backed listing, static product paths, and not-found handling |
 | Localization foundation | IMPLEMENTED | Persian-first FA/EN routing, matching UI catalogs, one-click equivalent-page switching, locale direction, and temporarily noindexed English routes |
-| Product-copy consumer integration | IMPLEMENTED | All intended consumers use the central resolver/public DTO boundary. Private drafts and both approval roles are 326/382, with 326 current dual approvals, zero pending roles, and 56 products without drafts. Active overlays remain 0/382, activation capability is absent, and publication is disabled. |
+| Product-copy consumer integration | IMPLEMENTED | All intended consumers use the central resolver/public DTO boundary. Private drafts and both approval roles are 335/382, with 335 current dual approvals, zero pending roles, and 47 products without drafts. Active overlays remain 0/382, activation capability is absent, and publication is disabled. |
 | Search, URL parameters, filters, sorting, pagination | IMPLEMENTED | Category, family, series, and product-type filters; 12-item pagination |
 | Gallery and specifications | IMPLEMENTED | Product gallery/image UI and technical specification rendering |
 | SEO and structured data | IMPLEMENTED | Metadata, canonical/Open Graph/Twitter fields, Product JSON-LD, breadcrumbs, and Breadcrumb JSON-LD |
@@ -1535,6 +1539,8 @@ each milestone was recorded; they are not the current connection state.
   and the Product collection total is 308.
 
 ## Validation at the Documentation Checkpoint
+
+Batch 36 reuses the passing Cloud application checks on the identical reviewed implementation tree. See [Batch 36 implementation and validation](CHANGELOG.md#batch-36-implementation-and-validation).
 
 Batch 35 carries forward the passing Cloud application checks on the identical reviewed implementation tree. See [Batch 35 implementation and validation](CHANGELOG.md#batch-35-implementation-and-validation).
 

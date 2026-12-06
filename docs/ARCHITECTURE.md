@@ -1,6 +1,6 @@
 # Siemiran — Current Architecture
 
-Implementation base: `main` at `7e01c802c17b61e5ec738912f47cc85c1bf79c75` (2026-12-05)
+Implementation base: `main` at `d3aa3697603d7486721a328b2498a6166f328e31` (2026-12-06)
 
 Current checkpoint and resume workflow: [SESSION_HANDOFF.md](SESSION_HANDOFF.md).
 
@@ -281,6 +281,10 @@ for merge identity, and [SESSION_HANDOFF.md](SESSION_HANDOFF.md) for resume fact
 
 Batch 17's 85/297 checkpoint is historical; its records and evidence limits
 remain in the linked historical record.
+
+[PR #129](https://github.com/Siemiran/Siemiran/pull/129) added nine private S7-1200 input simulator, weighing module, and network switch drafts at positions 372–374 and 376–381. Of 382 products, 335 have private drafts and current dual approvals, with 335 approvals per role, zero pending, and 47 missing. Activation is invalid at `335/335/47`, capability is absent, active overlays are 0/382, and publication is disabled. All 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 36 bindings and evidence](DATABASE.md#batch-36-bindings-and-evidence).
+
+Historical Batch 35 checkpoint (326 drafts, 326 dual approvals, 56 missing).
 
 [PR #127](https://github.com/Siemiran/Siemiran/pull/127) added three private S7-1200 SM 1278 signal-module drafts at canonical positions 368–370. The 382-product catalog has 326 private Persian drafts, 326 current approvals per role, 326 dual approvals, zero pending roles, and 56 missing drafts. Activation is invalid at `326/326/56` (drafts, dual approvals, missing drafts), with capability absent and zero active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 35 bindings and evidence](DATABASE.md#batch-35-bindings-and-evidence).
 

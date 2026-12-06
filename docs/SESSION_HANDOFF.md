@@ -1,6 +1,6 @@
 # Siemiran — Session Handoff
 
-Checkpoint **2026-12-05 (UTC)**. Private Batch 35 is merged, and this
+Checkpoint **2026-12-06 (UTC)**. Private Batch 36 is merged, and this
 handoff records its implementation baseline. Recheck actual refs on resume.
 
 ## Identity and source of truth
@@ -18,7 +18,9 @@ then merged PR/review evidence, then current repository summaries. Dated older
 snapshots preserve history. Maintainer instructions define authorization; a
 historical next-step statement does not authorize new work.
 
-The Batch 35 implementation baseline is `7e01c802c17b61e5ec738912f47cc85c1bf79c75`. See [Batch 35 implementation and validation](CHANGELOG.md#batch-35-implementation-and-validation).
+The Batch 36 implementation baseline is `d3aa3697603d7486721a328b2498a6166f328e31`. See [Batch 36 implementation and validation](CHANGELOG.md#batch-36-implementation-and-validation).
+
+The historical Batch 35 implementation baseline is `7e01c802c17b61e5ec738912f47cc85c1bf79c75`. See [Batch 35 implementation and validation](CHANGELOG.md#batch-35-implementation-and-validation).
 
 The historical Batch 34 implementation baseline is `74d01eeaf3dbf2add23d59b77327795f4b6f6198`. See [Batch 34 implementation and validation](CHANGELOG.md#batch-34-implementation-and-validation).
 
@@ -363,6 +365,8 @@ cached remote ref, and on GitHub. Recheck actual refs and worktree on resume.
 
 ## Documentation update map
 
+For Batch 36, see [Batch 36 implementation and validation](CHANGELOG.md#batch-36-implementation-and-validation) and [Batch 36 bindings and evidence](DATABASE.md#batch-36-bindings-and-evidence).
+
 For Batch 35, see [Batch 35 implementation and validation](CHANGELOG.md#batch-35-implementation-and-validation) and [Batch 35 bindings and evidence](DATABASE.md#batch-35-bindings-and-evidence).
 
 For Batch 34, see [Batch 34 implementation and validation](CHANGELOG.md#batch-34-implementation-and-validation) and [Batch 34 bindings and evidence](DATABASE.md#batch-34-bindings-and-evidence). The same eight documents record the Batch 35 checkpoint. The Batch 33 map follows for historical reference.
@@ -381,7 +385,7 @@ For Batch 34, see [Batch 34 implementation and validation](CHANGELOG.md#batch-34
 ### Documentation stop conditions
 
 - Before editing, stop if the worktree or index is dirty, overlapping work is
-  present, or the isolated checkout base, live `main`, the approved tree, PR #127, or the
+  present, or the isolated checkout base, live `main`, the approved tree, PR #129, or the
   implementation scope differs from this checkpoint.
 - Before committing or pushing, stop if a current fact, binding, stored hash,
   preserved approval, historical anchor, or local link fails the audit. Also
@@ -429,16 +433,20 @@ Follow [AGENTS.md](../AGENTS.md): Feature First, repository access, one canonica
 | Current measure | State |
 | --- | --- |
 | Catalog | 382 Products (186 S7-1200 / 196 S7-300) |
-| Private drafts / current linguistic approvals / current technical approvals | 326/382 each |
-| Current dual approvals / pending roles / missing private entries | 326 / zero / 56 |
-| Activation validation / overlayCount / approvedCount / missingIds.length | Invalid / 326 / 326 / 56 |
+| Private drafts / current linguistic approvals / current technical approvals | 335/382 each |
+| Current dual approvals / pending roles / missing private entries | 335 / zero / 47 |
+| Activation validation / overlayCount / approvedCount / missingIds.length | Invalid / 335 / 335 / 47 |
 | Active overlays / activation capability / publication | 0/382 / absent / disabled |
 | All 764 public FA/EN Product copy resolutions | Canonical English/LTR |
 | Public activation gate | 382/382 current dual approvals plus separate launch authorization |
 | Overrides | 10 Products / 20 assignments / 7 unique strings (`10/20/7`) |
-| Batch 35 added overrides / global allowlist | Zero / empty |
+| Batch 36 added overrides / global allowlist | Zero / empty |
 | Canonical lifecycle omissions | Exactly eleven, including IM 178-4 |
 | S7-300 lifecycle provenance | 185 Siemens-official verified / 11 explicitly unverified |
+
+[PR #129](https://github.com/Siemiran/Siemiran/pull/129) added nine private S7-1200 input simulator, weighing module, and network switch drafts at positions 372–374 and 376–381. Of 382 products, 335 have private drafts and current dual approvals, with 335 approvals per role, zero pending, and 47 missing. Activation is invalid at `335/335/47`, capability is absent, active overlays are 0/382, and publication is disabled. All 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 36 bindings and evidence](DATABASE.md#batch-36-bindings-and-evidence).
+
+Historical Batch 35 checkpoint (326 drafts, 326 dual approvals, 56 missing).
 
 [PR #127](https://github.com/Siemiran/Siemiran/pull/127) added three private S7-1200 SM 1278 signal-module drafts at canonical positions 368–370. The 382-product catalog has 326 private Persian drafts, 326 current approvals per role, 326 dual approvals, zero pending roles, and 56 missing drafts. Activation is invalid at `326/326/56` (drafts, dual approvals, missing drafts), with capability absent and zero active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 35 bindings and evidence](DATABASE.md#batch-35-bindings-and-evidence).
 
@@ -1083,6 +1091,8 @@ verified download/relation population, and owner-selected catalog expansion. See
 [CHANGELOG.md](CHANGELOG.md) for details and dated history.
 
 ## Validation applicability
+
+Batch 36 reuses the passing Cloud application checks on the identical reviewed implementation tree. See [Batch 36 implementation and validation](CHANGELOG.md#batch-36-implementation-and-validation).
 
 Batch 35 carries forward the passing Cloud application checks on the identical reviewed implementation tree. See [Batch 35 implementation and validation](CHANGELOG.md#batch-35-implementation-and-validation).
 
@@ -1762,7 +1772,7 @@ counts and evidence; they are not current coverage or new task executions.
 
 - Record branch, exact HEAD, sole parent/base, index/worktree clean or dirty state,
   and live/local `main` refs. The durable implementation baseline is
-  `7e01c802c17b61e5ec738912f47cc85c1bf79c75`. Task-specific workflow status and
+  `d3aa3697603d7486721a328b2498a6166f328e31`. Task-specific workflow status and
   commit/PR identities belong in the task report rather than this file.
 - Identify existing task branches, patches, and commits before starting; preserve
   identifiable partial work and finish only missing authorized work. If refs or
