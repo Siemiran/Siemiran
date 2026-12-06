@@ -14797,6 +14797,8 @@ const batch34Records = expectedBatch34Catalog.map(
           review.reviewedAt === "2026-12-04T14:07:02.153Z" &&
           review.reviewedContentHash === contentHash
       ) &&
+        linguisticReview.decision === "approved" &&
+        technicalReview.decision === "approved" &&
         linguisticReview.evidenceRef === `Linguistic approval. ${decisionRef}` &&
         technicalReview.evidenceRef ===
           `Technical approval. ${decisionRef} Visually verified Siemens PDF locator: ${pdfLocator}.` &&
@@ -14901,6 +14903,8 @@ const batch35Records = expectedBatch35Catalog.map(
             review.reviewedAt === batch35RecordedAt &&
             review.reviewedContentHash === expectedHash
         ) &&
+        linguisticReview.decision === "approved" &&
+        technicalReview.decision === "approved" &&
         linguisticReview.evidenceRef ===
           `Linguistic approval. ${batch35ReviewReference}` &&
         technicalReview.evidenceRef ===
@@ -14929,6 +14933,176 @@ const batch35Records = expectedBatch35Catalog.map(
       productId,
       draftText: serializeProductCopyParagraphForSearch(entry.shortDescription),
       contentHash,
+    };
+  }
+);
+
+const batch36ReviewReference =
+  "Independent Batch 36 review of exact draft patch SHA-256 c54cd5a85bab49ecf76785894a86ac3bf930ebec61cfeb61903c9a34a8c47bf5.";
+const batch36RecordedAt = "2026-12-05T21:14:13Z";
+
+const expectedBatch36Catalog = [
+  [
+    372,
+    "6ES7274-1XF30-0XA0",
+    "siemens-s7-1200-sim1274-1xf30-0xa0",
+    "simulator-1211-1212",
+    "Special Module",
+    "شبیه‌ساز ورودی",
+    "sha256:9a261548853bf1fa24bdb6e1844a6686169df82bcd7ffb687b965b16c24077e3",
+    "Direct official V20 HTML, Spare parts and other hardware, Table 1, exact 6ES7274-1XF30-0XA0 order row (reader line 1091): https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_eses_20/ordering-information/spare-parts-and-other-hardware. Input simulators, Table 1, exact article-number row: https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/technical-specifications/input-simulators?contentId=24CzEh6lH0zMFkySTwIrcg.",
+  ],
+  [
+    373,
+    "6ES7274-1XH30-0XA0",
+    "siemens-s7-1200-sim1274-1xh30-0xa0",
+    "simulator-1214-1215",
+    "Special Module",
+    "شبیه‌ساز ورودی",
+    "sha256:acf1db2fcb07c239d31e82c81db01e6f2a73244198c7f66dfb9c4960f4c216f0",
+    "Direct official V20 HTML, Spare parts and other hardware, Table 1, exact 6ES7274-1XH30-0XA0 order row (reader line 1092): https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_eses_20/ordering-information/spare-parts-and-other-hardware. Input simulators, Table 1, exact article-number row: https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/technical-specifications/input-simulators?contentId=24CzEh6lH0zMFkySTwIrcg.",
+  ],
+  [
+    374,
+    "6ES7274-1XK30-0XA0",
+    "siemens-s7-1200-sim1274-1xk30-0xa0",
+    "simulator-1217",
+    "Special Module",
+    "شبیه‌ساز ورودی",
+    "sha256:cc2962c1c2167cf7d44ed5d220f5ea4982062107f8496b0585d1c2a4b542387a",
+    "Direct official V20 HTML, Spare parts and other hardware, Table 1, exact 6ES7274-1XK30-0XA0 order row (reader line 1093): https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_eses_20/ordering-information/spare-parts-and-other-hardware. Input simulators, Table 1, exact article-number row: https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/technical-specifications/input-simulators?contentId=24CzEh6lH0zMFkySTwIrcg.",
+  ],
+  [
+    376,
+    "7MH4960-2AA01",
+    "siemens-s7-1200-siwarex-wp231-4960-2aa01",
+    "weighing-wp231",
+    "Technology Module",
+    "ماژول توزین",
+    "sha256:23bc4e062f4ee210357f54f51ad36cbd3e24c90a4a3b1feb625e03b35b799644",
+    "Direct official V20 HTML, Ordering Information, Table 1, Technology modules, WP231 exact order row (reader line 1116): https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/signal-modules-sms-signal-boards-sbs-and-battery-boards-bbs. Corroborated by parsed official system manual, PDF p. 1275: https://cache.industry.siemens.com/dl/files/302/109977302/att_1307432/v1/s71200_system_manual_en-US.pdf#page=1275.",
+  ],
+  [
+    377,
+    "7MH4960-4AA01",
+    "siemens-s7-1200-siwarex-wp241-4960-4aa01",
+    "weighing-wp241",
+    "Technology Module",
+    "ماژول توزین",
+    "sha256:e66f76af1dd406411d619e03e41432464467fcb83e624f2d86bf1e9480ef74bf",
+    "Direct official V20 HTML, Ordering Information, Table 1, Technology modules, WP241 exact order row (reader line 1117): https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/signal-modules-sms-signal-boards-sbs-and-battery-boards-bbs. Corroborated by parsed official system manual, PDF p. 1275: https://cache.industry.siemens.com/dl/files/302/109977302/att_1307432/v1/s71200_system_manual_en-US.pdf#page=1275.",
+  ],
+  [
+    378,
+    "7MH4960-6AA01",
+    "siemens-s7-1200-siwarex-wp251-4960-6aa01",
+    "weighing-wp251",
+    "Technology Module",
+    "ماژول توزین",
+    "sha256:e453288292df68da3fe0ef2287e8f1cd69bddacce4925912622832d115859ab2",
+    "Direct official V20 HTML, Ordering Information, Table 1, Technology modules, WP251 exact order row (reader line 1118): https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/signal-modules-sms-signal-boards-sbs-and-battery-boards-bbs. Corroborated by parsed official system manual, PDF p. 1275: https://cache.industry.siemens.com/dl/files/302/109977302/att_1307432/v1/s71200_system_manual_en-US.pdf#page=1275.",
+  ],
+  [
+    379,
+    "6GK7277-1AA10-0AA0",
+    "siemens-s7-1200-csm1277-1aa10-0aa0",
+    "csm1277",
+    "Network Switch",
+    "سوئیچ شبکه",
+    "sha256:6cdc44b0be8a29357850f6a7a60e7b654963ac73a652887a144bd7dcfff924ec",
+    "Parsed official CSM 1277 operating instructions, p. 17, Order numbers, first data row: https://cache.industry.siemens.com/dl/files/313/36087313/att_74875/v1/BA_S7-1200-CSM1277_76.pdf#page=17.",
+  ],
+  [
+    380,
+    "6AG1277-1AA10-2AA0",
+    "siemens-siplus-net-s7-1200-csm1277-1aa10-2aa0",
+    "csm1277",
+    "Network Switch",
+    "سوئیچ شبکه",
+    "sha256:66d05b5d8ae7b20caefa9d01a3196e59e108baba0452d2837db9f71c76c064cb",
+    "Parsed official ST 70 2023, printed p. 3/162, PDF p. 232, Ordering data, exact SIPLUS 6AG1277-1AA10-2AA0 order row: https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf#page=232.",
+  ],
+  [
+    381,
+    "6AG1277-1AA10-4AA0",
+    "siemens-siplus-net-s7-1200-csm1277-1aa10-4aa0",
+    "csm1277",
+    "Network Switch",
+    "سوئیچ شبکه",
+    "sha256:1fc77436414ff3955ca764ff8abf5456789c9566b482d5ccd69fbbf7c560c508",
+    "Parsed official ST 70 2023, printed p. 3/162, PDF p. 232, Ordering data, exact SIPLUS 6AG1277-1AA10-4AA0 order row: https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf#page=232.",
+  ],
+] as const;
+
+const batch36DraftEnd = batch35DraftEnd + expectedBatch36Catalog.length;
+const batch36Drafts = persianProductCopyDraftRegistry.slice(batch35DraftEnd, batch36DraftEnd);
+const batch36Records = expectedBatch36Catalog.map(
+  ([position, partNumber, productId, variantId, productTypeId, typeLabel, expectedHash, locator], index) => {
+    const product = products[position - 1];
+    const entry = batch36Drafts[index];
+    const paragraph = [
+      { kind: "technical", value: partNumber },
+      { kind: "text", value: `، ${typeLabel}` },
+    ];
+    assert(
+      product?.id === productId &&
+        product.partNumber === partNumber &&
+        product.manufacturerPartNumber === partNumber &&
+        product.familyId === "S7-1200" &&
+        product.seriesId === "S7-1200" &&
+        product.productTypeId === productTypeId &&
+        product.variantId === variantId &&
+        entry?.productId === productId &&
+        entry.provenance === "ai-assisted" &&
+        JSON.stringify(entry.shortDescription) === JSON.stringify(paragraph) &&
+        JSON.stringify(entry.description) === JSON.stringify([paragraph]),
+      `Batch 36 must bind exact type-only approved copy to position ${position}: ${partNumber}.`
+    );
+
+    const contentHash = createProductCopyContentHash(entry);
+    const { linguisticReview, technicalReview } = entry;
+    assert(
+      contentHash === expectedHash &&
+        linguisticReview.decision === "approved" &&
+        technicalReview.decision === "approved" &&
+        [linguisticReview, technicalReview].every(
+          (review) =>
+            review.reviewerId === "Siemiran" &&
+            review.reviewedAt === batch36RecordedAt &&
+            review.reviewedContentHash === expectedHash
+        ) &&
+        linguisticReview.evidenceRef ===
+          `Independent linguistic approval. ${batch36ReviewReference}` &&
+        technicalReview.evidenceRef ===
+          `Independent technical approval. ${batch36ReviewReference} ${locator}`,
+      `Batch 36 approvals must bind exact reviewed content and evidence: ${partNumber}.`
+    );
+
+    for (const locale of ["fa", "en"] as const) {
+      const resolved = resolveProductCopy(product, locale);
+      const publicCopy = createPublicProductCardCopyDTO(resolved);
+      assert(
+        resolved.source === "canonical-en" &&
+          serializeProductCopyParagraph(resolved.shortDescription) ===
+            product.shortDescription &&
+          resolved.description.map(serializeProductCopyParagraph).join("\n") ===
+            (product.description ?? "") &&
+          publicCopy.language === "en" &&
+          publicCopy.direction === "ltr",
+        `Batch 36 public ${locale} copy must remain canonical English/LTR: ${partNumber}.`
+      );
+    }
+
+    return {
+      position,
+      partNumber,
+      productId,
+      variantId,
+      shortDescription: entry.shortDescription,
+      description: entry.description,
+      contentHash,
+      linguisticReview: entry.linguisticReview.decision,
+      technicalReview: entry.technicalReview.decision,
     };
   }
 );
@@ -14972,7 +15146,8 @@ assert(
     batch30DraftEnd === 260 &&
     batch34DraftEnd === 323 &&
     batch35DraftEnd === 326 &&
-    persianProductCopyDraftRegistry.length === batch35DraftEnd &&
+    batch36DraftEnd === 335 &&
+    persianProductCopyDraftRegistry.length === batch36DraftEnd &&
     registeredBatch01Drafts.length === 5 &&
     JSON.stringify(registeredBatch01DraftBindings) ===
       JSON.stringify(expectedBatch01DraftProducts),
@@ -15127,21 +15302,21 @@ assert(
   "The existing thirty drafts must retain exact current dual approvals with no pending reviews."
 );
 assert(
-  registeredLinguisticApprovals === 326 &&
-    registeredTechnicalApprovals === 326 &&
-    registeredCurrentDualApprovals === 326 &&
+  registeredLinguisticApprovals === 335 &&
+    registeredTechnicalApprovals === 335 &&
+    registeredCurrentDualApprovals === 335 &&
     registeredLinguisticPending === 0 &&
     registeredTechnicalPending === 0,
-  "The registry must contain 326 current dual approvals and zero pending reviews."
+  "The registry must contain 335 current dual approvals and zero pending reviews."
 );
 assert(
   !registeredDraftActivation.valid &&
-    registeredDraftActivation.overlayCount === batch35DraftEnd &&
+    registeredDraftActivation.overlayCount === batch36DraftEnd &&
     registeredDraftActivation.canonicalCount === 382 &&
-    registeredDraftActivation.approvedCount === 326 &&
-    registeredDraftActivation.missingIds.length === 56 &&
+    registeredDraftActivation.approvedCount === 335 &&
+    registeredDraftActivation.missingIds.length === 47 &&
     !("capability" in registeredDraftActivation),
-  "Combined activation must fail closed at exactly 326/382 drafts, 326 dual approvals, and 56 missing Products."
+  "Combined activation must fail closed at exactly 335/382 drafts, 335 dual approvals, and 47 missing Products."
 );
 assert(
   PERSIAN_PRODUCT_COPY_PUBLICATION_STATE === "disabled",
@@ -15527,6 +15702,12 @@ console.log(
         batch33: {
           drafts: batch33Records,
           mutationStaleness: verifyTextAndKindApprovalMutations(batch33Drafts, "Batch 33"),
+        },
+        batch36: {
+          drafts: batch36Records,
+          approvedRoleRecords: batch36Drafts.length * 2,
+          mutationStaleness: verifyTextAndKindApprovalMutations(batch36Drafts, "Batch 36"),
+          publicCanonicalEnglishLtr: true,
         },
         batch35: { drafts: batch35Records, publicCanonicalEnglishLtr: true },
         batch34: {
