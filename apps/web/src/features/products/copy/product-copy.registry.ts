@@ -7412,4 +7412,64 @@ export const persianProductCopyDraftRegistry = [
     "sha256:1fc77436414ff3955ca764ff8abf5456789c9566b482d5ccd69fbbf7c560c508",
     "Parsed official ST 70 2023, printed p. 3/162, PDF p. 232, Ordering data, exact SIPLUS 6AG1277-1AA10-4AA0 order row: https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf#page=232."
   ),
+  createBatch37ApprovedDraft(
+    "siemens-siplus-cms1200-sm1281-1aa10-0aa0",
+    "6AT8007-1AA10-0AA0",
+    "ماژول پایش وضعیت",
+    "sha256:e5d847314034d4c84b567baa5fbe7811398840d7c7f5e2140bd83bf4091ed710",
+    "Siemens D 99 July 2025 German edition, printed 9/22, PDF p. 138, Auswahl- und Bestelldaten first data row, exact SM 1281 Condition Monitoring module. Direct parsed official PDF: https://cache.industry.siemens.com/dl/files/345/109963345/att_1337888/v1/motion-control-drives-D99-complete-German-2025-07.pdf#page=138"
+  ),
+  createBatch37ApprovedDraft(
+    "siemens-s7-1200-bb1297-0ax30-0xa0",
+    "6ES7297-0AX30-0XA0",
+    "برد باتری",
+    "sha256:2b79d7f14c5671be63a11ed259999176aa850848bac931c8d0d55aa2ae6c4871",
+    "Siemens S7-1200 V20 Ordering Information, Table 2 Signal boards (SB) and battery boards (BBs), Battery row, reader line 1133. Direct official HTML: https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/signal-modules-sms-signal-boards-sbs-and-battery-boards-bbs"
+  ),
+  createBatch37ApprovedDraft(
+    "siemens-s7-1200-dcm1271-1aa30-0aa0",
+    "3RK7271-1AA30-0AA0",
+    "ماژول جداسازی داده",
+    "sha256:bb1b74d8846eabdd5947e99efb26908cea68d4fa5e2f81fed0031344c76e5cad",
+    "Siemens ST 70 2023, printed 3/138, PDF p. 208, Ordering data first data row, reader line 13519. Direct parsed official PDF: https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf#page=208"
+  ),
 ] as const satisfies readonly PersianProductCopyOverlay[];
+
+function createBatch37ApprovedDraft(
+  productId: PersianProductCopyOverlay["productId"],
+  partNumber: string,
+  typeLabel: string,
+  reviewedContentHash: string,
+  evidenceLocator: string
+) {
+  const reviewedAt = "2026-12-08T20:16:47Z";
+  const reviewReference =
+    "Master Review PASS supplied for Batch 37 on base 7ed0270165975a19c88bdb3c6a4508c98be110ab and exact draft patch SHA-256 ffd7b2336b5dc5472623920050913053b4fa0c7bd3cee261111d8f472fb82cea. The timestamp records entry of the supplied decision.";
+  const paragraph = [
+    { kind: "technical", value: partNumber },
+    { kind: "text", value: `، ${typeLabel}` },
+  ] as const satisfies ProductCopyParagraph;
+
+  return {
+    productId,
+    shortDescription: paragraph,
+    description: [paragraph],
+    provenance: "ai-assisted",
+    linguisticReview: {
+      decision: "approved",
+      reviewerId: "Master",
+      reviewedAt,
+      reviewedContentHash,
+      evidenceRef: `Linguistic approval. ${reviewReference}`,
+      note: "Exact Persian type label, punctuation, and identical typed short and long copy.",
+    },
+    technicalReview: {
+      decision: "approved",
+      reviewerId: "Master",
+      reviewedAt,
+      reviewedContentHash,
+      evidenceRef: `Technical approval. ${reviewReference} Master corroborated exact order identity and product type through official Siemens sources. Original draft evidence: ${evidenceLocator}`,
+      note: "Exact order identity and product type only.",
+    },
+  } as const satisfies PersianProductCopyOverlay;
+}
