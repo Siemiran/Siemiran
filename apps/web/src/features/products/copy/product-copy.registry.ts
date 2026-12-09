@@ -7433,6 +7433,181 @@ export const persianProductCopyDraftRegistry = [
     "sha256:bb1b74d8846eabdd5947e99efb26908cea68d4fa5e2f81fed0031344c76e5cad",
     "Siemens ST 70 2023, printed 3/138, PDF p. 208, Ordering data first data row, reader line 13519. Direct parsed official PDF: https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf#page=208"
   ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-312-1ae14-0ab0",
+    "6ES7312-1AE14-0AB0",
+    "SIMATIC S7-300 CPU 312",
+    "sha256:11168551ad70ec582a9e94fa91935c03419428416f72fffa8584fe1642976b4d",
+    "https://support.industry.siemens.com/cs/products/6ES7312-1AE14-0AB0/cpu312-32kb?lc=en-DE&pid=517602&dtp=&mlfb=6ES7312-1AE14-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-314-1ag14-0ab0",
+    "6ES7314-1AG14-0AB0",
+    "SIMATIC S7-300 CPU 314",
+    "sha256:dd6597db5eb91ef0e531bef8b4fb143a3373653434d411ad0956abe914c3cd6e",
+    "https://support.industry.siemens.com/cs/products/6ES7314-1AG14-0AB0/cpu314-128-kb?lc=en-DE&pid=410459&dtp=&mlfb=6ES7314-1AG14-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-315-2dp-2ah14-0ab0",
+    "6ES7315-2AH14-0AB0",
+    "SIMATIC S7-300 CPU 315-2 DP",
+    "sha256:b6f55957f2534d7616d14ac72007caba11f5937d74197e4d8a6eba22a2d5c60d",
+    "https://support.industry.siemens.com/cs/products/6ES7315-2AH14-0AB0/cpu315-2dp-256-kb?lc=en-DE&pid=155410&dtp=&mlfb=6ES7315-2AH14-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-315-2pn-dp-2eh14-0ab0",
+    "6ES7315-2EH14-0AB0",
+    "SIMATIC S7-300 CPU 315-2 PN/DP",
+    "sha256:1e3d3d813fbc128a34d7ae9c8f9e835f78f693ae6861799e39991d2561c8f4fe",
+    "https://support.industry.siemens.com/cs/products/6ES7315-2EH14-0AB0/cpu315-2-pn-dp-384-kb?lc=en-DE&pid=480032&dtp=&mlfb=6ES7315-2EH14-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-317-2dp-2ak14-0ab0",
+    "6ES7317-2AK14-0AB0",
+    "SIMATIC S7-300 CPU 317-2 DP",
+    "sha256:ac0e99aab364c0254c0971b8f82355fc964b727f4d307a56be0d96aa1759311d",
+    "https://support.industry.siemens.com/cs/products/6ES7317-2AK14-0AB0/cpu317-2-dp-1-mb?lc=en-DE&pid=265605&dtp=&mlfb=6ES7317-2AK14-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-317-2pn-dp-2ek14-0ab0",
+    "6ES7317-2EK14-0AB0",
+    "SIMATIC S7-300 CPU 317-2 PN/DP",
+    "sha256:dd7e6a3609aefe1a8a61ecacd05556200ff0d9b747afa311a6f3c36046e9f1af",
+    "https://support.industry.siemens.com/cs/products/6ES7317-2EK14-0AB0/cpu317-2-pn-dp-1-mb?lc=en-DE&pid=103338&dtp=&mlfb=6ES7317-2EK14-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-319-3pn-dp-3el01-0ab0",
+    "6ES7318-3EL01-0AB0",
+    "SIMATIC S7-300 CPU 319-3 PN/DP",
+    "sha256:59e459f2e8af89dee71ce3680820a7766cca7c3d9e6d5b11d37e4c0911f0f721",
+    "https://support.industry.siemens.com/cs/products/6ES7318-3EL01-0AB0/cpu319-3-pn-dp-2-mb?lc=en-DE&pid=525543&dtp=&mlfb=6ES7318-3EL01-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-312c-5bf04-0ab0",
+    "6ES7312-5BF04-0AB0",
+    "SIMATIC S7-300 CPU 312C",
+    "sha256:23f95d0013ed23c12c5d4ce313b0371945146792aca0e29fe62109c5f6169f61",
+    "https://support.industry.siemens.com/cs/products/6ES7312-5BF04-0AB0/cpu312c-10di-6do-64-kb?lc=en-DE&pid=124514&dtp=&mlfb=6ES7312-5BF04-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-313c-5bg04-0ab0",
+    "6ES7313-5BG04-0AB0",
+    "SIMATIC S7-300 CPU 313C",
+    "sha256:1010907e034b8237be469040ab1126a538cb54f99e5e9cfd84b60a73809918d0",
+    "https://support.industry.siemens.com/cs/products/6ES7313-5BG04-0AB0/cpu313c-24di-16do-5ai-2ao-128-kb?lc=en-DE&pid=81301&dtp=&mlfb=6ES7313-5BG04-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-313c-2ptp-6bg04-0ab0",
+    "6ES7313-6BG04-0AB0",
+    "SIMATIC S7-300 CPU 313C-2 PtP",
+    "sha256:b5799c7cdc9bd6cd578d532e49034772f1999141961da019b917192bc7ada766",
+    "https://support.industry.siemens.com/cs/products/6ES7313-6BG04-0AB0/cpu313c-2-ptp-16di-16do-128-kb?lc=en-DE&pid=88620&dtp=&mlfb=6ES7313-6BG04-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-313c-2dp-6cg04-0ab0",
+    "6ES7313-6CG04-0AB0",
+    "SIMATIC S7-300 CPU 313C-2 DP",
+    "sha256:70b3f121699a41d6ff48aaf5c2da3fd63c81d6eb194855037ff33a4d2d36c80a",
+    "https://support.industry.siemens.com/cs/products/6ES7313-6CG04-0AB0/cpu313c-2-dp-16di-16do-128-kb?lc=en-DE&pid=308335&dtp=&mlfb=6ES7313-6CG04-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-314c-2ptp-6bh04-0ab0",
+    "6ES7314-6BH04-0AB0",
+    "SIMATIC S7-300 CPU 314C-2 PtP",
+    "sha256:7b3571d1ddfe383f1b9825bd3733a1cd339fda4b9d95c439df8e7b8d3badcba0",
+    "https://support.industry.siemens.com/cs/products/6ES7314-6BH04-0AB0/cpu314c-2ptp-24di-16do-5ai-2ao-192-kb?lc=en-DE&pid=35245&dtp=&mlfb=6ES7314-6BH04-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-314c-2dp-6ch04-0ab0",
+    "6ES7314-6CH04-0AB0",
+    "SIMATIC S7-300 CPU 314C-2 DP",
+    "sha256:892937cbf9ad3abd9fecf42fc03498b8f9cab92ff7d7d96e0ab46882683352dc",
+    "https://support.industry.siemens.com/cs/products/6ES7314-6CH04-0AB0/cpu314c-2dp-24di-16do-5ai-2ao-192-kb?lc=en-DE&pid=44240&dtp=&mlfb=6ES7314-6CH04-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-314c-2pn-dp-6eh04-0ab0",
+    "6ES7314-6EH04-0AB0",
+    "SIMATIC S7-300 CPU 314C-2 PN/DP",
+    "sha256:be3a098feca2628c76189ef726bf5c813d7cd0c9e47b0b73dc5f97682773b802",
+    "https://support.industry.siemens.com/cs/products/6ES7314-6EH04-0AB0/cpu314c-2pn-dp-24di-16do-4ai-2ao-192kb?lc=en-DE&pid=495261&dtp=&mlfb=6ES7314-6EH04-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-315t-3pn-dp-7tj10-0ab0",
+    "6ES7315-7TJ10-0AB0",
+    "SIMATIC S7-300 CPU 315T-3 PN/DP",
+    "sha256:5749086a982cdce1adbb806593b5ed4b46df6ab4a114585b2880e2f7f10271a0",
+    "https://support.industry.siemens.com/cs/products/6ES7315-7TJ10-0AB0/cpu315t-3-pn-dp-384kb?lc=en-DE&pid=486855&dtp=&mlfb=6ES7315-7TJ10-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-317t-3pn-dp-7tk10-0ab0",
+    "6ES7317-7TK10-0AB0",
+    "SIMATIC S7-300 CPU 317T-3 PN/DP",
+    "sha256:e6cfe8523f03766b705b97303bbbc6c1394885d3ddac1b3801c52c5dbd629dea",
+    "https://support.industry.siemens.com/cs/products/6ES7317-7TK10-0AB0/cpu317t-3-pn-dp-1024kb?lc=en-DE&pid=14910&dtp=&mlfb=6ES7317-7TK10-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-s7-300-cpu-317tf-3pn-dp-7ul10-0ab0",
+    "6ES7317-7UL10-0AB0",
+    "SIMATIC S7-300 CPU 317TF-3 PN/DP",
+    "sha256:56ce43294c5dd8c84ed6e6342c570927ebd66d9ed9a83f25612d277dd91da546",
+    "https://support.industry.siemens.com/cs/products/6ES7317-7UL10-0AB0/cpu317tf-3-pn-dp-1-5-mb?lc=en-DE&pid=90544&dtp=&mlfb=6ES7317-7UL10-0AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-siplus-s7-300-cpu-314-1ag14-7ab0",
+    "6AG1314-1AG14-7AB0",
+    "SIPLUS S7-300 CPU 314",
+    "sha256:db66a62a87945ae590232f1610eb7ca527291a0465c89fb6790aadcaea897cc2",
+    "https://support.industry.siemens.com/cs/products/6AG1314-1AG14-7AB0/siplus-s7-300-cpu314?lc=en-DE&pid=66128&dtp=&mlfb=6AG1314-1AG14-7AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-siplus-s7-300-cpu-315-2dp-6ag1315-2ah14-7ab0",
+    "6AG1315-2AH14-7AB0",
+    "SIPLUS S7-300 CPU 315-2 DP",
+    "sha256:84ead45eae5d77a930e3ac97c62cbd12d7631643f2717ea8e7ad632bc6442e81",
+    "https://support.industry.siemens.com/cs/products/6AG1315-2AH14-7AB0/siplus-s7-300-cpu-315-2dp?lc=en-DE&pid=149385&dtp=&mlfb=6AG1315-2AH14-7AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-siplus-s7-300-cpu-315-2pn-dp-6ag1315-2eh14-7ab0",
+    "6AG1315-2EH14-7AB0",
+    "SIPLUS S7-300 CPU 315-2 PN/DP",
+    "sha256:0a7ca333f9248b506d6e81b37f8541d6126bcaa06b3de8ab9a54fb66587c2408",
+    "https://support.industry.siemens.com/cs/products/6AG1315-2EH14-7AB0/siplus-s7-300-cpu315-2pn-dp?lc=en-DE&pid=262186&dtp=&mlfb=6AG1315-2EH14-7AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-siplus-s7-300-cpu-317-2pn-dp-6ag1317-2ek14-7ab0",
+    "6AG1317-2EK14-7AB0",
+    "SIPLUS S7-300 CPU 317-2 PN/DP",
+    "sha256:3a57b615fc2d3448651783ee0d4f69569ace5aa25414ca31bafee6381cb6c494",
+    "https://support.industry.siemens.com/cs/products/6AG1317-2EK14-7AB0/siplus-s7-300-cpu317-2pn-dp?lc=en-DE&pid=121705&dtp=&mlfb=6AG1317-2EK14-7AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-siplus-s7-300-cpu-312c-5bf04-7ab0",
+    "6AG1312-5BF04-7AB0",
+    "SIPLUS S7-300 CPU 312C",
+    "sha256:5b1d4a44a4d343649ac7972d3c7a7037a886f7d0e47862c3687475fa45d9659d",
+    "https://support.industry.siemens.com/cs/products/6AG1312-5BF04-7AB0/siplus-s7-300-cpu312c?lc=en-DE&pid=164097&dtp=&mlfb=6AG1312-5BF04-7AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-siplus-s7-300-cpu-313c-5bg04-7ab0",
+    "6AG1313-5BG04-7AB0",
+    "SIPLUS S7-300 CPU 313C",
+    "sha256:873699b1a7cfc812dec300abf96b77ed4cc48c899a86329b9aa7acdfd0cfdb16",
+    "https://support.industry.siemens.com/cs/products/6AG1313-5BG04-7AB0/siplus-s7-300-cpu313c?lc=en-DE&pid=146058&dtp=&mlfb=6AG1313-5BG04-7AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-siplus-s7-300-cpu-313c-2dp-6cg04-7ab0",
+    "6AG1313-6CG04-7AB0",
+    "SIPLUS S7-300 CPU 313C-2 DP",
+    "sha256:58a1d440491359e2aa09c2dd528504275d1cea64c883039e6674534e0566f547",
+    "https://support.industry.siemens.com/cs/products/6AG1313-6CG04-7AB0/siplus-s7-300-cpu313c-2dp?lc=en-DE&pid=129429&dtp=&mlfb=6AG1313-6CG04-7AB0&mfn=ps"
+  ),
+  createBatch38ApprovedDraft(
+    "siemens-siplus-s7-300-cpu-314c-2ptp-6bh04-7ab0",
+    "6AG1314-6BH04-7AB0",
+    "SIPLUS S7-300 CPU 314C-2 PtP",
+    "sha256:d0ad6823f20ed989bc53c2950f417ae1da28aefce9a47a83670d2fd9aff68ee1",
+    "https://support.industry.siemens.com/cs/products/6AG1314-6BH04-7AB0/siplus-s7-300-cpu314c-2-ptp?lc=en-DE&pid=329557&dtp=&mlfb=6AG1314-6BH04-7AB0&mfn=ps"
+  ),
 ] as const satisfies readonly PersianProductCopyOverlay[];
 
 function createBatch37ApprovedDraft(
@@ -7470,6 +7645,50 @@ function createBatch37ApprovedDraft(
       reviewedContentHash,
       evidenceRef: `Technical approval. ${reviewReference} Master corroborated exact order identity and product type through official Siemens sources. Original draft evidence: ${evidenceLocator}`,
       note: "Exact order identity and product type only.",
+    },
+  } as const satisfies PersianProductCopyOverlay;
+}
+
+function createBatch38ApprovedDraft(
+  productId: PersianProductCopyOverlay["productId"],
+  partNumber: string,
+  modelName: string,
+  reviewedContentHash: string,
+  evidenceUrl: string
+) {
+  const reviewedAt = "2026-12-09T19:51:01Z";
+  const reviewReference =
+    "Master independently recalculated all 25 Batch 38 content hashes and supplied linguistic and technical PASS for each exact hash on base 9b50361ed76e1cfdb0a9cf533d8465209a36f14b and original draft patch SHA-256 b33847b553d0fbbe8d5d79db5b605bdf54006a51a40d96cc3414cfc551529b0b (24,951 bytes). The timestamp records entry of the supplied decision.";
+  const corroboration =
+    "Master corroborated exact order identity and CPU type through official Siemens documents A5E02354744-05, A5E01672599-033, A5E00105505-AK, and A5E35096634A-013. Master could not reopen the original individual Siemens product links.";
+  const paragraph = [
+    { kind: "text", value: "واحد پردازش مرکزی مدل " },
+    { kind: "technical", value: modelName },
+    { kind: "text", value: " با شماره سفارش " },
+    { kind: "technical", value: partNumber },
+    { kind: "text", value: "." },
+  ] as const satisfies ProductCopyParagraph;
+
+  return {
+    productId,
+    shortDescription: paragraph,
+    description: [paragraph],
+    provenance: "ai-assisted",
+    linguisticReview: {
+      decision: "approved",
+      reviewerId: "Master",
+      reviewedAt,
+      reviewedContentHash,
+      evidenceRef: `Linguistic approval. ${reviewReference}`,
+      note: "Exact Persian copy with the model designation and order number preserved.",
+    },
+    technicalReview: {
+      decision: "approved",
+      reviewerId: "Master",
+      reviewedAt,
+      reviewedContentHash,
+      evidenceRef: `Technical approval. ${reviewReference} ${corroboration} Original Siemens product-record binding verified by Codex during readiness: ${evidenceUrl}`,
+      note: "Exact order identity and CPU type only.",
     },
   } as const satisfies PersianProductCopyOverlay;
 }
