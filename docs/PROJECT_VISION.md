@@ -34,7 +34,11 @@ Principles:
 - The eleven unverified S7-300 records continue to omit public lifecycle in both
   languages.
 
-Current implementation checkpoint (2026-12-09) is `df97077010c233118ea46864e9bc219e6d7dfc90`.
+Current implementation checkpoint (2026-12-09) is `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`.
+
+Batch 38 added private copy for 25 S7-300 CPUs at canonical positions 1–14 and 20–30. The catalog has 363/382 private drafts and current dual approvals, with 363 approvals per role, zero pending roles, and 19 missing products at positions 31–49. Activation fails closed at `363/363/19`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
+
+Historical Batch 37 checkpoint (338 drafts, 338 dual approvals, 44 missing).
 
 Batch 37 added three private S7-1200 drafts at canonical positions 371, 375, and 382. The catalog has 338/382 private drafts and current dual approvals, with 338 approvals per role, zero pending roles, and 44 missing drafts. Activation fails closed at `338/338/44`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [PR #131](https://github.com/Siemiran/Siemiran/pull/131) and [Batch 37 bindings and evidence](DATABASE.md#batch-37-bindings-and-evidence).
 
@@ -497,7 +501,7 @@ Historical Batch 16 checkpoint (80/302): [PR #89](https://github.com/Siemiran/Si
 completed one mixed analog input/output and four interface-module entries.
 Its exact MLFB/type-only scope, exclusions and evidence qualifications remain in
 [DATABASE.md](DATABASE.md#2026-11-20---batch-16-private-product-copy-checkpoint-historical-snapshot).
-Batch 36 and earlier counts are historical. Batch 37 is current.
+Batch 37 and earlier counts are historical. Batch 38 is current.
 
 After Persian Product-copy completion, the dedicated local visual and functional
 website inspection with the maintainer remains pending: FA/EN switching,

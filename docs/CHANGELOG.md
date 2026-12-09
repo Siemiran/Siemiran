@@ -3,6 +3,16 @@
 This file records completed repository changes. The newest entry records the
 current implementation baseline; older dated entries are historical snapshots.
 
+## Batch 38 implementation and validation
+
+Batch 38 was squash-merged by `Siemiran` at `2026-12-09T20:01:06Z` (2026-12-09 23:31:06 Asia/Tehran) as `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`. Its sole parent and authorized base was `9b50361ed76e1cfdb0a9cf533d8465209a36f14b`. The reviewed head `790d5328a95527618afdc74645bae08364026745` and squash share tree `345194a54e5355a0a0619d383f3b2a976f0942e4`. Master independently verified the merge and reported PASS. The registry changed by +219/−0 and the verifier by +345/−11, for a two-file total of +564/−11. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133).
+
+On the reviewed head, `npm.cmd run validate:product-copy`, focused ESLint on the registry and verifier, and `git diff --check` passed. The validator checked all 25 exact content hashes and all 50 approval records. Each of the 50 text and segment-kind mutation cases invalidated both role approvals. It also checked the exact missing product set and publication safeguards. A byte comparison confirmed preservation of the 338 prior registry records.
+
+`npm.cmd run build -- --webpack` passed, including TypeScript and 774/774 static pages. Batch 38 used webpack with the isolated Windows dependency junction. This documentation reconciliation reuses the successful local application results through exact tree equality. GitHub reported aggregate pending with zero check runs, commit statuses, and Actions runs on both implementation SHAs.
+
+Batch 38 added private copy for 25 S7-300 CPUs at canonical positions 1–14 and 20–30. The catalog has 363/382 private drafts and current dual approvals, with 363 approvals per role, zero pending roles, and 19 missing products at positions 31–49. Activation fails closed at `363/363/19`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
+
 ## Batch 37 implementation and validation
 
 Batch 37 was squash-merged by `Siemiran` at `2026-12-08T20:31:01Z` (2026-12-09 00:01:01 Asia/Tehran) as `df97077010c233118ea46864e9bc219e6d7dfc90`. Its sole parent and authorized base was `7ed0270165975a19c88bdb3c6a4508c98be110ab`. The reviewed head `14e4a6b125061475d5821df6308d431761933d52` and squash share tree `932950674c421c967c53dc241c390f6af3fa8fa8`. Master independently verified the merge and reported PASS. The registry changed by +60/−0 and the verifier by +126/−9. See [PR #131](https://github.com/Siemiran/Siemiran/pull/131).

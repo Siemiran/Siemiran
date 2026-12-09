@@ -1,6 +1,6 @@
 # Siemiran — Session Handoff
 
-Checkpoint **2026-12-09 (Asia/Tehran)**. Private Batch 37 is merged, and this
+Checkpoint **2026-12-09 (Asia/Tehran)**. Private Batch 38 is merged, and this
 handoff records its implementation baseline. Recheck actual refs on resume.
 
 ## Identity and source of truth
@@ -18,7 +18,9 @@ then merged PR/review evidence, then current repository summaries. Dated older
 snapshots preserve history. Maintainer instructions define authorization; a
 historical next-step statement does not authorize new work.
 
-The Batch 37 implementation baseline is `df97077010c233118ea46864e9bc219e6d7dfc90`. Master independently verified the PR #131 merge and reported PASS. See [Batch 37 implementation and validation](CHANGELOG.md#batch-37-implementation-and-validation).
+The Batch 38 implementation baseline is `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`. Master independently verified the PR #133 merge and reported PASS. See [Batch 38 implementation and validation](CHANGELOG.md#batch-38-implementation-and-validation).
+
+The historical Batch 37 implementation baseline is `df97077010c233118ea46864e9bc219e6d7dfc90`. Master independently verified the PR #131 merge and reported PASS. See [Batch 37 implementation and validation](CHANGELOG.md#batch-37-implementation-and-validation).
 
 The historical Batch 36 implementation baseline is `d3aa3697603d7486721a328b2498a6166f328e31`. See [Batch 36 implementation and validation](CHANGELOG.md#batch-36-implementation-and-validation).
 
@@ -367,6 +369,8 @@ cached remote ref, and on GitHub. Recheck actual refs and worktree on resume.
 
 ## Documentation update map
 
+For Batch 38, the same eight documents record the checkpoint. See [Batch 38 implementation and validation](CHANGELOG.md#batch-38-implementation-and-validation) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
+
 For Batch 37, the same eight documents record the checkpoint. See [Batch 37 implementation and validation](CHANGELOG.md#batch-37-implementation-and-validation) and [Batch 37 bindings and evidence](DATABASE.md#batch-37-bindings-and-evidence).
 
 For Batch 36, see [Batch 36 implementation and validation](CHANGELOG.md#batch-36-implementation-and-validation) and [Batch 36 bindings and evidence](DATABASE.md#batch-36-bindings-and-evidence).
@@ -389,7 +393,7 @@ For Batch 34, see [Batch 34 implementation and validation](CHANGELOG.md#batch-34
 ### Documentation stop conditions
 
 - Before editing, stop if the worktree or index is dirty, overlapping work is
-  present, or the isolated checkout base, live `main`, the approved tree, PR #131, or
+  present, or the isolated checkout base, live `main`, the approved tree, PR #133, or
   the implementation scope differs from this checkpoint.
 - Before committing or pushing, stop if a current fact, binding, stored hash,
   preserved approval, historical anchor, or local link fails the audit. Also
@@ -437,16 +441,20 @@ Follow [AGENTS.md](../AGENTS.md): Feature First, repository access, one canonica
 | Current measure | State |
 | --- | --- |
 | Catalog | 382 Products (186 S7-1200 / 196 S7-300) |
-| Private drafts / current linguistic approvals / current technical approvals | 338/382 each |
-| Current dual approvals / pending roles / missing private entries | 338 / zero / 44 |
-| Activation validation / overlayCount / approvedCount / missingIds.length | Invalid / 338 / 338 / 44 |
+| Private drafts / current linguistic approvals / current technical approvals | 363/382 each |
+| Current dual approvals / pending roles / missing private entries | 363 / zero / 19 (positions 31–49) |
+| Activation validation / overlayCount / approvedCount / missingIds.length | Invalid / 363 / 363 / 19 |
 | Active overlays / activation capability / publication | 0/382 / absent / disabled |
 | All 764 public FA/EN Product copy resolutions | Canonical English/LTR |
 | Public activation gate | 382/382 current dual approvals plus separate launch authorization |
 | Overrides | 10 Products / 20 assignments / 7 unique strings (`10/20/7`) |
-| Batch 37 added overrides / global allowlist | Zero / empty |
+| Batch 38 added overrides / global allowlist | Zero / empty |
 | Canonical lifecycle omissions | Exactly eleven, including IM 178-4 |
 | S7-300 lifecycle provenance | 185 Siemens-official verified / 11 explicitly unverified |
+
+Batch 38 added private copy for 25 S7-300 CPUs at canonical positions 1–14 and 20–30. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
+
+Historical Batch 37 checkpoint (338 drafts, 338 dual approvals, 44 missing).
 
 Batch 37 added private copy for the condition monitoring module, battery board, and data decoupling module at canonical positions 371, 375, and 382. See [PR #131](https://github.com/Siemiran/Siemiran/pull/131) and [Batch 37 bindings and evidence](DATABASE.md#batch-37-bindings-and-evidence).
 
@@ -1099,6 +1107,8 @@ verified download/relation population, and owner-selected catalog expansion. See
 [CHANGELOG.md](CHANGELOG.md) for details and dated history.
 
 ## Validation applicability
+
+Batch 38 reuses the passing local product-copy validator, focused ESLint, and webpack production build from the reviewed implementation tree. See [Batch 38 implementation and validation](CHANGELOG.md#batch-38-implementation-and-validation).
 
 Batch 37 reuses the passing local validator, focused ESLint, and webpack production build from the reviewed implementation tree. The default Turbopack build rejected the isolated Windows dependency junction. See [Batch 37 implementation and validation](CHANGELOG.md#batch-37-implementation-and-validation).
 
@@ -1782,7 +1792,7 @@ counts and evidence; they are not current coverage or new task executions.
 
 - Record branch, exact HEAD, sole parent/base, index/worktree clean or dirty state,
   and live/local `main` refs. The durable implementation baseline is
-  `df97077010c233118ea46864e9bc219e6d7dfc90`. Task-specific workflow status and
+  `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`. Task-specific workflow status and
   commit/PR identities belong in the task report rather than this file.
 - Identify existing task branches, patches, and commits before starting; preserve
   identifiable partial work and finish only missing authorized work. If refs or
