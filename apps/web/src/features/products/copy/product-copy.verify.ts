@@ -3524,15 +3524,22 @@ const disabledPersianListItems = createProductListItemViewModels(
 const activePersianOverlayCount = disabledPersianListItems.filter(
   (item) => item.copy.language === "fa"
 ).length;
+const publicCanonicalEnglishLtr = [englishListItems, disabledPersianListItems].every(
+  (items) =>
+    items.length === 382 &&
+    items.every(
+      ({ product, copy }, index) =>
+        product.id === products[index].id &&
+        copy.language === "en" &&
+        copy.direction === "ltr" &&
+        copy.shortDescription.length > 0 &&
+        serializeProductCopyParagraph(copy.shortDescription) ===
+          products[index].shortDescription
+    )
+);
 assert(
-  englishListItems.length === 382 &&
-    disabledPersianListItems.length === 382 &&
-    activePersianOverlayCount === 0 &&
-    englishListItems.every((item) => item.copy.shortDescription.length > 0) &&
-    disabledPersianListItems.every(
-      (item) => item.copy.language === "en" && item.copy.direction === "ltr"
-    ),
-  "All 382 EN and disabled FA list items must have mandatory resolved copy."
+  publicCanonicalEnglishLtr && activePersianOverlayCount === 0,
+  "All 764 public FA/EN Product copy resolutions must remain canonical English/LTR."
 );
 assert(
   JSON.stringify(products) === canonicalCatalogSnapshot &&
@@ -4732,6 +4739,7 @@ const registeredDraftValidation = validatePersianProductCopyDrafts(
   persianProductCopyDraftRegistry,
   products
 );
+// This private eligibility check runs only in the verifier. Publication remains gated separately.
 const registeredDraftActivation = validatePersianProductCopyForActivation(
   persianProductCopyDraftRegistry,
   products
@@ -15543,6 +15551,294 @@ const batch38Records = expectedBatch38Catalog.map(
   }
 );
 
+const batch39RecordedAt = "2026-12-09T20:50:48Z";
+const batch39ReviewReference =
+  "Master independently recalculated all 19 Batch 39 content hashes and supplied linguistic and technical PASS for each exact hash on base 30c2c411c02f06b6488a6fbf0868492129c2dfbd and original draft patch SHA-256 aa9cc13ddf8669f0c78055e089616ca722acd991c4f959bb6fc50f0ddf193857 (24,059 bytes). The timestamp records entry of the supplied decision.";
+const expectedBatch39Catalog = [
+  [
+    31,
+    "6AG1314-6CH04-7AB0",
+    "siemens-siplus-s7-300-cpu-314c-2dp-6ch04-7ab0",
+    "siplus",
+    "CPU",
+    "SIPLUS S7-300 CPU 314C-2 DP",
+    "sha256:b2bcd9c17fd56c29c978aa99118dc170cb7eda7f1fa545216633f013d861a35e",
+    "https://support.industry.siemens.com/cs/products/6AG1314-6CH04-7AB0/siplus-s7-300-cpu314c-2dp?lc=en-DE&pid=251110&dtp=&mlfb=6AG1314-6CH04-7AB0&mfn=ps",
+  ],
+  [
+    32,
+    "6AG1314-6EH04-7AB0",
+    "siemens-siplus-s7-300-cpu-314c-2pn-dp-6ag1314-6eh04-7ab0",
+    "siplus",
+    "CPU",
+    "SIPLUS S7-300 CPU 314C-2 PN/DP",
+    "sha256:0cb60e24e62db2284d2f30d3b1f6fbbf3ca836cb5b7adb38eb65fa196314c30b",
+    "https://support.industry.siemens.com/cs/products/6AG1314-6EH04-7AB0/siplus-s7-300-cpu314c-2pn-dp?lc=en-DE&pid=85401&dtp=&mlfb=6AG1314-6EH04-7AB0&mfn=ps",
+  ],
+  [
+    33,
+    "6AG1315-6FF04-2AB0",
+    "siemens-siplus-s7-300-cpu-315f-2dp-6ag1315-6ff04-2ab0",
+    "siplus",
+    "CPU",
+    "SIPLUS S7-300 CPU 315F-2 DP",
+    "sha256:569a88a5e05ff77f001c4c26326d75e7354c7e65e52e5d0cc227a897fd359c6b",
+    "https://support.industry.siemens.com/cs/products/6AG1315-6FF04-2AB0/siplus-s7-300-cpu-315f-2dp?lc=en-DE&pid=210801&dtp=&mlfb=6AG1315-6FF04-2AB0&mfn=ps",
+  ],
+  [
+    34,
+    "6AG1315-2FJ14-2AB0",
+    "siemens-siplus-s7-300-cpu-315f-2pn-dp-6ag1315-2fj14-2ab0",
+    "siplus",
+    "CPU",
+    "SIPLUS S7-300 CPU 315F-2 PN/DP",
+    "sha256:356c19512be6c206a6126af4608d99c897c69e988715257292c105fc1cf92271",
+    "https://support.industry.siemens.com/cs/products/6AG1315-2FJ14-2AB0/siplus-s7-300-cpu315f-2pn-dp?lc=en-DE&pid=119167&dtp=&mlfb=6AG1315-2FJ14-2AB0&mfn=ps",
+  ],
+  [
+    35,
+    "6AG1317-6FF04-2AB0",
+    "siemens-siplus-s7-300-cpu-317f-2dp-6ag1317-6ff04-2ab0",
+    "siplus",
+    "CPU",
+    "SIPLUS S7-300 CPU 317F-2 DP",
+    "sha256:125c37132e64c988f058d3a977203b85aa3e7768cdcf0232b23ae04afbef240a",
+    "https://support.industry.siemens.com/cs/products/6AG1317-6FF04-2AB0/siplus-s7-300-cpu317f-2dp?lc=en-DE&pid=312405&dtp=&mlfb=6AG1317-6FF04-2AB0&mfn=ps",
+  ],
+  [
+    36,
+    "6AG1317-2FK14-2AB0",
+    "siemens-siplus-s7-300-cpu-317f-2pn-dp-6ag1317-2fk14-2ab0",
+    "siplus",
+    "CPU",
+    "SIPLUS S7-300 CPU 317F-2 PN/DP",
+    "sha256:ca79ce00e02419fe664cb1acff366fc010c824b840d1f1661a4ac0da19a24db1",
+    "https://support.industry.siemens.com/cs/products/6AG1317-2FK14-2AB0/siplus-s7-300-cpu317f-2pn-dp?lc=en-DE&pid=339630&dtp=&mlfb=6AG1317-2FK14-2AB0&mfn=ps",
+  ],
+  [
+    37,
+    "6ES7307-1BA01-0AA0",
+    "siemens-s7-300-ps307-1ba01-0aa0",
+    "ps-307",
+    "Power Supply",
+    "SIMATIC S7-300 Regulated power supply PS307",
+    "sha256:4cf5bc9301af542d3b5cdf2611999e53302428f89e9a7fc1771803f100106bb7",
+    "https://apim.industry.siemens.cloud/ted/datasheet?caller=SIOS&format=html&language=en&mlfbs=6ES7307-1BA01-0AA0",
+  ],
+  [
+    38,
+    "6ES7305-1BA80-0AA0",
+    "siemens-s7-300-ps305-1ba80-0aa0",
+    "ps-305",
+    "Power Supply",
+    "SIMATIC S7-300 Regulated power supply PS305",
+    "sha256:0ae33388335a5a1f2f85a4bff7a8aa7475ae14dd25beffb9c078fee3e3609909",
+    "https://apim.industry.siemens.cloud/ted/datasheet?caller=SIOS&format=html&language=en&mlfbs=6ES7305-1BA80-0AA0",
+  ],
+  [
+    39,
+    "6ES7307-1EA01-0AA0",
+    "siemens-s7-300-ps307-1ea01-0aa0",
+    "ps-307",
+    "Power Supply",
+    "SIMATIC S7-300 Regulated power supply PS307",
+    "sha256:59a39a2ce8999c2a3496163e2b890048622c9f37a2836fde65268112e9bbaf76",
+    "https://apim.industry.siemens.cloud/ted/datasheet?caller=SIOS&format=html&language=en&mlfbs=6ES7307-1EA01-0AA0",
+  ],
+  [
+    40,
+    "6ES7307-1EA80-0AA0",
+    "siemens-s7-300-ps307-outdoor-1ea80-0aa0",
+    "ps-307-outdoor",
+    "Power Supply",
+    "SIMATIC S7-300 Outdoor Regulated power supply PS307",
+    "sha256:f1f2237c4ea6dc1898a325d5521dbac9ad10700bfe57a40e2500c2aad8e3b1a4",
+    "https://apim.industry.siemens.cloud/ted/datasheet?caller=SIOS&format=html&language=en&mlfbs=6ES7307-1EA80-0AA0",
+  ],
+  [
+    41,
+    "6ES7307-1KA02-0AA0",
+    "siemens-s7-300-ps307-1ka02-0aa0",
+    "ps-307",
+    "Power Supply",
+    "SIMATIC S7-300 Regulated power supply PS307",
+    "sha256:61b1cffacab1b509fdded4326403162fc90f4837b2b4c829a3745f090e7ee6e8",
+    "https://apim.industry.siemens.cloud/ted/datasheet?caller=SIOS&format=html&language=en&mlfbs=6ES7307-1KA02-0AA0",
+  ],
+  [
+    42,
+    "6ES7307-1BA00-0AA0",
+    "siemens-s7-300-ps307-1ba00-0aa0",
+    "ps-307",
+    "Power Supply",
+    "SIMATIC S7-300 Regulated power supply PS307",
+    "sha256:36786a2f400951bd3af8f7398ba89e79dda2f3606e0f4919d623fb04023fcc74",
+    "https://mall.industry.siemens.com/mall/en/oeii/Catalog/Product?SiepCountryCode=OE&mlfb=6ES7307-1BA00-0AA0\nRetained Siemens Order Entry II capture from the successful HTTP 200 response. The excerpt starts partway through the article number. \"307-1BA00-0AA0 Product Description SIMATIC S7-300 Regulated power supply PS307\"\nSubsequent requests to this product link returned HTTP 403.\nMaster corroborated the exact order identity and product type through Siemens A5E03007212-AB, page 1. PDF visual retrieval was unsuccessful.",
+  ],
+  [
+    43,
+    "6ES7307-1EA00-0AA0",
+    "siemens-s7-300-ps307-1ea00-0aa0",
+    "ps-307",
+    "Power Supply",
+    "SIMATIC S7-300 Regulated power supply PS307",
+    "sha256:bf8195d32eb1c612af67e0356ea22de0edf14166a481e7a24d99ed38160db452",
+    "https://mall.industry.siemens.com/mall/en/oeii/Catalog/Product?SiepCountryCode=OE&mlfb=6ES7307-1EA00-0AA0\nRetained Siemens Order Entry II capture from the successful HTTP 200 response. The excerpt starts partway through the article number. \"307-1EA00-0AA0 Product Description SIMATIC S7-300 Regulated power supply PS307\"\nSubsequent requests to this product link returned HTTP 403.\nMaster corroborated the exact order identity and product type through Siemens A5E03007212-AB, page 1. PDF visual retrieval was unsuccessful.",
+  ],
+  [
+    44,
+    "6ES7307-1KA00-0AA0",
+    "siemens-s7-300-ps307-1ka00-0aa0",
+    "ps-307",
+    "Power Supply",
+    "SIMATIC S7-300 Regulated power supply PS307",
+    "sha256:0e8f8909a80c770a21334bd8c96a3d5be0b51fc4df445d1e85cafae3083669a1",
+    "https://mall.industry.siemens.com/mall/en/oeii/Catalog/Product?SiepCountryCode=OE&mlfb=6ES7307-1KA00-0AA0\nRetained Siemens Order Entry II capture from the successful HTTP 200 response. The excerpt starts partway through the article number. \"307-1KA00-0AA0 Product Description SIMATIC S7-300 Regulated power supply PS307\"\nSubsequent requests to this product link returned HTTP 403.\nMaster corroborated the exact order identity and product type through Siemens C79000-G8076-C700_04, table 7-1. PDF visual retrieval was unsuccessful.",
+  ],
+  [
+    45,
+    "6ES7307-1KA01-0AA0",
+    "siemens-s7-300-ps307-1ka01-0aa0",
+    "ps-307",
+    "Power Supply",
+    "SIMATIC S7-300 Regulated power supply PS307",
+    "sha256:78b262f2700ff3e5cfc0defcb3fa7b08d7ad6627620c205bd74a94c2607271ce",
+    "https://mall.industry.siemens.com/mall/en/oeii/Catalog/Product?SiepCountryCode=OE&mlfb=6ES7307-1KA01-0AA0\nRetained Siemens Order Entry II capture from the successful HTTP 200 response. The excerpt starts partway through the article number. \"307-1KA01-0AA0 Product Description SIMATIC S7-300 Regulated power supply PS307\"\nSubsequent requests to this product link returned HTTP 403.\nMaster corroborated the exact order identity and product type through Siemens A5E03007212-AB, page 1. PDF visual retrieval was unsuccessful.",
+  ],
+  [
+    46,
+    "6AG1305-1BA80-2AA0",
+    "siemens-s7-300-siplus-ps305-1ba80-2aa0",
+    "ps-305",
+    "Power Supply",
+    "SIPLUS S7-300 Power supply PS305",
+    "sha256:70fc7dab82b948f553b9e76d8ebfca1cc860e486d467105b733ceeccbf60a426",
+    "https://support.industry.siemens.com/cs/products/6AG1305-1BA80-2AA0/siplus-s7-300-ps-305-2-a-(en50155)?lc=en-DE&pid=156039&dtp=&mlfb=6AG1305-1BA80-2AA0&mfn=ps",
+  ],
+  [
+    47,
+    "6AG1307-1EA01-7AA0",
+    "siemens-s7-300-siplus-ps307-1ea01-7aa0",
+    "ps-307",
+    "Power Supply",
+    "SIPLUS S7-300 Power supply PS307",
+    "sha256:4be337dda7043638db17025c0034367ba3e4f822fe4f00307f793a2cd9cf3d36",
+    "https://support.industry.siemens.com/cs/products/6AG1307-1EA01-7AA0/siplus-ps307-ac-120-230v-dc-24-v-5-a?lc=en-DE&pid=44371&dtp=&mlfb=6AG1307-1EA01-7AA0&mfn=ps",
+  ],
+  [
+    48,
+    "6AG1307-1EA80-2AA0",
+    "siemens-s7-300-siplus-ps307-outdoor-1ea80-2aa0",
+    "ps-307-outdoor",
+    "Power Supply",
+    "SIPLUS S7-300 Outdoor Power supply PS307",
+    "sha256:7e4d069f9df6e683affc79dc9b40eb027cc02e2e43f20fdf63e87371ce29b296",
+    "https://mall.industry.siemens.com/mall/en/oeii/Catalog/Product?SiepCountryCode=OE&mlfb=6AG1307-1EA80-2AA0\nMaster corroborated exact MLFB 6AG1307-1EA80-2AA0 and the Outdoor designation in indexed Siemens source text. Siemens A5E32938166A-001_RCM, PDF page 8, lists SIPLUS S7-300 PS 307 5 A outdoor.\nhttps://cache.industry.siemens.com/dl/files/493/81321493/att_865773/v1/A5E32938166A-001_RCM.pdf#page=8\nSiemens Catalog KT 10.1 (2014), printed page 14/3, PDF page 169, lists SIPLUS S7-300 PS 307 5 A Outdoor.\nhttps://www.pccweb.com/wp-content/uploads/2015/08/C_SC_2_KT10_1_2014.pdf#page=169\nDirect PDF access and visual verification were unsuccessful.",
+  ],
+  [
+    49,
+    "6AG1307-1KA02-7AA0",
+    "siemens-s7-300-siplus-ps307-1ka02-7aa0",
+    "ps-307",
+    "Power Supply",
+    "SIPLUS S7-300 Power supply PS307 10 A",
+    "sha256:06d9734f7c3a6c3d2dff4adc8f3bc092a160ff39f2d0fc22c8818d2096e7b11e",
+    "https://support.industry.siemens.com/cs/products/6AG1307-1KA02-7AA0/siplus_ps307_10a?lc=en-DE&pid=170138&dtp=&mlfb=6AG1307-1KA02-7AA0&mfn=ps",
+  ],
+] as const;
+
+const batch39DraftEnd = batch38DraftEnd + expectedBatch39Catalog.length;
+const batch39Drafts = persianProductCopyDraftRegistry.slice(
+  batch38DraftEnd,
+  batch39DraftEnd
+);
+const batch39Records = expectedBatch39Catalog.map(
+  (
+    [position, partNumber, productId, variantId, productTypeId, modelName, expectedHash, evidence],
+    index
+  ) => {
+    const product = products[position - 1];
+    const entry = batch39Drafts[index];
+    const typeLabel =
+      productTypeId === "CPU" ? "واحد پردازش مرکزی" : "ماژول منبع تغذیه";
+    const paragraph = [
+      { kind: "text", value: `${typeLabel} مدل ` },
+      { kind: "technical", value: modelName },
+      { kind: "text", value: " با شماره سفارش " },
+      { kind: "technical", value: partNumber },
+      { kind: "text", value: "." },
+    ];
+    assert(
+      position === 31 + index &&
+        product?.id === productId &&
+        product.partNumber === partNumber &&
+        product.manufacturerPartNumber === partNumber &&
+        product.title === modelName &&
+        product.familyId === "S7-300" &&
+        product.seriesId === "S7-300" &&
+        product.productTypeId === productTypeId &&
+        product.variantId === variantId &&
+        entry?.productId === productId &&
+        entry.provenance === "ai-assisted" &&
+        JSON.stringify(entry.shortDescription) === JSON.stringify(paragraph) &&
+        JSON.stringify(entry.description) === JSON.stringify([paragraph]),
+      `Batch 39 must bind exact type-only copy to position ${position}: ${partNumber}.`
+    );
+
+    const contentHash = createProductCopyContentHash(entry);
+    const { linguisticReview, technicalReview } = entry;
+    assert(
+      contentHash === expectedHash &&
+        linguisticReview.decision === "approved" &&
+        technicalReview.decision === "approved" &&
+        [linguisticReview, technicalReview].every(
+          (review) =>
+            review.reviewerId === "Master" &&
+            review.reviewedAt === batch39RecordedAt &&
+            review.reviewedContentHash === expectedHash
+        ) &&
+        linguisticReview.evidenceRef ===
+          `Linguistic approval. ${batch39ReviewReference}` &&
+        linguisticReview.note ===
+          "Exact Persian copy with the model designation and order number preserved." &&
+        technicalReview.evidenceRef ===
+          `Technical approval. ${batch39ReviewReference}\nOriginal draft evidence.\n${evidence}` &&
+        technicalReview.note === "Exact order identity and product type only.",
+      `Batch 39 must retain the exact hash, evidence, and two Master approvals: ${partNumber}.`
+    );
+
+    for (const locale of ["fa", "en"] as const) {
+      const resolved = resolveProductCopy(product, locale);
+      const publicCopy = createPublicProductCardCopyDTO(resolved);
+      assert(
+        resolved.source === "canonical-en" &&
+          serializeProductCopyParagraph(resolved.shortDescription) ===
+            product.shortDescription &&
+          resolved.description.map(serializeProductCopyParagraph).join("\n") ===
+            (product.description ?? "") &&
+          publicCopy.language === "en" &&
+          publicCopy.direction === "ltr",
+        `Batch 39 public ${locale} copy must remain canonical English/LTR: ${partNumber}.`
+      );
+    }
+
+    return {
+      position,
+      partNumber,
+      productId,
+      variantId,
+      productTypeId,
+      modelName,
+      shortDescription: entry.shortDescription,
+      description: entry.description,
+      contentHash,
+      evidence,
+      linguisticReview: entry.linguisticReview.decision,
+      technicalReview: entry.technicalReview.decision,
+    };
+  }
+);
+
 const registeredCompletedBatchDrafts = persianProductCopyDraftRegistry.filter(
   (entry) => expectedCompletedBatchProductIdSet.has(entry.productId)
 );
@@ -15585,7 +15881,8 @@ assert(
     batch36DraftEnd === 335 &&
     batch37DraftEnd === 338 &&
     batch38DraftEnd === 363 &&
-    persianProductCopyDraftRegistry.length === batch38DraftEnd &&
+    batch39DraftEnd === 382 &&
+    persianProductCopyDraftRegistry.length === batch39DraftEnd &&
     registeredBatch01Drafts.length === 5 &&
     JSON.stringify(registeredBatch01DraftBindings) ===
       JSON.stringify(expectedBatch01DraftProducts),
@@ -15740,22 +16037,22 @@ assert(
   "The existing thirty drafts must retain exact current dual approvals with no pending reviews."
 );
 assert(
-  registeredLinguisticApprovals === 363 &&
-    registeredTechnicalApprovals === 363 &&
-    registeredCurrentDualApprovals === 363 &&
+  registeredLinguisticApprovals === 382 &&
+    registeredTechnicalApprovals === 382 &&
+    registeredCurrentDualApprovals === 382 &&
     registeredLinguisticPending === 0 &&
     registeredTechnicalPending === 0,
-  "The registry must contain 363 current dual approvals and zero pending reviews."
+  "The registry must contain 382 current dual approvals and zero pending reviews."
 );
 assert(
-  !registeredDraftActivation.valid &&
-    registeredDraftActivation.overlayCount === batch38DraftEnd &&
+  registeredDraftActivation.valid &&
+    registeredDraftActivation.overlayCount === batch39DraftEnd &&
     registeredDraftActivation.canonicalCount === 382 &&
-    registeredDraftActivation.approvedCount === 363 &&
-    JSON.stringify(registeredDraftActivation.missingIds) ===
-      JSON.stringify(products.slice(30, 49).map((product) => product.id)) &&
-    !("capability" in registeredDraftActivation),
-  "Combined activation must fail closed with 363/382 drafts, 363 dual approvals, and the 19 missing Products at positions 31–49."
+    registeredDraftActivation.approvedCount === 382 &&
+    registeredDraftActivation.missingIds.length === 0 &&
+    registeredDraftActivation.extraIds.length === 0 &&
+    registeredDraftActivation.issues.length === 0,
+  "Private validation must confirm 382/382 drafts with current dual approvals and exact canonical coverage."
 );
 assert(
   PERSIAN_PRODUCT_COPY_PUBLICATION_STATE === "disabled",
@@ -16142,6 +16439,12 @@ console.log(
           drafts: batch33Records,
           mutationStaleness: verifyTextAndKindApprovalMutations(batch33Drafts, "Batch 33"),
         },
+        batch39: {
+          drafts: batch39Records,
+          approvedRoleRecords: batch39Drafts.length * 2,
+          mutationStaleness: verifyTextAndKindApprovalMutations(batch39Drafts, "Batch 39"),
+          publicCanonicalEnglishLtr: true,
+        },
         batch38: {
           drafts: batch38Records,
           approvedRoleRecords: batch38Drafts.length * 2,
@@ -16204,12 +16507,15 @@ console.log(
         linguisticApprovals: registeredLinguisticApprovals,
         technicalApprovals: registeredTechnicalApprovals,
         currentDualApprovals: registeredCurrentDualApprovals,
+        activationValidationScope: "verifier-only",
         activationValid: registeredDraftActivation.valid,
         activationCoverage: `${registeredDraftActivation.overlayCount}/${registeredDraftActivation.canonicalCount}`,
         activationApproved: registeredDraftActivation.approvedCount,
         activationMissing: registeredDraftActivation.missingIds.length,
         activationCapability:
           "capability" in registeredDraftActivation ? "present" : "absent",
+        publicCanonicalEnglishLtrResolutions:
+          englishListItems.length + disabledPersianListItems.length,
         activeOverlayCoverage: `${activePersianOverlayCount}/${disabledPersianListItems.length}`,
       },
       technicalTokenOverrides: {
