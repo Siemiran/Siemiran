@@ -1,7 +1,19 @@
 # Siemiran — Product Database
 
 Repository source of truth: `main` at
-`d3aa3697603d7486721a328b2498a6166f328e31` (2026-12-06).
+`df97077010c233118ea46864e9bc219e6d7dfc90` (2026-12-09).
+
+## Batch 37 bindings and evidence
+
+The registry and verifier bind separate linguistic and technical approvals by `Master` to each stored SHA-256 below. The base was `7ed0270165975a19c88bdb3c6a4508c98be110ab` and the recovered draft patch SHA-256 was `ffd7b2336b5dc5472623920050913053b4fa0c7bd3cee261111d8f472fb82cea`. The registry timestamp `2026-12-08T20:16:47Z` records entry of the supplied decision. See the [registry](../apps/web/src/features/products/copy/product-copy.registry.ts) and [verifier](../apps/web/src/features/products/copy/product-copy.verify.ts).
+
+Master corroborated exact order identity and product type through official Siemens sources. Technical approval covers only those two attributes. The registry retains the original draft evidence locators below. Each short description and single-paragraph long description uses the same exact MLFB as a technical segment, then a Persian comma, a space, and the approved Persian type label as a text segment.
+
+| Position | Exact MLFB | Canonical product ID | Variant ID | Canonical type | Persian label | Stored SHA-256 for both roles | Original draft evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 371 | `6AT8007-1AA10-0AA0` | `siemens-siplus-cms1200-sm1281-1aa10-0aa0` | `condition-monitoring` | Special Module | ماژول پایش وضعیت | `sha256:e5d847314034d4c84b567baa5fbe7811398840d7c7f5e2140bd83bf4091ed710` | Parsed official PDF. [Siemens D 99, July 2025 German edition, printed p. 9/22, PDF p. 138, Auswahl- und Bestelldaten first data row, exact SM 1281 Condition Monitoring module](https://cache.industry.siemens.com/dl/files/345/109963345/att_1337888/v1/motion-control-drives-D99-complete-German-2025-07.pdf#page=138) |
+| 375 | `6ES7297-0AX30-0XA0` | `siemens-s7-1200-bb1297-0ax30-0xa0` | `battery-board` | Special Module | برد باتری | `sha256:2b79d7f14c5671be63a11ed259999176aa850848bac931c8d0d55aa2ae6c4871` | Direct official HTML. [Siemens S7-1200 V20 Ordering Information, Table 2 Signal boards (SB) and battery boards (BBs), Battery row, reader line 1133](https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/signal-modules-sms-signal-boards-sbs-and-battery-boards-bbs) |
+| 382 | `3RK7271-1AA30-0AA0` | `siemens-s7-1200-dcm1271-1aa30-0aa0` | `dcm1271` | Data Decoupling Module | ماژول جداسازی داده | `sha256:bb1b74d8846eabdd5947e99efb26908cea68d4fa5e2f81fed0031344c76e5cad` | Parsed official PDF. [Siemens ST 70 2023, printed p. 3/138, PDF p. 208, Ordering data first data row, reader line 13519](https://cache.industry.siemens.com/dl/files/167/109744167/att_1145924/v1/simatic-st70-complete-english-2023.pdf#page=208) |
 
 ## Batch 36 bindings and evidence
 
