@@ -1,9 +1,13 @@
 # Siemiran — Project Progress
 
 Repository implementation source of truth: merged `main` baseline
-`df97077010c233118ea46864e9bc219e6d7dfc90`
+`c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`
 
 Last synchronized: 2026-12-09 (documentation reconciliation)
+
+## Batch 38 reconciliation
+
+Batch 38 added private copy for 25 S7-300 CPUs at canonical positions 1–14 and 20–30. The catalog has 363/382 private drafts and current dual approvals, with 363 approvals per role, zero pending roles, and 19 missing products at positions 31–49. Activation fails closed at `363/363/19`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
 
 ## Batch 37 reconciliation
 
@@ -1225,9 +1229,9 @@ the inventory before this approved deletion, not a valid current record.
   values and Product-description presentation
 
 The Product-copy infrastructure is implemented and all intended consumers now
-use its resolver/presentation boundary. The private registry contains 338/382
-drafts and 338/382 current approvals per role, with 338 current dual approvals,
-zero pending roles, and 44 products without drafts.
+use its resolver/presentation boundary. The private registry contains 363/382
+drafts and 363/382 current approvals per role, with 363 current dual approvals,
+zero pending roles, and 19 products without drafts at positions 31–49.
 Active overlays remain 0/382, no activation capability exists, and publication
 remains disabled. Further controlled private drafting, the exact 382/382
 activation gate, English indexing activation, reciprocal hreflang, and
@@ -1245,8 +1249,8 @@ localized sitemap coverage remain future gates.
   approvals
 - Exact 382/382 atomic activation gate and exact-eleven lifecycle-omission
   invariant
-- Private 338/382 registry with 338 current dual approvals, zero pending roles,
-  and 44 products without drafts. Active coverage remains 0/382,
+- Private 363/382 registry with 363 current dual approvals, zero pending roles,
+  and 19 products without drafts at positions 31–49. Active coverage remains 0/382,
   publication remains disabled, and its resolver/presentation boundary is
   connected to all intended consumers
 
@@ -1591,6 +1595,8 @@ after Task Y merge.
 - Delivery or persistence workflow: PARTIAL / NOT ESTABLISHED
 
 ## Quality Progress
+
+Batch 38 reuses the passing local product-copy validator, focused ESLint, and webpack production build from the reviewed implementation tree. See [Batch 38 implementation and validation](CHANGELOG.md#batch-38-implementation-and-validation).
 
 Batch 37 reuses the passing local validator, focused ESLint, and webpack production build from the reviewed implementation tree. The default Turbopack build rejected the isolated Windows dependency junction. See [Batch 37 implementation and validation](CHANGELOG.md#batch-37-implementation-and-validation).
 
@@ -2088,12 +2094,12 @@ verified, while 11 records are explicitly `unverified` and expose no public
 lifecycle value. Product integration is not pending.
 
 The Product-copy resolver/presentation boundary is verified and connected to
-all intended consumers. Batches 01–37 are complete privately, with 338/382
-drafts, 338 current approvals per role, 338 dual approvals, zero pending
-roles, and 44 products without drafts. Technical-token overrides remain
+all intended consumers. Batches 01–38 are complete privately, with 363/382
+drafts, 363 current approvals per role, 363 dual approvals, zero pending
+roles, and 19 products without drafts at positions 31–49. Technical-token overrides remain
 10 Products, 20 assignments, and 7 unique strings, with an empty global
-allowlist. Batches 03–37 added none. Activation remains invalid at
-`338/338/44`, with capability absent, active overlays at 0/382, and
+allowlist. Batches 03–38 added none. Activation remains invalid at
+`363/363/19`, with capability absent, active overlays at 0/382, and
 publication disabled. All 764 public FA/EN Product copy resolutions remain
 canonical English/LTR while Persian UI localization remains active. Further selection and scope require separate authorization.
 Admin Panel and Automation remain gated. The complete 382/382 gate and separately authorized

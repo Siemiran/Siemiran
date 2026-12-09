@@ -1,5 +1,9 @@
 # Siemiran — Project State
 
+## Batch 38 reconciliation
+
+Batch 38 added private copy for 25 S7-300 CPUs at canonical positions 1–14 and 20–30. The catalog has 363/382 private drafts and current dual approvals, with 363 approvals per role, zero pending roles, and 19 missing products at positions 31–49. Activation fails closed at `363/363/19`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
+
 ## Batch 37 reconciliation
 
 Batch 37 added three private S7-1200 drafts at canonical positions 371, 375, and 382. The catalog has 338/382 private drafts and current dual approvals, with 338 approvals per role, zero pending roles, and 44 missing drafts. Activation fails closed at `338/338/44`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [PR #131](https://github.com/Siemiran/Siemiran/pull/131) and [Batch 37 bindings and evidence](DATABASE.md#batch-37-bindings-and-evidence).
@@ -1264,7 +1268,7 @@ the inventory before this approved deletion, not a valid current record.
 - Status: Active Development
 - Documentation checkpoint: 2026-12-09. Workflow status is reported separately.
 - Implementation base: `main` at
-  `df97077010c233118ea46864e9bc219e6d7dfc90`
+  `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`
 - No semantic release version is asserted by this document.
 
 ## Current Stack
@@ -1296,7 +1300,7 @@ the inventory before this approved deletion, not a valid current record.
 | --- | --- | --- |
 | Product listing and dynamic detail pages | IMPLEMENTED | Repository-backed listing, static product paths, and not-found handling |
 | Localization foundation | IMPLEMENTED | Persian-first FA/EN routing, matching UI catalogs, one-click equivalent-page switching, locale direction, and temporarily noindexed English routes |
-| Product-copy consumer integration | IMPLEMENTED | All intended consumers use the central resolver/public DTO boundary. Private drafts and both approval roles are 338/382, with 338 current dual approvals, zero pending roles, and 44 products without drafts. Active overlays remain 0/382, activation capability is absent, and publication is disabled. |
+| Product-copy consumer integration | IMPLEMENTED | All intended consumers use the central resolver/public DTO boundary. Private drafts and both approval roles are 363/382, with 363 current dual approvals, zero pending roles, and 19 products without drafts at positions 31–49. Active overlays remain 0/382, activation capability is absent, and publication is disabled. |
 | Search, URL parameters, filters, sorting, pagination | IMPLEMENTED | Category, family, series, and product-type filters; 12-item pagination |
 | Gallery and specifications | IMPLEMENTED | Product gallery/image UI and technical specification rendering |
 | SEO and structured data | IMPLEMENTED | Metadata, canonical/Open Graph/Twitter fields, Product JSON-LD, breadcrumbs, and Breadcrumb JSON-LD |
@@ -1543,6 +1547,8 @@ each milestone was recorded; they are not the current connection state.
   and the Product collection total is 308.
 
 ## Validation at the Documentation Checkpoint
+
+Batch 38 reuses the passing local product-copy validator, focused ESLint, and webpack production build from the reviewed implementation tree. See [Batch 38 implementation and validation](CHANGELOG.md#batch-38-implementation-and-validation).
 
 Batch 37 reuses the passing local validator, focused ESLint, and webpack production build from the reviewed implementation tree. The default Turbopack build rejected the isolated Windows dependency junction. See [Batch 37 implementation and validation](CHANGELOG.md#batch-37-implementation-and-validation).
 

@@ -1,6 +1,6 @@
 # Siemiran — Roadmap
 
-Baseline: `main` at `df97077010c233118ea46864e9bc219e6d7dfc90` (2026-12-09)
+Baseline: `main` at `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3` (2026-12-09)
 
 This roadmap distinguishes the completed repository baseline from future
 priorities. Ordering expresses current priority, not a finalized implementation
@@ -263,14 +263,16 @@ design or semantic release schedule.
 - [PR #129](https://github.com/Siemiran/Siemiran/pull/129) completed private Batch 36 at positions 372–374 and 376–381. See [Batch 36 bindings and evidence](DATABASE.md#batch-36-bindings-and-evidence).
 - Batch 36 reached the historical private checkpoint `335/335/47`.
 - Private Batch 37 covered positions 371, 375, and 382. See [PR #131](https://github.com/Siemiran/Siemiran/pull/131) and [Batch 37 bindings and evidence](DATABASE.md#batch-37-bindings-and-evidence).
-- Batches 01–37 are complete privately. The catalog contains 382 Products.
-  There are 338 private drafts, 338 current approvals per role, 338 current
-  dual approvals, zero pending roles, and 44 products without drafts.
+- Batch 37 reached the historical private checkpoint `338/338/44`.
+- Private Batch 38 covered S7-300 CPU positions 1–14 and 20–30. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
+- Batches 01–38 are complete privately. The catalog contains 382 Products.
+  There are 363 private drafts, 363 current approvals per role, 363 current
+  dual approvals, zero pending roles, and 19 products without drafts at positions 31–49.
 - Overrides remain 10 Products / 20 assignments / 7 unique strings (`10/20/7`)
-  with an empty global allowlist. Batches 03–37 added zero overrides. Eleven
+  with an empty global allowlist. Batches 03–38 added zero overrides. Eleven
   lifecycle omissions and the separate S7-300 provenance classification of
   185/11 remain in effect.
-- Activation remains invalid at `338/338/44` (drafts, dual approvals, missing
+- Activation remains invalid at `363/363/19` (drafts, dual approvals, missing
   drafts), with capability absent. Active overlays are 0/382 and publication
   is disabled. All 764 public FA/EN resolutions remain canonical English/LTR.
   Complete 382/382 current dual approvals and separate launch authorization
@@ -305,7 +307,7 @@ and resume checks.
 
 Throughout drafting and review, canonical technical tokens remain untranslated:
 MLFBs, Product IDs, slugs, part numbers, official model/family names, protocols,
-standards, values, units, and URLs. Batches 01–37 are complete privately.
+standards, values, units, and URLs. Batches 01–38 are complete privately.
 Dated earlier checkpoints retain their historical counts. Future drafting
 requires separately authorized product selection, readiness, and
 independent scope/token review.
@@ -363,8 +365,8 @@ nor publication.
 - Keep CMS, API, database, and cache evaluation as future architecture
   decisions.
 
-Persian Product-copy drafting and review are complete privately for 338/382
-Products, with 44 remaining. The 382/382 current dual-approval gate,
+Persian Product-copy drafting and review are complete privately for 363/382
+Products, with 19 remaining at canonical positions 31–49. The 382/382 current dual-approval gate,
 separate activation authorization, atomic publication, maintainer website inspection,
 bilingual SEO activation, inquiry delivery, CI/CD, download population, and
 another Siemens-series expansion are not complete. Consumer integration and

@@ -1,6 +1,6 @@
 # Siemiran — Current Architecture
 
-Implementation base: `main` at `df97077010c233118ea46864e9bc219e6d7dfc90` (2026-12-09)
+Implementation base: `main` at `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3` (2026-12-09)
 
 Current checkpoint and resume workflow: [SESSION_HANDOFF.md](SESSION_HANDOFF.md).
 
@@ -281,6 +281,10 @@ for merge identity, and [SESSION_HANDOFF.md](SESSION_HANDOFF.md) for resume fact
 
 Batch 17's 85/297 checkpoint is historical; its records and evidence limits
 remain in the linked historical record.
+
+Batch 38 added private copy for 25 S7-300 CPUs at canonical positions 1–14 and 20–30. The catalog has 363/382 private drafts and current dual approvals, with 363 approvals per role, zero pending roles, and 19 missing products at positions 31–49. Activation fails closed at `363/363/19`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
+
+Historical Batch 37 checkpoint (338 drafts, 338 dual approvals, 44 missing).
 
 Batch 37 added three private S7-1200 drafts at canonical positions 371, 375, and 382. The catalog has 338/382 private drafts and current dual approvals, with 338 approvals per role, zero pending roles, and 44 missing drafts. Activation fails closed at `338/338/44`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [PR #131](https://github.com/Siemiran/Siemiran/pull/131) and [Batch 37 bindings and evidence](DATABASE.md#batch-37-bindings-and-evidence).
 
