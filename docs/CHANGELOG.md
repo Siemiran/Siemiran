@@ -3,6 +3,16 @@
 This file records completed repository changes. The newest entry records the
 current implementation baseline; older dated entries are historical snapshots.
 
+## Batch 37 implementation and validation
+
+Batch 37 was squash-merged by `Siemiran` at `2026-12-08T20:31:01Z` (2026-12-09 00:01:01 Asia/Tehran) as `df97077010c233118ea46864e9bc219e6d7dfc90`. Its sole parent and authorized base was `7ed0270165975a19c88bdb3c6a4508c98be110ab`. The reviewed head `14e4a6b125061475d5821df6308d431761933d52` and squash share tree `932950674c421c967c53dc241c390f6af3fa8fa8`. Master independently verified the merge and reported PASS. The registry changed by +60/−0 and the verifier by +126/−9. See [PR #131](https://github.com/Siemiran/Siemiran/pull/131).
+
+On the reviewed head, `npm.cmd run validate:product-copy`, focused ESLint on the registry and verifier, and `git diff --cached --check` passed. The validator checked the three exact hashes and all six approval records. Six text and segment-kind mutation cases each invalidated both role approvals. It also checked public copy and publication safeguards.
+
+`npm.cmd run build -- --webpack` passed, including TypeScript and 774/774 static pages. The default Turbopack build rejected the isolated Windows dependency junction. This documentation reconciliation reuses the successful application checks through exact tree equality. GitHub reported aggregate pending with zero check runs, commit statuses, and Actions runs on both implementation SHAs.
+
+Batch 37 added three private S7-1200 drafts at canonical positions 371, 375, and 382. The catalog has 338/382 private drafts and current dual approvals, with 338 approvals per role, zero pending roles, and 44 missing drafts. Activation fails closed at `338/338/44`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [Batch 37 bindings and evidence](DATABASE.md#batch-37-bindings-and-evidence).
+
 ## Batch 36 implementation and validation
 
 [PR #129](https://github.com/Siemiran/Siemiran/pull/129) was squash-merged at `2026-12-06T05:56:30Z` (09:26:30 Asia/Tehran) as `d3aa3697603d7486721a328b2498a6166f328e31`, with sole parent `caf6de0d41ae88c907ba3f7b8361495ec9c10834`. The guarded squash matches reviewed head `a4b5aef815b9927049a2a38761e908b6fd7cf0c9` at tree `5abf322380f3891a9000d52d6fe4765c844ba293`. The feature branch still points to the reviewed head. The registry changed by +99/−0 and the verifier by +190/−9.
