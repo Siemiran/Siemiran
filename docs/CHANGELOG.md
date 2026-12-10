@@ -3,6 +3,39 @@
 This file records completed repository changes. The newest entry records the
 current implementation baseline; older dated entries are historical snapshots.
 
+## Batch 39 implementation and validation
+
+`Siemiran` squash-merged PR #135 at
+`2026-12-10T07:36:53Z` (2026-12-10 11:06:53 Asia/Tehran) as
+`fc69549db1caca989a2a791373d2fdfb72aa6d5c`. Its sole parent and authorized
+base was `30c2c411c02f06b6488a6fbf0868492129c2dfbd`.
+The reviewed head `9cace5e43b6eba5bfc102cb0e81706795884c8a3`
+and squash share tree `62c32e611494157f98a5b87111b926264362e923`.
+GitHub enforced the active `Protect main` ruleset without bypass.
+Master independently verified the merged result and reported PASS.
+Implementation scope was one commit and two files, with the registry at
++195/−0 and the verifier at +326/−20 (+521/−20 total).
+
+On the reviewed head, the local `npm.cmd run validate:product-copy`,
+focused ESLint on the registry and verifier, and `git diff --check` passed.
+The product-copy verifier checked the 19 bindings and their 38 approval
+records. It tested 38 text and segment-kind mutations, each invalidating
+both approvals, and confirmed exact private coverage and the public fallback.
+The final artifact preserved all 363 prior registry records. The local
+`npm.cmd run build -- --webpack` passed, including TypeScript and 774/774
+static pages. This documentation reconciliation reuses those implementation
+results through exact equality of the reviewed and squash trees.
+
+Batch 39 completed Batches 01–39 of the private Persian Product-copy program.
+All 382 Products have private drafts and both current, hash-bound approvals
+(382 linguistic, 382 technical, 382 dual approvals, and 764 role records).
+There are zero missing or extra Products and zero pending roles. Private
+eligibility validation passed for 382/382 Products in the verifier. Runtime
+has zero active overlays, publication remains disabled, and all 764 public
+FA/EN resolutions remain canonical English/LTR. [PR #135](https://github.com/Siemiran/Siemiran/pull/135) · [Batch 39 bindings and evidence](DATABASE.md#batch-39-bindings-and-evidence).
+
+The next milestone is Final Master Audit, followed by verified backup and Production Readiness handoff. See [Next Resume Workflow](ROADMAP.md#next-resume-workflow).
+
 ## Batch 38 implementation and validation
 
 Batch 38 was squash-merged by `Siemiran` at `2026-12-09T20:01:06Z` (2026-12-09 23:31:06 Asia/Tehran) as `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`. Its sole parent and authorized base was `9b50361ed76e1cfdb0a9cf533d8465209a36f14b`. The reviewed head `790d5328a95527618afdc74645bae08364026745` and squash share tree `345194a54e5355a0a0619d383f3b2a976f0942e4`. Master independently verified the merge and reported PASS. The registry changed by +219/−0 and the verifier by +345/−11, for a two-file total of +564/−11. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133).

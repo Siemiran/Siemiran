@@ -1,6 +1,6 @@
 # Siemiran — Current Architecture
 
-Implementation base: `main` at `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3` (2026-12-09)
+Implementation base: `main` at `fc69549db1caca989a2a791373d2fdfb72aa6d5c` (2026-12-10)
 
 Current checkpoint and resume workflow: [SESSION_HANDOFF.md](SESSION_HANDOFF.md).
 
@@ -281,6 +281,22 @@ for merge identity, and [SESSION_HANDOFF.md](SESSION_HANDOFF.md) for resume fact
 
 Batch 17's 85/297 checkpoint is historical; its records and evidence limits
 remain in the linked historical record.
+
+Batch 39 completed Batches 01–39 of the private Persian Product-copy program.
+All 382 Products have private drafts and both current, hash-bound approvals
+(382 linguistic, 382 technical, 382 dual approvals, and 764 role records).
+There are zero missing or extra Products and zero pending roles. Private
+eligibility validation passed for 382/382 Products in the verifier. Runtime
+has zero active overlays, publication remains disabled, and all 764 public
+FA/EN resolutions remain canonical English/LTR. [PR #135](https://github.com/Siemiran/Siemiran/pull/135) · [Batch 39 bindings and evidence](DATABASE.md#batch-39-bindings-and-evidence).
+
+The verifier builds a private eligibility snapshot and capability in memory.
+The runtime publication module has no activation capability. Public activation
+requires separate launch authorization and uses the existing atomic publication path. The server-only registry, trusted resolver,
+public DTO boundaries, token rules, and eleven public lifecycle omissions
+remain in effect.
+
+Historical Batch 38 checkpoint (363 drafts, 363 dual approvals, 19 missing).
 
 Batch 38 added private copy for 25 S7-300 CPUs at canonical positions 1–14 and 20–30. The catalog has 363/382 private drafts and current dual approvals, with 363 approvals per role, zero pending roles, and 19 missing products at positions 31–49. Activation fails closed at `363/363/19`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
 

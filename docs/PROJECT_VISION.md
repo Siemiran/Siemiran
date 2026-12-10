@@ -34,7 +34,19 @@ Principles:
 - The eleven unverified S7-300 records continue to omit public lifecycle in both
   languages.
 
-Current implementation checkpoint (2026-12-09) is `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`.
+Current implementation checkpoint (2026-12-10) is `fc69549db1caca989a2a791373d2fdfb72aa6d5c`.
+
+Batch 39 completed Batches 01–39 of the private Persian Product-copy program.
+All 382 Products have private drafts and both current, hash-bound approvals
+(382 linguistic, 382 technical, 382 dual approvals, and 764 role records).
+There are zero missing or extra Products and zero pending roles. Private
+eligibility validation passed for 382/382 Products in the verifier. Runtime
+has zero active overlays, publication remains disabled, and all 764 public
+FA/EN resolutions remain canonical English/LTR. [PR #135](https://github.com/Siemiran/Siemiran/pull/135) · [Batch 39 bindings and evidence](DATABASE.md#batch-39-bindings-and-evidence).
+
+The next milestone is Final Master Audit, followed by verified backup and Production Readiness handoff. See [Next Resume Workflow](ROADMAP.md#next-resume-workflow).
+
+Historical Batch 38 checkpoint (363 drafts, 363 dual approvals, 19 missing).
 
 Batch 38 added private copy for 25 S7-300 CPUs at canonical positions 1–14 and 20–30. The catalog has 363/382 private drafts and current dual approvals, with 363 approvals per role, zero pending roles, and 19 missing products at positions 31–49. Activation fails closed at `363/363/19`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
 
@@ -501,11 +513,10 @@ Historical Batch 16 checkpoint (80/302): [PR #89](https://github.com/Siemiran/Si
 completed one mixed analog input/output and four interface-module entries.
 Its exact MLFB/type-only scope, exclusions and evidence qualifications remain in
 [DATABASE.md](DATABASE.md#2026-11-20---batch-16-private-product-copy-checkpoint-historical-snapshot).
-Batch 37 and earlier counts are historical. Batch 38 is current.
+Batch 38 and earlier counts are historical. Batch 39 is current.
 
-After Persian Product-copy completion, the dedicated local visual and functional
-website inspection with the maintainer remains pending: FA/EN switching,
-Persian wording, RTL/LTR isolation, Product pages, cards, comparison, and
-responsive layouts. A later preview task must explicitly define how completed
-Persian copy is displayed; private drafts authorize neither activation nor
-publication.
+The dedicated local visual and functional website inspection with the
+maintainer remains pending. It covers FA/EN switching, Persian wording, RTL/LTR
+isolation, Product pages, cards, comparison, and responsive layouts. A later
+preview task must define how the completed Persian copy is displayed. Runtime
+activation and publication require separate launch authorization.
