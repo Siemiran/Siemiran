@@ -1,7 +1,86 @@
 # Siemiran — Product Database
 
 Repository source of truth: `main` at
-`c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3` (2026-12-09).
+`fc69549db1caca989a2a791373d2fdfb72aa6d5c` (2026-12-10).
+
+## Batch 39 bindings and evidence
+
+Batch 39 closed the final 19 canonical S7-300 positions (31–49), completing
+private drafting and review for Batches 01–39. The registry has 382/382 drafts
+and 382 current dual approvals, comprising 764 role records. Private eligibility
+validation passed with zero missing or extra Product IDs and zero pending
+roles. Runtime has zero active overlays. Publication is disabled and all
+764 public FA/EN resolutions remain canonical English/LTR. [Batch 39 implementation and validation](CHANGELOG.md#batch-39-implementation-and-validation).
+
+Every row below records two separate `approved` records on the same stored
+SHA-256, one linguistic and one technical, for 38 Batch 39 approval records.
+Both roles record reviewer `Master` and registry entry time
+`2026-12-09T20:50:48Z` (2026-12-10 00:20:48 Asia/Tehran). Master independently
+recalculated all 19 hashes and supplied PASS for both roles on base
+`30c2c411c02f06b6488a6fbf0868492129c2dfbd` and the 24,059-byte draft
+patch with SHA-256 `aa9cc13ddf8669f0c78055e089616ca722acd991c4f959bb6fc50f0ddf193857`.
+The timestamp records entry of the supplied decisions. [Registry](../apps/web/src/features/products/copy/product-copy.registry.ts) · [Verifier](../apps/web/src/features/products/copy/product-copy.verify.ts).
+
+Linguistic approval covers the exact Persian copy with the model designation
+and order number preserved. Technical approval covers exact order identity and
+product type only. Each `ai-assisted` draft uses the same five segments for its
+short description and its single long-description paragraph. The opening text
+is `واحد پردازش مرکزی مدل ` for positions 31–36 (CPU) and `ماژول منبع تغذیه مدل `
+for positions 37–49 (Power Supply). The model designation and MLFB are separate
+technical segments with ` با شماره سفارش ` between them. The final text segment is
+`.`.
+
+| Position | Exact MLFB | Canonical product ID | Variant ID | Model designation | Stored SHA-256 | Linguistic | Technical | Original Siemens binding |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 31 | `6AG1314-6CH04-7AB0` | `siemens-siplus-s7-300-cpu-314c-2dp-6ch04-7ab0` | `siplus` | `SIPLUS S7-300 CPU 314C-2 DP` | `sha256:b2bcd9c17fd56c29c978aa99118dc170cb7eda7f1fa545216633f013d861a35e` | `approved` | `approved` | [Siemens product record](<https://support.industry.siemens.com/cs/products/6AG1314-6CH04-7AB0/siplus-s7-300-cpu314c-2dp?lc=en-DE&pid=251110&dtp=&mlfb=6AG1314-6CH04-7AB0&mfn=ps>) |
+| 32 | `6AG1314-6EH04-7AB0` | `siemens-siplus-s7-300-cpu-314c-2pn-dp-6ag1314-6eh04-7ab0` | `siplus` | `SIPLUS S7-300 CPU 314C-2 PN/DP` | `sha256:0cb60e24e62db2284d2f30d3b1f6fbbf3ca836cb5b7adb38eb65fa196314c30b` | `approved` | `approved` | [Siemens product record](<https://support.industry.siemens.com/cs/products/6AG1314-6EH04-7AB0/siplus-s7-300-cpu314c-2pn-dp?lc=en-DE&pid=85401&dtp=&mlfb=6AG1314-6EH04-7AB0&mfn=ps>) |
+| 33 | `6AG1315-6FF04-2AB0` | `siemens-siplus-s7-300-cpu-315f-2dp-6ag1315-6ff04-2ab0` | `siplus` | `SIPLUS S7-300 CPU 315F-2 DP` | `sha256:569a88a5e05ff77f001c4c26326d75e7354c7e65e52e5d0cc227a897fd359c6b` | `approved` | `approved` | [Siemens product record](<https://support.industry.siemens.com/cs/products/6AG1315-6FF04-2AB0/siplus-s7-300-cpu-315f-2dp?lc=en-DE&pid=210801&dtp=&mlfb=6AG1315-6FF04-2AB0&mfn=ps>) |
+| 34 | `6AG1315-2FJ14-2AB0` | `siemens-siplus-s7-300-cpu-315f-2pn-dp-6ag1315-2fj14-2ab0` | `siplus` | `SIPLUS S7-300 CPU 315F-2 PN/DP` | `sha256:356c19512be6c206a6126af4608d99c897c69e988715257292c105fc1cf92271` | `approved` | `approved` | [Siemens product record](<https://support.industry.siemens.com/cs/products/6AG1315-2FJ14-2AB0/siplus-s7-300-cpu315f-2pn-dp?lc=en-DE&pid=119167&dtp=&mlfb=6AG1315-2FJ14-2AB0&mfn=ps>) |
+| 35 | `6AG1317-6FF04-2AB0` | `siemens-siplus-s7-300-cpu-317f-2dp-6ag1317-6ff04-2ab0` | `siplus` | `SIPLUS S7-300 CPU 317F-2 DP` | `sha256:125c37132e64c988f058d3a977203b85aa3e7768cdcf0232b23ae04afbef240a` | `approved` | `approved` | [Siemens product record](<https://support.industry.siemens.com/cs/products/6AG1317-6FF04-2AB0/siplus-s7-300-cpu317f-2dp?lc=en-DE&pid=312405&dtp=&mlfb=6AG1317-6FF04-2AB0&mfn=ps>) |
+| 36 | `6AG1317-2FK14-2AB0` | `siemens-siplus-s7-300-cpu-317f-2pn-dp-6ag1317-2fk14-2ab0` | `siplus` | `SIPLUS S7-300 CPU 317F-2 PN/DP` | `sha256:ca79ce00e02419fe664cb1acff366fc010c824b840d1f1661a4ac0da19a24db1` | `approved` | `approved` | [Siemens product record](<https://support.industry.siemens.com/cs/products/6AG1317-2FK14-2AB0/siplus-s7-300-cpu317f-2pn-dp?lc=en-DE&pid=339630&dtp=&mlfb=6AG1317-2FK14-2AB0&mfn=ps>) |
+| 37 | `6ES7307-1BA01-0AA0` | `siemens-s7-300-ps307-1ba01-0aa0` | `ps-307` | `SIMATIC S7-300 Regulated power supply PS307` | `sha256:4cf5bc9301af542d3b5cdf2611999e53302428f89e9a7fc1771803f100106bb7` | `approved` | `approved` | [Siemens datasheet](<https://apim.industry.siemens.cloud/ted/datasheet?caller=SIOS&format=html&language=en&mlfbs=6ES7307-1BA01-0AA0>) |
+| 38 | `6ES7305-1BA80-0AA0` | `siemens-s7-300-ps305-1ba80-0aa0` | `ps-305` | `SIMATIC S7-300 Regulated power supply PS305` | `sha256:0ae33388335a5a1f2f85a4bff7a8aa7475ae14dd25beffb9c078fee3e3609909` | `approved` | `approved` | [Siemens datasheet](<https://apim.industry.siemens.cloud/ted/datasheet?caller=SIOS&format=html&language=en&mlfbs=6ES7305-1BA80-0AA0>) |
+| 39 | `6ES7307-1EA01-0AA0` | `siemens-s7-300-ps307-1ea01-0aa0` | `ps-307` | `SIMATIC S7-300 Regulated power supply PS307` | `sha256:59a39a2ce8999c2a3496163e2b890048622c9f37a2836fde65268112e9bbaf76` | `approved` | `approved` | [Siemens datasheet](<https://apim.industry.siemens.cloud/ted/datasheet?caller=SIOS&format=html&language=en&mlfbs=6ES7307-1EA01-0AA0>) |
+| 40 | `6ES7307-1EA80-0AA0` | `siemens-s7-300-ps307-outdoor-1ea80-0aa0` | `ps-307-outdoor` | `SIMATIC S7-300 Outdoor Regulated power supply PS307` | `sha256:f1f2237c4ea6dc1898a325d5521dbac9ad10700bfe57a40e2500c2aad8e3b1a4` | `approved` | `approved` | [Siemens datasheet](<https://apim.industry.siemens.cloud/ted/datasheet?caller=SIOS&format=html&language=en&mlfbs=6ES7307-1EA80-0AA0>) |
+| 41 | `6ES7307-1KA02-0AA0` | `siemens-s7-300-ps307-1ka02-0aa0` | `ps-307` | `SIMATIC S7-300 Regulated power supply PS307` | `sha256:61b1cffacab1b509fdded4326403162fc90f4837b2b4c829a3745f090e7ee6e8` | `approved` | `approved` | [Siemens datasheet](<https://apim.industry.siemens.cloud/ted/datasheet?caller=SIOS&format=html&language=en&mlfbs=6ES7307-1KA02-0AA0>) |
+| 42 | `6ES7307-1BA00-0AA0` | `siemens-s7-300-ps307-1ba00-0aa0` | `ps-307` | `SIMATIC S7-300 Regulated power supply PS307` | `sha256:36786a2f400951bd3af8f7398ba89e79dda2f3606e0f4919d623fb04023fcc74` | `approved` | `approved` | [Siemens Order Entry II](<https://mall.industry.siemens.com/mall/en/oeii/Catalog/Product?SiepCountryCode=OE&mlfb=6ES7307-1BA00-0AA0>) |
+| 43 | `6ES7307-1EA00-0AA0` | `siemens-s7-300-ps307-1ea00-0aa0` | `ps-307` | `SIMATIC S7-300 Regulated power supply PS307` | `sha256:bf8195d32eb1c612af67e0356ea22de0edf14166a481e7a24d99ed38160db452` | `approved` | `approved` | [Siemens Order Entry II](<https://mall.industry.siemens.com/mall/en/oeii/Catalog/Product?SiepCountryCode=OE&mlfb=6ES7307-1EA00-0AA0>) |
+| 44 | `6ES7307-1KA00-0AA0` | `siemens-s7-300-ps307-1ka00-0aa0` | `ps-307` | `SIMATIC S7-300 Regulated power supply PS307` | `sha256:0e8f8909a80c770a21334bd8c96a3d5be0b51fc4df445d1e85cafae3083669a1` | `approved` | `approved` | [Siemens Order Entry II](<https://mall.industry.siemens.com/mall/en/oeii/Catalog/Product?SiepCountryCode=OE&mlfb=6ES7307-1KA00-0AA0>) |
+| 45 | `6ES7307-1KA01-0AA0` | `siemens-s7-300-ps307-1ka01-0aa0` | `ps-307` | `SIMATIC S7-300 Regulated power supply PS307` | `sha256:78b262f2700ff3e5cfc0defcb3fa7b08d7ad6627620c205bd74a94c2607271ce` | `approved` | `approved` | [Siemens Order Entry II](<https://mall.industry.siemens.com/mall/en/oeii/Catalog/Product?SiepCountryCode=OE&mlfb=6ES7307-1KA01-0AA0>) |
+| 46 | `6AG1305-1BA80-2AA0` | `siemens-s7-300-siplus-ps305-1ba80-2aa0` | `ps-305` | `SIPLUS S7-300 Power supply PS305` | `sha256:70fc7dab82b948f553b9e76d8ebfca1cc860e486d467105b733ceeccbf60a426` | `approved` | `approved` | [Siemens product record](<https://support.industry.siemens.com/cs/products/6AG1305-1BA80-2AA0/siplus-s7-300-ps-305-2-a-(en50155)?lc=en-DE&pid=156039&dtp=&mlfb=6AG1305-1BA80-2AA0&mfn=ps>) |
+| 47 | `6AG1307-1EA01-7AA0` | `siemens-s7-300-siplus-ps307-1ea01-7aa0` | `ps-307` | `SIPLUS S7-300 Power supply PS307` | `sha256:4be337dda7043638db17025c0034367ba3e4f822fe4f00307f793a2cd9cf3d36` | `approved` | `approved` | [Siemens product record](<https://support.industry.siemens.com/cs/products/6AG1307-1EA01-7AA0/siplus-ps307-ac-120-230v-dc-24-v-5-a?lc=en-DE&pid=44371&dtp=&mlfb=6AG1307-1EA01-7AA0&mfn=ps>) |
+| 48 | `6AG1307-1EA80-2AA0` | `siemens-s7-300-siplus-ps307-outdoor-1ea80-2aa0` | `ps-307-outdoor` | `SIPLUS S7-300 Outdoor Power supply PS307` | `sha256:7e4d069f9df6e683affc79dc9b40eb027cc02e2e43f20fdf63e87371ce29b296` | `approved` | `approved` | [Siemens Order Entry II](<https://mall.industry.siemens.com/mall/en/oeii/Catalog/Product?SiepCountryCode=OE&mlfb=6AG1307-1EA80-2AA0>) |
+| 49 | `6AG1307-1KA02-7AA0` | `siemens-s7-300-siplus-ps307-1ka02-7aa0` | `ps-307` | `SIPLUS S7-300 Power supply PS307 10 A` | `sha256:06d9734f7c3a6c3d2dff4adc8f3bc092a160ff39f2d0fc22c8818d2096e7b11e` | `approved` | `approved` | [Siemens product record](<https://support.industry.siemens.com/cs/products/6AG1307-1KA02-7AA0/siplus_ps307_10a?lc=en-DE&pid=170138&dtp=&mlfb=6AG1307-1KA02-7AA0&mfn=ps>) |
+
+### Batch 39 evidence limits
+
+Positions 42–45 each retain the original Siemens Order Entry II URL and a
+product-description excerpt captured on a successful HTTP 200 response.
+The captured excerpts start partway through the article number. The corresponding
+original links and registry bindings carry the full MLFB. Later requests to all
+four product URLs returned HTTP 403.
+
+| Position | Full MLFB | Retained Order Entry II excerpt |
+| ---: | --- | --- |
+| 42 | `6ES7307-1BA00-0AA0` | `307-1BA00-0AA0 Product Description SIMATIC S7-300 Regulated power supply PS307` |
+| 43 | `6ES7307-1EA00-0AA0` | `307-1EA00-0AA0 Product Description SIMATIC S7-300 Regulated power supply PS307` |
+| 44 | `6ES7307-1KA00-0AA0` | `307-1KA00-0AA0 Product Description SIMATIC S7-300 Regulated power supply PS307` |
+| 45 | `6ES7307-1KA01-0AA0` | `307-1KA01-0AA0 Product Description SIMATIC S7-300 Regulated power supply PS307` |
+
+Master corroborated the exact order identity and product type for positions
+42, 43, and 45 through Siemens `A5E03007212-AB`, page 1, and for position 44
+through Siemens `C79000-G8076-C700_04`, table 7-1. PDF visual retrieval was
+unsuccessful for positions 42–45.
+
+For position 48, the original Order Entry II binding remains in the table.
+Master corroborated `6AG1307-1EA80-2AA0` and the Outdoor designation through
+indexed Siemens text. Both references list the SIPLUS S7-300 PS 307 5 A Outdoor.
+Direct PDF access and visual verification were unsuccessful.
+[Siemens A5E32938166A-001_RCM, PDF page 8](https://cache.industry.siemens.com/dl/files/493/81321493/att_865773/v1/A5E32938166A-001_RCM.pdf#page=8) · [Siemens Catalog KT 10.1 (2014), printed page 14/3, PDF page 169](https://www.pccweb.com/wp-content/uploads/2015/08/C_SC_2_KT10_1_2014.pdf#page=169).
+
+The recorded evidence supports exact MLFB and type, with the Outdoor
+designation where stated. Specification, lifecycle, and availability claims
+remain outside this approval scope.
 
 ## Batch 38 bindings and evidence
 

@@ -1,11 +1,25 @@
 # Siemiran — Project Progress
 
 Repository implementation source of truth: merged `main` baseline
-`c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`
+`fc69549db1caca989a2a791373d2fdfb72aa6d5c`
 
-Last synchronized: 2026-12-09 (documentation reconciliation)
+Last synchronized: 2026-12-10 (documentation reconciliation)
+
+## Batch 39 reconciliation
+
+Batch 39 completed Batches 01–39 of the private Persian Product-copy program.
+All 382 Products have private drafts and both current, hash-bound approvals
+(382 linguistic, 382 technical, 382 dual approvals, and 764 role records).
+There are zero missing or extra Products and zero pending roles. Private
+eligibility validation passed for 382/382 Products in the verifier. Runtime
+has zero active overlays, publication remains disabled, and all 764 public
+FA/EN resolutions remain canonical English/LTR. [PR #135](https://github.com/Siemiran/Siemiran/pull/135) · [Batch 39 bindings and evidence](DATABASE.md#batch-39-bindings-and-evidence).
+
+The next milestone is Final Master Audit, followed by verified backup and Production Readiness handoff. See [Next Resume Workflow](ROADMAP.md#next-resume-workflow).
 
 ## Batch 38 reconciliation
+
+The following counts record the historical Batch 38 checkpoint.
 
 Batch 38 added private copy for 25 S7-300 CPUs at canonical positions 1–14 and 20–30. The catalog has 363/382 private drafts and current dual approvals, with 363 approvals per role, zero pending roles, and 19 missing products at positions 31–49. Activation fails closed at `363/363/19`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
 
@@ -1228,14 +1242,13 @@ the inventory before this approved deletion, not a valid current record.
 - Technical-token isolation and automatic direction for localized comparison
   values and Product-description presentation
 
-The Product-copy infrastructure is implemented and all intended consumers now
-use its resolver/presentation boundary. The private registry contains 363/382
-drafts and 363/382 current approvals per role, with 363 current dual approvals,
-zero pending roles, and 19 products without drafts at positions 31–49.
-Active overlays remain 0/382, no activation capability exists, and publication
-remains disabled. Further controlled private drafting, the exact 382/382
-activation gate, English indexing activation, reciprocal hreflang, and
-localized sitemap coverage remain future gates.
+The Product-copy infrastructure is implemented and all intended consumers use
+its resolver/presentation boundary. The private registry has full 382/382
+coverage, with 382 current approvals per role, 382 current dual approvals,
+764 role records, and zero missing or extra Products or pending roles.
+Eligibility passed in the verifier. Runtime has zero active overlays and
+publication remains disabled. Public activation and bilingual SEO work
+remain separately authorized milestones.
 
 ## Completed Inactive Product-copy Infrastructure
 
@@ -1249,10 +1262,9 @@ localized sitemap coverage remain future gates.
   approvals
 - Exact 382/382 atomic activation gate and exact-eleven lifecycle-omission
   invariant
-- Private 363/382 registry with 363 current dual approvals, zero pending roles,
-  and 19 products without drafts at positions 31–49. Active coverage remains 0/382,
-  publication remains disabled, and its resolver/presentation boundary is
-  connected to all intended consumers
+- Complete private 382/382 registry and verified private eligibility, with
+  zero active overlays and publication disabled in runtime. The
+  resolver/presentation boundary is connected to all intended consumers.
 
 ## Completed Product-copy Consumer Integration
 
@@ -1595,6 +1607,9 @@ after Task Y merge.
 - Delivery or persistence workflow: PARTIAL / NOT ESTABLISHED
 
 ## Quality Progress
+
+The successful product-copy validator, focused ESLint, and webpack production
+build apply to the identical reviewed implementation tree. [Batch 39 implementation and validation](CHANGELOG.md#batch-39-implementation-and-validation).
 
 Batch 38 reuses the passing local product-copy validator, focused ESLint, and webpack production build from the reviewed implementation tree. See [Batch 38 implementation and validation](CHANGELOG.md#batch-38-implementation-and-validation).
 
@@ -2094,22 +2109,20 @@ verified, while 11 records are explicitly `unverified` and expose no public
 lifecycle value. Product integration is not pending.
 
 The Product-copy resolver/presentation boundary is verified and connected to
-all intended consumers. Batches 01–38 are complete privately, with 363/382
-drafts, 363 current approvals per role, 363 dual approvals, zero pending
-roles, and 19 products without drafts at positions 31–49. Technical-token overrides remain
+all intended consumers. Private drafting, both review roles, and eligibility
+validation are complete for all 382 Products. Technical-token overrides remain
 10 Products, 20 assignments, and 7 unique strings, with an empty global
-allowlist. Batches 03–38 added none. Activation remains invalid at
-`363/363/19`, with capability absent, active overlays at 0/382, and
-publication disabled. All 764 public FA/EN Product copy resolutions remain
-canonical English/LTR while Persian UI localization remains active. Further selection and scope require separate authorization.
-Admin Panel and Automation remain gated. The complete 382/382 gate and separately authorized
-atomic public activation remain pending,
-followed by separately authorized bilingual SEO work. Partial activation is
-prohibited. After Persian Product-copy completion, the maintainer's dedicated
-local visual and functional inspection remains pending: FA/EN switching,
-Persian wording, RTL/LTR isolation, Product pages, cards, comparison, and
-responsive layouts. A later preview task must define how completed Persian copy
-is displayed; private drafts authorize neither activation nor publication.
+allowlist. Batches 03–39 added none. All 764 public FA/EN Product copy
+resolutions remain canonical English/LTR while Persian UI localization
+remains active.
+
+The next milestone is Final Master Audit, followed by verified backup and Production Readiness handoff.
+Admin Panel and Automation remain gated. Atomic public activation and bilingual
+SEO each require separate authorization. Partial activation is prohibited.
+The maintainer's dedicated local visual and functional inspection remains
+pending. It covers FA/EN switching, Persian wording, RTL/LTR isolation,
+Product pages, cards, comparison, and responsive layouts. A later preview
+task must define how the completed Persian copy is displayed.
 
 ## 2026-09-04 — Function Module Source/Lifecycle Progress
 

@@ -1,6 +1,6 @@
 # Siemiran — Roadmap
 
-Baseline: `main` at `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3` (2026-12-09)
+Baseline: `main` at `fc69549db1caca989a2a791373d2fdfb72aa6d5c` (2026-12-10)
 
 This roadmap distinguishes the completed repository baseline from future
 priorities. Ordering expresses current priority, not a finalized implementation
@@ -265,28 +265,32 @@ design or semantic release schedule.
 - Private Batch 37 covered positions 371, 375, and 382. See [PR #131](https://github.com/Siemiran/Siemiran/pull/131) and [Batch 37 bindings and evidence](DATABASE.md#batch-37-bindings-and-evidence).
 - Batch 37 reached the historical private checkpoint `338/338/44`.
 - Private Batch 38 covered S7-300 CPU positions 1–14 and 20–30. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
-- Batches 01–38 are complete privately. The catalog contains 382 Products.
-  There are 363 private drafts, 363 current approvals per role, 363 current
-  dual approvals, zero pending roles, and 19 products without drafts at positions 31–49.
+- Batch 38 reached the historical private checkpoint `363/363/19`.
+- Private Batch 39 covered the final 19 S7-300 Products at canonical positions
+  31–49 and completed Batches 01–39. [PR #135](https://github.com/Siemiran/Siemiran/pull/135) · [Batch 39 bindings and evidence](DATABASE.md#batch-39-bindings-and-evidence).
+- All 382 Products have private drafts and current dual approvals, with 382
+  approvals per role and 764 role records. Private eligibility validation
+  passed with zero missing or extra Products and zero pending roles.
 - Overrides remain 10 Products / 20 assignments / 7 unique strings (`10/20/7`)
-  with an empty global allowlist. Batches 03–38 added zero overrides. Eleven
+  with an empty global allowlist. Batches 03–39 added zero overrides. Eleven
   lifecycle omissions and the separate S7-300 provenance classification of
   185/11 remain in effect.
-- Activation remains invalid at `363/363/19` (drafts, dual approvals, missing
-  drafts), with capability absent. Active overlays are 0/382 and publication
-  is disabled. All 764 public FA/EN resolutions remain canonical English/LTR.
-  Complete 382/382 current dual approvals and separate launch authorization
-  remain required. Partial activation is prohibited. Earlier pending PR #64
-  review and Batch 04 drafting-blocker wording are historical and superseded.
+- Runtime active overlays are 0/382 and publication is disabled. All 764
+  public FA/EN resolutions remain canonical English/LTR. Activation requires
+  separate launch authorization. Partial activation is prohibited. Earlier
+  pending PR #64 review and Batch 04 drafting-blocker wording are historical
+  and superseded.
 
 ## Next Resume Workflow
 
-1. Further product selection, readiness, and scope require
-   separate approval.
-2. Preserve closed-batch entries with machine comparison, review only affected
-   files/evidence, and reuse successful validation while relevant content is unchanged.
-3. Keep Admin Panel and Automation gated. Dedicated completed-copy inspection,
-   the full 382/382 dual-approval gate and separately authorized launch remain pending.
+1. **Final Master Audit** of the completed private program and its documentation.
+2. **Verified backup** after the audit passes.
+3. **Production Readiness handoff** after backup verification.
+
+Preserve closed-batch entries with machine comparison, review affected
+files and evidence, and reuse successful validation while the relevant
+content is unchanged. Admin Panel and Automation remain gated. Dedicated
+completed-copy inspection and separately authorized launch remain pending.
 
 See [SESSION_HANDOFF.md](SESSION_HANDOFF.md) for the implementation checkpoint
 and resume checks.
@@ -298,7 +302,7 @@ and resume checks.
 2. Complete human linguistic review for each draft.
 3. Complete human technical review for each draft, with both approvals bound to
    the current deterministic content hash.
-4. Pass complete 382/382 dual-approval validation.
+4. Pass complete 382/382 dual-approval validation (completed privately in Batch 39).
 5. Obtain separate authorization and perform one atomic public activation only
    after the complete gate passes; drafting/review batches may never be
    partially activated.
@@ -307,7 +311,7 @@ and resume checks.
 
 Throughout drafting and review, canonical technical tokens remain untranslated:
 MLFBs, Product IDs, slugs, part numbers, official model/family names, protocols,
-standards, values, units, and URLs. Batches 01–38 are complete privately.
+standards, values, units, and URLs. Batches 01–39 are complete privately.
 Dated earlier checkpoints retain their historical counts. Future drafting
 requires separately authorized product selection, readiness, and
 independent scope/token review.
@@ -365,9 +369,9 @@ nor publication.
 - Keep CMS, API, database, and cache evaluation as future architecture
   decisions.
 
-Persian Product-copy drafting and review are complete privately for 363/382
-Products, with 19 remaining at canonical positions 31–49. The 382/382 current dual-approval gate,
-separate activation authorization, atomic publication, maintainer website inspection,
-bilingual SEO activation, inquiry delivery, CI/CD, download population, and
-another Siemens-series expansion are not complete. Consumer integration and
-its trusted/public presentation boundaries are complete.
+Persian Product-copy drafting, review, and private eligibility validation are
+complete for 382/382 Products. Consumer integration and its trusted/public
+presentation boundaries are complete. Separate activation authorization,
+atomic publication, maintainer website inspection, bilingual SEO activation,
+inquiry delivery, CI/CD, download population, and another Siemens-series
+expansion remain pending.

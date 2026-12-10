@@ -1,6 +1,20 @@
 # Siemiran — Project State
 
+## Batch 39 reconciliation
+
+Batch 39 completed Batches 01–39 of the private Persian Product-copy program.
+All 382 Products have private drafts and both current, hash-bound approvals
+(382 linguistic, 382 technical, 382 dual approvals, and 764 role records).
+There are zero missing or extra Products and zero pending roles. Private
+eligibility validation passed for 382/382 Products in the verifier. Runtime
+has zero active overlays, publication remains disabled, and all 764 public
+FA/EN resolutions remain canonical English/LTR. [PR #135](https://github.com/Siemiran/Siemiran/pull/135) · [Batch 39 bindings and evidence](DATABASE.md#batch-39-bindings-and-evidence).
+
+The next milestone is Final Master Audit, followed by verified backup and Production Readiness handoff. See [Next Resume Workflow](ROADMAP.md#next-resume-workflow).
+
 ## Batch 38 reconciliation
+
+The following counts record the historical Batch 38 checkpoint.
 
 Batch 38 added private copy for 25 S7-300 CPUs at canonical positions 1–14 and 20–30. The catalog has 363/382 private drafts and current dual approvals, with 363 approvals per role, zero pending roles, and 19 missing products at positions 31–49. Activation fails closed at `363/363/19`, with no capability or active overlays. Publication is disabled, and all 764 public FA/EN resolutions retain canonical English/LTR copy. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
 
@@ -1266,9 +1280,9 @@ the inventory before this approved deletion, not a valid current record.
 ## Current Baseline
 
 - Status: Active Development
-- Documentation checkpoint: 2026-12-09. Workflow status is reported separately.
+- Documentation checkpoint: 2026-12-10. Workflow status is reported separately.
 - Implementation base: `main` at
-  `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`
+  `fc69549db1caca989a2a791373d2fdfb72aa6d5c`
 - No semantic release version is asserted by this document.
 
 ## Current Stack
@@ -1300,7 +1314,7 @@ the inventory before this approved deletion, not a valid current record.
 | --- | --- | --- |
 | Product listing and dynamic detail pages | IMPLEMENTED | Repository-backed listing, static product paths, and not-found handling |
 | Localization foundation | IMPLEMENTED | Persian-first FA/EN routing, matching UI catalogs, one-click equivalent-page switching, locale direction, and temporarily noindexed English routes |
-| Product-copy consumer integration | IMPLEMENTED | All intended consumers use the central resolver/public DTO boundary. Private drafts and both approval roles are 363/382, with 363 current dual approvals, zero pending roles, and 19 products without drafts at positions 31–49. Active overlays remain 0/382, activation capability is absent, and publication is disabled. |
+| Product-copy consumer integration | IMPLEMENTED | All intended consumers use the central resolver/public DTO boundary. Private drafts and both approval roles are 382/382, with 382 current dual approvals, 764 role records, and zero missing or extra Products or pending roles. Private eligibility passed. Runtime has zero active overlays and publication is disabled. |
 | Search, URL parameters, filters, sorting, pagination | IMPLEMENTED | Category, family, series, and product-type filters; 12-item pagination |
 | Gallery and specifications | IMPLEMENTED | Product gallery/image UI and technical specification rendering |
 | SEO and structured data | IMPLEMENTED | Metadata, canonical/Open Graph/Twitter fields, Product JSON-LD, breadcrumbs, and Breadcrumb JSON-LD |
@@ -1547,6 +1561,9 @@ each milestone was recorded; they are not the current connection state.
   and the Product collection total is 308.
 
 ## Validation at the Documentation Checkpoint
+
+The successful product-copy validator, focused ESLint, and webpack production
+build apply to the identical reviewed implementation tree. [Batch 39 implementation and validation](CHANGELOG.md#batch-39-implementation-and-validation).
 
 Batch 38 reuses the passing local product-copy validator, focused ESLint, and webpack production build from the reviewed implementation tree. See [Batch 38 implementation and validation](CHANGELOG.md#batch-38-implementation-and-validation).
 

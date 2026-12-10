@@ -1,7 +1,9 @@
 # Siemiran — Session Handoff
 
-Checkpoint **2026-12-09 (Asia/Tehran)**. Private Batch 38 is merged, and this
-handoff records its implementation baseline. Recheck actual refs on resume.
+Checkpoint **2026-12-10 (Asia/Tehran)**. Batch 39 is merged and Batches 01–39
+complete the private Persian Product-copy program. Recheck actual refs on
+resume. The next milestone is Final Master Audit, followed by verified backup and Production Readiness handoff.
+See [Next Resume Workflow](ROADMAP.md#next-resume-workflow).
 
 ## Identity and source of truth
 
@@ -18,7 +20,12 @@ then merged PR/review evidence, then current repository summaries. Dated older
 snapshots preserve history. Maintainer instructions define authorization; a
 historical next-step statement does not authorize new work.
 
-The Batch 38 implementation baseline is `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`. Master independently verified the PR #133 merge and reported PASS. See [Batch 38 implementation and validation](CHANGELOG.md#batch-38-implementation-and-validation).
+The Batch 39 implementation baseline is `fc69549db1caca989a2a791373d2fdfb72aa6d5c`.
+Master independently verified the merge and reported PASS. [PR #135](https://github.com/Siemiran/Siemiran/pull/135).
+The squash and reviewed head share tree `62c32e611494157f98a5b87111b926264362e923`.
+See [Batch 39 implementation and validation](CHANGELOG.md#batch-39-implementation-and-validation).
+
+The historical Batch 38 implementation baseline is `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`. Master independently verified the PR #133 merge and reported PASS. See [Batch 38 implementation and validation](CHANGELOG.md#batch-38-implementation-and-validation).
 
 The historical Batch 37 implementation baseline is `df97077010c233118ea46864e9bc219e6d7dfc90`. Master independently verified the PR #131 merge and reported PASS. See [Batch 37 implementation and validation](CHANGELOG.md#batch-37-implementation-and-validation).
 
@@ -369,6 +376,9 @@ cached remote ref, and on GitHub. Recheck actual refs and worktree on resume.
 
 ## Documentation update map
 
+For Batch 39, the same eight documents record the checkpoint and completion of
+the private program. [Batch 39 implementation and validation](CHANGELOG.md#batch-39-implementation-and-validation) · [Batch 39 bindings and evidence](DATABASE.md#batch-39-bindings-and-evidence).
+
 For Batch 38, the same eight documents record the checkpoint. See [Batch 38 implementation and validation](CHANGELOG.md#batch-38-implementation-and-validation) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
 
 For Batch 37, the same eight documents record the checkpoint. See [Batch 37 implementation and validation](CHANGELOG.md#batch-37-implementation-and-validation) and [Batch 37 bindings and evidence](DATABASE.md#batch-37-bindings-and-evidence).
@@ -393,7 +403,7 @@ For Batch 34, see [Batch 34 implementation and validation](CHANGELOG.md#batch-34
 ### Documentation stop conditions
 
 - Before editing, stop if the worktree or index is dirty, overlapping work is
-  present, or the isolated checkout base, live `main`, the approved tree, PR #133, or
+  present, or the isolated checkout base, live `main`, the approved tree, PR #135, or
   the implementation scope differs from this checkpoint.
 - Before committing or pushing, stop if a current fact, binding, stored hash,
   preserved approval, historical anchor, or local link fails the audit. Also
@@ -441,16 +451,25 @@ Follow [AGENTS.md](../AGENTS.md): Feature First, repository access, one canonica
 | Current measure | State |
 | --- | --- |
 | Catalog | 382 Products (186 S7-1200 / 196 S7-300) |
-| Private drafts / current linguistic approvals / current technical approvals | 363/382 each |
-| Current dual approvals / pending roles / missing private entries | 363 / zero / 19 (positions 31–49) |
-| Activation validation / overlayCount / approvedCount / missingIds.length | Invalid / 363 / 363 / 19 |
-| Active overlays / activation capability / publication | 0/382 / absent / disabled |
+| Completed private batches | 01–39 |
+| Private drafts / current linguistic approvals / current technical approvals | 382/382 each |
+| Current dual approvals / total approval records | 382 / 764 |
+| Missing Products / extra Products / pending roles | Zero / zero / zero |
+| Private eligibility validation (verifier only) | PASS, 382/382 eligible with 382 dual approvals |
+| Runtime active overlays / runtime activation capability / publication | 0/382 / absent / disabled |
 | All 764 public FA/EN Product copy resolutions | Canonical English/LTR |
-| Public activation gate | 382/382 current dual approvals plus separate launch authorization |
+| Public activation gate | Complete 382/382 current dual approvals, with separate launch authorization still required |
 | Overrides | 10 Products / 20 assignments / 7 unique strings (`10/20/7`) |
-| Batch 38 added overrides / global allowlist | Zero / empty |
+| Batch 39 added overrides / global allowlist | Zero / empty |
 | Canonical lifecycle omissions | Exactly eleven, including IM 178-4 |
 | S7-300 lifecycle provenance | 185 Siemens-official verified / 11 explicitly unverified |
+
+Batch 39 added the final 19 private S7-300 drafts at canonical positions
+31–49. The successful private eligibility check exercised the complete
+registry in the verifier while the public resolver continued to use
+canonical English/LTR. [Batch 39 bindings and evidence](DATABASE.md#batch-39-bindings-and-evidence).
+
+Historical Batch 38 checkpoint (363 drafts, 363 dual approvals, 19 missing).
 
 Batch 38 added private copy for 25 S7-300 CPUs at canonical positions 1–14 and 20–30. See [PR #133](https://github.com/Siemiran/Siemiran/pull/133) and [Batch 38 bindings and evidence](DATABASE.md#batch-38-bindings-and-evidence).
 
@@ -714,20 +733,18 @@ activation is prohibited. Private drafts authorize neither activation nor public
 
 ## Outstanding work and evidence limits
 
-1. Further product selection, readiness, and scope
-   require separate approval.
-2. Draft and obtain both approvals for the remaining 70 products through
-   separately authorized batches. Public activation and bilingual SEO remain
-   separate future tasks; English indexing, hreflang, and localized sitemap work
-   remain deferred.
-3. After Persian Product-copy completion, perform the pending dedicated local
-   visual and functional website inspection with the maintainer: FA/EN switching,
-   Persian wording, RTL/LTR isolation, Product pages, cards, comparison, and
-   responsive layouts. A later preview task must explicitly define how completed
-   Persian copy is displayed; private drafts alone authorize neither activation
-   nor publication. That inspection has not begun; earlier preview instructions
-   or `NOT_REPORTED` human observations must not become an inspection PASS.
-4. Admin Panel and Automation remain gated; this workflow starts neither.
+1. Final Master Audit of the completed private program and documentation,
+   followed by verified backup and Production Readiness handoff.
+2. Public activation and bilingual SEO remain separate future tasks.
+   English indexing, hreflang, and localized sitemap work remain deferred.
+   Further product selection, readiness, and scope require separate approval.
+3. The dedicated local visual and functional website inspection with the
+   maintainer remains pending. It covers FA/EN switching, Persian wording,
+   RTL/LTR isolation, Product pages, cards, comparison, and responsive layouts.
+   A later preview task must explicitly define how the completed Persian copy
+   is displayed. Earlier preview instructions and `NOT_REPORTED` observations
+   provide no inspection result.
+4. Admin Panel and Automation remain gated.
 5. Eleven lifecycle provenance gaps remain. [PR #64](https://github.com/Siemiran/Siemiran/pull/64)
    merged at `2026-09-27T18:29:17Z` as
    `00af171572c427dba986340e7efd36f8ca0ad1d7` and its maintainer-approved
@@ -1107,6 +1124,9 @@ verified download/relation population, and owner-selected catalog expansion. See
 [CHANGELOG.md](CHANGELOG.md) for details and dated history.
 
 ## Validation applicability
+
+The successful product-copy validator, focused ESLint, and webpack production
+build apply to the identical reviewed implementation tree. [Batch 39 implementation and validation](CHANGELOG.md#batch-39-implementation-and-validation).
 
 Batch 38 reuses the passing local product-copy validator, focused ESLint, and webpack production build from the reviewed implementation tree. See [Batch 38 implementation and validation](CHANGELOG.md#batch-38-implementation-and-validation).
 
@@ -1792,7 +1812,7 @@ counts and evidence; they are not current coverage or new task executions.
 
 - Record branch, exact HEAD, sole parent/base, index/worktree clean or dirty state,
   and live/local `main` refs. The durable implementation baseline is
-  `c965a31f3eacf32edf1f3cb9ce78e71c8f8e6df3`. Task-specific workflow status and
+  `fc69549db1caca989a2a791373d2fdfb72aa6d5c`. Task-specific workflow status and
   commit/PR identities belong in the task report rather than this file.
 - Identify existing task branches, patches, and commits before starting; preserve
   identifiable partial work and finish only missing authorized work. If refs or
