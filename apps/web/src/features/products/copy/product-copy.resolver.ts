@@ -5,14 +5,9 @@ import type {
   ProductCopyParagraph,
   ResolvedProductCopy,
 } from "./product-copy.types";
-import {
-  getPublishedPersianProductCopy,
-  PERSIAN_PRODUCT_COPY_PUBLICATION_STATE,
-} from "./product-copy.publication";
 
 import type { AppLocale } from "@/i18n/routing";
 
-const PERSIAN_BRAND = "زیمیران";
 const ENGLISH_BRAND = "SIEMIRAN";
 const issuedResolvedCopies = new WeakSet<object>();
 
@@ -65,7 +60,7 @@ export function assertResolverIssuedProductCopy(
   }
 }
 
-function resolveCanonicalEnglishCopy(
+export function resolveProductCopy(
   product: Readonly<Product>,
   locale: AppLocale
 ): ResolvedProductCopy {
@@ -79,32 +74,5 @@ function resolveCanonicalEnglishCopy(
       { kind: "text", value: ` | ${ENGLISH_BRAND}` },
     ],
     seoDescription: paragraph(product.shortDescription),
-  });
-}
-
-export function resolveProductCopy(
-  product: Readonly<Product>,
-  locale: AppLocale
-): ResolvedProductCopy {
-  if (
-    locale === "en" ||
-    PERSIAN_PRODUCT_COPY_PUBLICATION_STATE === "disabled"
-  ) {
-    return resolveCanonicalEnglishCopy(product, locale);
-  }
-
-  const overlay = getPublishedPersianProductCopy(product.id);
-  const shortDescription = cloneFrozenParagraph(overlay.shortDescription);
-
-  return issueResolvedProductCopy({
-    locale,
-    source: "approved-fa",
-    shortDescription,
-    description: overlay.description,
-    seoTitle: [
-      { kind: "technical", value: product.title },
-      { kind: "text", value: ` | ${PERSIAN_BRAND}` },
-    ],
-    seoDescription: shortDescription,
   });
 }
