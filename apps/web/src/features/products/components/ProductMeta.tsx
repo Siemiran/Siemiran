@@ -7,6 +7,7 @@ interface ProductMetaProps {
 
 export default function ProductMeta({ item }: ProductMetaProps) {
   const { product, copy } = item;
+  const tags = [...new Set(product.tags)];
 
   return (
     <div className="space-y-3 p-5">
@@ -31,7 +32,7 @@ export default function ProductMeta({ item }: ProductMetaProps) {
       </p>
 
       <div className="flex flex-wrap gap-2 pt-2">
-        {product.tags?.map((tag) => (
+        {tags.map((tag) => (
           <span
             key={tag}
             className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600"
