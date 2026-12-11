@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 
-import type { ProductInquiryInput } from "@/features/products/lib/inquiry.schema";
+import {
+  INQUIRY_DELIVERY_UNAVAILABLE,
+  type ProductInquiryInput,
+} from "@/features/products/lib/inquiry.schema";
 import { validateProductInquiry } from "@/features/products/lib/inquiry.validation";
 
 export async function POST(request: Request) {
@@ -37,10 +40,10 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       {
-        success: true,
-        message: "Inquiry received successfully.",
+        success: false,
+        code: INQUIRY_DELIVERY_UNAVAILABLE,
       },
-      { status: 200 }
+      { status: 503 }
     );
   } catch {
     return NextResponse.json(

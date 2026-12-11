@@ -4,7 +4,10 @@ import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import type { ProductInquiryIdentityDTO } from "@/features/products/copy/product-copy.public-types";
-import type { ProductInquiryInput } from "../lib/inquiry.schema";
+import {
+  INQUIRY_DELIVERY_UNAVAILABLE,
+  type ProductInquiryInput,
+} from "../lib/inquiry.schema";
 import { validateProductInquiry } from "../lib/inquiry.validation";
 
 interface ProductInquiryProps {
@@ -105,7 +108,7 @@ export default function ProductInquiry({
 
       let data: {
         success?: boolean;
-        message?: string;
+        code?: string;
         errors?: Partial<Record<keyof ProductInquiryInput, string>>;
       };
 
@@ -113,6 +116,11 @@ export default function ProductInquiry({
         data = (await response.json()) as typeof data;
       } catch {
         setSubmitError(t("submitError"));
+        return;
+      }
+
+      if (response.status === 503 && data.code === INQUIRY_DELIVERY_UNAVAILABLE) {
+        setSubmitError(t("deliveryUnavailable"));
         return;
       }
 
