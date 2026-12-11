@@ -291,10 +291,12 @@ has zero active overlays, publication remains disabled, and all 764 public
 FA/EN resolutions remain canonical English/LTR. [PR #135](https://github.com/Siemiran/Siemiran/pull/135) · [Batch 39 bindings and evidence](DATABASE.md#batch-39-bindings-and-evidence).
 
 The verifier builds a private eligibility snapshot and capability in memory.
-The runtime publication module has no activation capability. Public activation
-requires separate launch authorization and uses the existing atomic publication path. The server-only registry, trusted resolver,
-public DTO boundaries, token rules, and eleven public lifecycle omissions
-remain in effect.
+The public resolver serves canonical English in both locales. The private
+publication module is outside the public build's dependency graph. Public
+activation requires separate launch authorization and an explicit connection
+to the existing atomic publication path. The server-only registry, trusted
+resolver, public DTO boundaries, token rules, and eleven public lifecycle
+omissions remain in effect.
 
 Historical Batch 38 checkpoint (363 drafts, 363 dual approvals, 19 missing).
 
