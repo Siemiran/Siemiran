@@ -865,8 +865,9 @@ npm.cmd run validate:product-copy
   ID storage.
 - Product detail pages are generated from repository data.
 - Inquiry client data contains only Product `id`, `title`, and `partNumber`.
-- The inquiry API performs request parsing and validation but has no connected
-  persistence or delivery provider.
+- The inquiry API returns HTTP 400 for invalid requests. While delivery is
+  unavailable, valid requests return HTTP 503 with
+  `INQUIRY_DELIVERY_UNAVAILABLE`, and the form displays a localized message.
 - Product-copy registry, reviews, validation, cryptography, policy,
   publication/capability, resolver authenticity, trusted rendering, metadata,
   and Product JSON-LD remain behind their server-only boundary.

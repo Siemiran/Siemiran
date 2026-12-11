@@ -132,6 +132,7 @@
     "submitting": "Submitting...",
     "submit": "Submit Inquiry",
     "submitError": "Unable to submit the inquiry.",
+    "deliveryUnavailable": "Inquiry submission is currently unavailable.",
     "connectionError": "Unable to connect to the inquiry service. Please try again.",
     "validation": {
       "quantityMin": "Quantity must be at least 1.",

@@ -1,3 +1,5 @@
+export const INQUIRY_DELIVERY_UNAVAILABLE = "INQUIRY_DELIVERY_UNAVAILABLE";
+
 export interface ProductInquiryInput {
   productId: string;
   productTitle: string;

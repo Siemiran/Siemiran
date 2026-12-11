@@ -1321,7 +1321,7 @@ the inventory before this approved deletion, not a valid current record.
 | Comparison | IMPLEMENTED | Selection, comparison bar, page, table, and difference highlighting |
 | Comparison persistence | IMPLEMENTED | Validated Product IDs only under `siemiran:product-comparison`, with safe legacy-object migration |
 | Inquiry UI | IMPLEMENTED | Product inquiry form with shared client/server validation |
-| Inquiry backend workflow | PARTIAL | API validates and acknowledges requests but does not deliver or persist them |
+| Inquiry backend workflow | PARTIAL | API validates requests and returns HTTP 503 for valid submissions while delivery is unavailable |
 | Downloads/resources | PARTIAL | Types and UI architecture exist; active product download arrays are empty |
 | Product relations | PARTIAL | Resolution and UI exist; active relation data is unpopulated |
 
