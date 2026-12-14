@@ -119,6 +119,7 @@ export default async function ProductPage({ params }: Props) {
           <div className="space-y-8">
             <ProductHeader product={product} copy={copy} />
             <ProductInquiryTrigger
+              key={product.id}
               product={{
                 id: product.id,
                 title: product.title,
