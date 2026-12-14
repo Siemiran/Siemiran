@@ -341,9 +341,10 @@ nor publication.
 
 ## 4. Inquiry Delivery and Persistence
 
-- Select an approved delivery or storage provider.
-- Add success handling and operational failure visibility.
-- Preserve localized presentation and the shared validation contract.
+- [Local PostgreSQL inquiry persistence](INQUIRY_PERSISTENCE.md) provides
+  idempotent storage and localized receipts behind a development-only opt-in.
+- Select an approved production provider and destination, establish secure
+  sales access, and validate backup and recovery before launch.
 
 ## 5. Automated Validation and CI/CD
 
