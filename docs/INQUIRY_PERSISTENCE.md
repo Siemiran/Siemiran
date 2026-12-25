@@ -38,9 +38,17 @@ The `0002_create_staff_inquiry_lookup.sql` migration passed on a disposable Post
 
 After commit, the migration principal retains one control-plane membership in each new role with `ADMIN TRUE`, `SET FALSE`, and `INHERIT FALSE`. These memberships let it administer membership in both roles. The migration removes its temporary `SET ROLE` path to the owner and revokes the owner's temporary schema `CREATE` privilege before commit. Keep the migration principal separate from the runtime logins.
 
+### Authorize a staff lookup
+
+The server-only `lookupAuthorizedStaffInquiry` service asks a trusted, request-bound identity adapter to verify the session and required MFA. On each call with a verified session, the service checks current staff membership for that same identity before querying. It returns `unauthenticated` for a missing or insufficient session, `forbidden` for a non-member, or a sanitized `unavailable` if either identity operation fails. Authorized calls return the repository result unchanged.
+
+The future adapter must verify the server-side session and required MFA assurance. Return `null` for a missing, invalid, or insufficient session. Read membership from the current directory using the verified subject, without using membership claims from the session or caching membership between requests. Throw when session verification or the directory is unavailable. The running application has no caller for the service.
+
+Run `node --test src/features/products/lib/staff-inquiry-lookup.server.test.mjs` from `apps/web` to check the authorization order and verify that denied or unavailable requests make zero repository calls.
+
 ### Call the staff lookup repository
 
-The server-only `lookupStaffInquiryByTrackingReference` method takes a dedicated PostgreSQL client connected as `siemiran_inquiry_lookup`. The future caller must verify MFA and current staff membership before invoking the repository. The running application has no caller for this method.
+The server-only `lookupStaffInquiryByTrackingReference` method takes a dedicated PostgreSQL client connected as `siemiran_inquiry_lookup`. Call it through the authorization service so session, MFA, and current staff membership checks run first.
 
 A canonical UUID goes to the lookup function in one parameterized query. A match returns `found` with exactly the eight approved fields. A miss returns `not_found`. A malformed reference returns `invalid_reference` before querying, and a query failure returns `database_error`. The repository emits no inquiry data in errors or logs.
 
