@@ -32,6 +32,41 @@ Open `/products/6es7211-1ae40-0xb0` and `/en/products/6es7211-1ae40-0xb0`. Use a
 
 For the dialog recovery regression, start the development server and run `node --test src/features/products/components/inquiry-recovery.test.cjs` from `apps/web`. Set `INQUIRY_E2E_BASE_URL` to the server's localhost URL and `INQUIRY_TEST_ADMIN_URL` to the isolated test database's administrator URL in the test process. Provide a locally available `playwright-core` module, optionally using `INQUIRY_E2E_PLAYWRIGHT_PATH` to point to a separate install. Use Playwright's installed Chromium or set `INQUIRY_E2E_CHROMIUM_PATH` to a local Chromium executable. The check withholds a committed response, closes and reopens the dialog, and verifies the original key, one row after retry, and a separate row after an explicit new inquiry in both locales. It also checks that a late response leaves the new form in place. Stop the local listeners when finished.
 
+## Staff inquiry lookup
+
+The `0002_create_staff_inquiry_lookup.sql` migration passed on a disposable PostgreSQL 18.7 cluster using a direct, non-superuser `CREATEROLE` login. Its `SECURITY DEFINER` function takes one tracking-reference UUID, returns eight columns, and fixes the search path to `pg_catalog, pg_temp`. The dedicated `NOLOGIN` owner has schema `USAGE` and column `SELECT` on those eight fields. The staff lookup login has schema `USAGE` and is the sole non-owner with function `EXECUTE`. The migration revokes the default `PUBLIC` execute grant.
+
+After commit, the migration principal retains one control-plane membership in each new role with `ADMIN TRUE`, `SET FALSE`, and `INHERIT FALSE`. These memberships let it administer membership in both roles. The migration removes its temporary `SET ROLE` path to the owner and revokes the owner's temporary schema `CREATE` privilege before commit. Keep the migration principal separate from the runtime logins.
+
+### Roll back the lookup
+
+Identify the grantor of the lookup roles' schema `USAGE` and the owner's column `SELECT` from `pg_namespace.nspacl` and `pg_attribute.attacl`. In the test, `lookup_migration_principal` issued all ten grants. Connect directly as the rollback administrator with `psql -v ON_ERROR_STOP=1` and use the recorded grantor's role name in `SET LOCAL ROLE`. `RESET ROLE` returns to the rollback administrator before the two roles are dropped.
+
+```sql
+BEGIN;
+DROP FUNCTION siemiran_inquiry.lookup_by_tracking_reference(uuid) RESTRICT;
+
+SET LOCAL ROLE lookup_migration_principal;
+REVOKE SELECT (
+  tracking_reference, product_id, quantity, contact_name, contact_email,
+  message, created_at, status
+) ON TABLE siemiran_inquiry.inquiries FROM siemiran_inquiry_lookup_owner;
+REVOKE USAGE ON SCHEMA siemiran_inquiry
+  FROM siemiran_inquiry_lookup_owner, siemiran_inquiry_lookup;
+RESET ROLE;
+
+DROP ROLE siemiran_inquiry_lookup, siemiran_inquiry_lookup_owner;
+COMMIT;
+```
+
+The rollback runs in a single transaction and drops the function with `RESTRICT`. The PostgreSQL 18.7 check removed the function and both roles, preserved both synthetic inquiry rows, and kept the submission role's effective grants at baseline. The saved Keycloak pilot covers MFA, immediate staff membership revocation, and directory failure. [Keycloak staging pilot](KEYCLOAK_STAGING_PILOT.md)
+
+### Verify managed PostgreSQL capabilities
+
+- Confirm that the provider supports PostgreSQL 16+ role membership options and that the direct migration login can create both cluster roles, delegate schema `USAGE` and temporary `CREATE`, grant `SELECT` on the eight columns, and grant and remove the temporary `SET ROLE` path to the function owner.
+- Confirm that the rollback administrator can drop the owner's function with `RESTRICT`, assume the schema and column grantor for the revokes, and drop both cluster roles after resetting to its own role.
+- Check provider-supplied default privileges and role memberships, including residual `ADMIN` memberships, for unexpected effective access. Verify the migration and rollback on that service using synthetic data, including the staff lookup permissions and the submission role's baseline.
+
 ## Launch prerequisites
 
 - Select and approve the production PostgreSQL provider and destination.
