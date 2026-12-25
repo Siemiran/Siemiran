@@ -38,6 +38,12 @@ The `0002_create_staff_inquiry_lookup.sql` migration passed on a disposable Post
 
 After commit, the migration principal retains one control-plane membership in each new role with `ADMIN TRUE`, `SET FALSE`, and `INHERIT FALSE`. These memberships let it administer membership in both roles. The migration removes its temporary `SET ROLE` path to the owner and revokes the owner's temporary schema `CREATE` privilege before commit. Keep the migration principal separate from the runtime logins.
 
+### Call the staff lookup repository
+
+The server-only `lookupStaffInquiryByTrackingReference` method takes a dedicated PostgreSQL client connected as `siemiran_inquiry_lookup`. The future caller must verify MFA and current staff membership before invoking the repository. The running application has no caller for this method.
+
+A canonical UUID goes to the lookup function in one parameterized query. A match returns `found` with exactly the eight approved fields. A miss returns `not_found`. A malformed reference returns `invalid_reference` before querying, and a query failure returns `database_error`. The repository emits no inquiry data in errors or logs.
+
 ### Roll back the lookup
 
 Identify the grantor of the lookup roles' schema `USAGE` and the owner's column `SELECT` from `pg_namespace.nspacl` and `pg_attribute.attacl`. In the test, `lookup_migration_principal` issued all ten grants. Connect directly as the rollback administrator with `psql -v ON_ERROR_STOP=1` and use the recorded grantor's role name in `SET LOCAL ROLE`. `RESET ROLE` returns to the rollback administrator before the two roles are dropped.
@@ -70,5 +76,6 @@ The rollback runs in a single transaction and drops the function with `RESTRICT`
 ## Launch prerequisites
 
 - Select and approve the production PostgreSQL provider and destination.
+- Complete [managed-provider privilege and rollback verification](#verify-managed-postgresql-capabilities) before enabling staff lookup.
 - Provide secure, authorized sales access to inquiry records.
 - Validate backup and recovery with a restore drill.
